@@ -22,17 +22,25 @@ Tell character through play and silhouette more than words. FromSoftware-style: 
 ---
 
 ## The heroine (name TBD)
+_Status: DRAFT by P, 2026-12-06. Visual exploration: `design/heroine/ROUND1.md`._
 - **Role:** outlaw thief; future captain. **Hook:** stole the one sword that kills its wielder's soul if she loses.
-- **Ghost:** monsters devoured her family.
-- **Wound:** _(e.g. she believes she failed to protect them)_
-- **Lie:** _(draft: "attachment is a leash")_
-- **Flaw:** _(e.g. reckless, refuses help, treats the cat as a tool)_
-- **Want:** revenge on the monsters.
-- **Need:** _(draft: to trust and bind herself to others again)_
-- **Contradiction:** wants to kill monsters, refuses to kill humans who hunt her.
-- **Voice:** 3 lines · never says: ___
-- **Silhouette key:** shape ___ · prop: the oversized greatsword · color ___
-- **Mechanical expression:** non-lethal vs guardians; corruption = giving in to rage; bond = learning trust.
+- **Ghost:** monsters devoured her family. She lived because she **hid** while it happened.
+- **Wound:** she believes hiding is cowardice and that she bought her life with theirs.
+- **Lie:** "Anything I love gets eaten. Attachment is a leash."
+- **Flaw:** refuses help, treats the cat as a tool, and fights recklessly to prove she will never hide again (reaches for the katana and its corruption too often).
+- **Want:** revenge on the monsters, all of them.
+- **Need:** to bind herself to others again (the cat, then the orphans), and to accept that hiding kept her alive.
+- **Fear:** losing control and being devoured, by a monster or by the cat.
+- **Values:** no human blood. Monsters killed her family, not people, so the guardians hunting her are spared.
+- **Contradiction:** wants to kill monsters, refuses to kill the humans who hunt her. Hides from guardians with the very skill she's ashamed of.
+- **Voice:** few words, dry, never explains herself. Draft lines:
+  - To the cat: "You're a blade. Blades don't get opinions."
+  - To a guardian she spared: "Go home. Tell them you lost me."
+  - Resting at a shrine, alone: "...Still here."
+  - Never says: *family*, *please*, *sorry*. The first time she says one of them is an arc beat.
+- **Silhouette key (round-1 proposal, variant A4):** shape: hourglass (tunic belted at the waist, trousers tied below the knee) broken by a **bone pauldron on the left shoulder** (the cat's perch) and a top-knot · prop: the **ring-pommel sword**, sealed and slung diagonally with the ring above her right shoulder · colour: **madder-red cords** on undyed hemp.
+- **Costume carries the ghost:** the magatama cord at her throat was her family's. The heal is her gripping it (54 f clip), so every heal touches the ghost. The bead is also the seal motif shared with the cat.
+- **Mechanical expression:** non-lethal vs guardians (hiding is her skill and her shame); corruption = giving in to rage; bond = learning trust.
 - **Arc beats:** 1 theft → 2 struggle with the cat → 3 taming (midpoint) → 4 the truth about the signal → 5 a new family (orphans, captains).
 
 ## The cat spirit (name TBD)

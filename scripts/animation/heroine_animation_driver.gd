@@ -14,9 +14,14 @@ extends Node
 ## library, so Humaira's glb AnimationLibraries plug in by swapping the tree's libraries in
 ## heroine.tscn (docs/ANIMATION_CLIPS.md). A clip name also matches with or without the
 ## "-loop" suffix. Any clip the tree needs that no library has gets an empty stand-in of the
-## right length, so a missing clip never errors; missing_clips() lists them.
+## right length, so a missing clip never errors; missing_clips() lists them. The model glb
+## instanced under her is found at start-up and the tree pointed at it (bind_rig), so its
+## retargeted clips resolve without editing the tree's Root Node by hand.
 ## One-shot timelines are refreshed from the live gameplay data (AttackData frames, dodge,
 ## heal, deathblow, HeroineAnimConfig), so tuning a frame count re-times its clip.
+
+## SkeletonProfileHumanoid's root bone, which carries the clips' root motion (ART_SPEC.md).
+const ROOT_BONE: String = "Root"
 
 @export var config: HeroineAnimConfig
 ## The heroine's AnimationTree. If unset, the sibling named "AnimationTree".
@@ -30,6 +35,8 @@ var rest: PlayerRest
 var playback: AnimationNodeStateMachinePlayback
 var state_machine: AnimationNodeStateMachine
 
+## The instanced model (glb) the tree animates, or null while she is the placeholder capsule.
+var rig: Node
 ## The state chosen on the last tick.
 var requested_state: StringName = HeroineClips.LOCOMOTION
 ## Clips the tree needs that no library had (filled with empty stand-ins).
@@ -78,6 +85,7 @@ func _ready() -> void:
 	rest = body.get_node_or_null(^"Rest") as PlayerRest
 	state_machine = animation_tree.tree_root as AnimationNodeStateMachine
 	assert(state_machine != null, "the heroine's AnimationTree root must be an AnimationNodeStateMachine")
+	bind_rig()
 	install_clips()
 	refresh_timelines()
 	playback = animation_tree.get(HeroineAnimTree.PLAYBACK) as AnimationNodeStateMachinePlayback
@@ -186,6 +194,41 @@ static func choose_state(i: Inputs, p_config: HeroineAnimConfig) -> StringName:
 ## Reactions that hold their state for their frames even while moving or airborne.
 static func is_hard_event(state: StringName) -> bool:
 	return state == HeroineClips.HIT_REACT or state == HeroineClips.GUARD_HIT or state == HeroineClips.PARRY
+
+
+## Points the tree at the instanced model so its clips play: the model's glb clips address
+## its skeleton from the glb's own root (the humanoid retarget names it %GeneralSkeleton),
+## which can't be found from the heroine. Sets the tree's Root Node to the model and, if it
+## is unset, root_motion_track to the model's Root bone, so the root motion stays out of the
+## displayed pose (code moves her). With no model (the placeholder capsule) the tree is left
+## as it is. Called from _ready; call again after swapping the model at runtime.
+func bind_rig() -> void:
+	var skeleton: Skeleton3D = find_rig_skeleton(body)
+	rig = skeleton.owner if skeleton != null else null
+	if rig == null:
+		return
+	animation_tree.root_node = animation_tree.get_path_to(rig)
+	if animation_tree.root_motion_track.is_empty() and skeleton.find_bone(ROOT_BONE) >= 0:
+		var to_skeleton: String = "%" + skeleton.name if skeleton.is_unique_name_in_owner() else String(rig.get_path_to(skeleton))
+		animation_tree.root_motion_track = NodePath(to_skeleton + ":" + ROOT_BONE)
+
+
+## The skeleton of the model the tree animates: of every Skeleton3D under `actor` inside an
+## instanced scene (a glb), the one whose scene is nearest `actor`, so a rigged glb attached
+## deeper (the cat on its perch, a weapon) never wins; the first in tree order on a tie.
+## Null when there is none (the placeholder capsule).
+static func find_rig_skeleton(actor: Node) -> Skeleton3D:
+	var best: Skeleton3D = null
+	var best_depth: int = 0
+	for node: Node in actor.find_children("*", "Skeleton3D", true, false):
+		var model: Node = node.owner
+		if model == null or model == actor or not actor.is_ancestor_of(model):
+			continue
+		var depth: int = actor.get_path_to(model).get_name_count()
+		if best == null or depth < best_depth:
+			best = node as Skeleton3D
+			best_depth = depth
+	return best
 
 
 ## Merges every library on the tree into its default library and fills any clip the tree

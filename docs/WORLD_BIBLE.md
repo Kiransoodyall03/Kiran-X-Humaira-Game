@@ -31,7 +31,7 @@ Each pair of factions shares one interest and has one hard conflict. No pure vil
 | Fear | | Her death frees the cat | |
 | What they misunderstand about the other two | | | |
 | How they appear in play | Hub, allies | Stealth zones (evade, non-lethal) | Combat, bosses |
-| Shape / color language | | | |
+| Shape / color language | Asymmetric, scavenged; undyed hemp + madder red (`design/heroine/ROUND1.md`) | Symmetric, issued uniform; blue-grey + iron + bronze, undyed rope, never black-and-white. Capture gear only (shield, rope staff, mirror); bronze chest-mirror badge (`design/guardians/GUARDIANS_ROUND1.md`, draft) | |
 
 | Pair | Shared interest | Hard conflict |
 |---|---|---|

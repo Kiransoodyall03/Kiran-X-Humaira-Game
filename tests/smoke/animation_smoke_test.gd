@@ -8,8 +8,13 @@ extends SceneTree
 ## that the placeholder clips really move the capsule's BodyMesh. Then, on a heroine whose
 ## tree has no clips at all but one (named without its "-loop" suffix), checks every missing
 ## clip gets a stand-in and move, jump, guard, attack, dodge and stagger still travel with
-## no errors. Last, on a heroine with a stale saved tree and a tuned HeroineAnimConfig,
-## checks start-up re-times every one-shot state from the live data.
+## no errors. Then, on a heroine with a stale saved tree and a tuned HeroineAnimConfig,
+## checks start-up re-times every one-shot state from the live data. Last, on a heroine
+## with a retargeted rig and clip glb swapped in (tests/fixtures/rig, the humanoid retarget
+## from ART_SPEC.md) and the tree's Root Node left unset, checks the driver binds the tree
+## to the rig: every clip track resolves, the idle and the swing turn the arm bone, and the
+## swing's root motion stays out of the displayed pose. Every track of the sandbox heroine's
+## clips must resolve too, since Godot only warns when one doesn't.
 ## Fails on any engine/script error, and on a frame-budget timeout instead of hanging.
 ## Run from the project folder:
 ##   godot --headless --path . --script res://tests/smoke/animation_smoke_test.gd
@@ -18,6 +23,10 @@ extends SceneTree
 const SANDBOX: String = "res://scenes/levels/sandbox/Sandbox.tscn"
 const HEROINE: String = "res://scenes/actors/heroine.tscn"
 const PLAIN_ATTACK: String = "res://data/attacks/dummy_overhead.tres"
+## A humanoid stand-in rig and its clips, both on the SkeletonProfileHumanoid retarget
+## (made by tests/fixtures/rig/make_fixture_rig.py).
+const FIXTURE_RIG: String = "res://tests/fixtures/rig/SK_fixture.glb"
+const FIXTURE_CLIPS: String = "res://tests/fixtures/rig/A_fixture_set.glb"
 const STATE_WAIT_FRAMES: int = 120
 const MAX_RUN_FRAMES: int = 12000
 
@@ -67,6 +76,7 @@ func _run() -> void:
 	await _test_rest()
 	await _test_missing_clips()
 	await _test_live_timelines()
+	await _test_retargeted_rig()
 	_finish()
 
 
@@ -84,6 +94,8 @@ func _test_setup() -> void:
 	_expect(_tree.active, "the AnimationTree is active at runtime")
 	_expect(_tree.tree_root is AnimationNodeStateMachine, "the tree root is a state machine")
 	_expect(_driver.missing_clips().is_empty(), "the placeholder library has every clip (missing: %s)" % [_driver.missing_clips()])
+	var unresolved: Array[String] = _unresolved_tracks(_tree)
+	_expect(unresolved.is_empty(), "every track of the heroine's clips resolves (unresolved: %s)" % [unresolved])
 	await _place_open()
 	_expect(await _wait_state(HeroineClips.LOCOMOTION), "standing still: locomotion")
 	var blend: float = _tree.get(HeroineAnimTree.LOCOMOTION_BLEND) as float
@@ -265,16 +277,7 @@ func _test_rest() -> void:
 func _test_missing_clips() -> void:
 	_level.queue_free()
 	await _physics_frames(2)
-	var world: Node3D = Node3D.new()
-	root.add_child(world)
-	var floor_body: StaticBody3D = StaticBody3D.new()
-	var shape: CollisionShape3D = CollisionShape3D.new()
-	var box: BoxShape3D = BoxShape3D.new()
-	box.size = Vector3(60.0, 1.0, 60.0)
-	shape.shape = box
-	shape.position = Vector3(0.0, -0.5, 0.0)
-	floor_body.add_child(shape)
-	world.add_child(floor_body)
+	var world: Node3D = _floor_world()
 	var heroine: PlayerController = (load(HEROINE) as PackedScene).instantiate() as PlayerController
 	var tree: AnimationTree = heroine.get_node("AnimationTree") as AnimationTree
 	for lib_name: StringName in tree.get_animation_library_list():
@@ -376,6 +379,106 @@ func _test_live_timelines() -> void:
 	_expect(wrong.is_empty(), "start-up re-times every one-shot from the live data (wrong: %s)" % [wrong])
 	world.queue_free()
 	await _physics_frames(2)
+
+
+## Humaira's rig as ANIMATION_CLIPS.md "Replacing the placeholders" delivers it: a model on
+## the humanoid retarget instanced under Visual, a second rigged glb deeper in (the cat on its
+## perch), and the tree's library swapped for the retargeted clip glb. The tree's Root Node
+## and root_motion_track are left unset: the driver binds them to the model.
+func _test_retargeted_rig() -> void:
+	var world: Node3D = _floor_world()
+	var heroine: PlayerController = (load(HEROINE) as PackedScene).instantiate() as PlayerController
+	var visual: Node3D = heroine.get_node("Visual") as Node3D
+	# The perch goes in first, so a first-in-tree-order pick would get the cat.
+	var perch: Node3D = Node3D.new()
+	perch.name = "CatPerch"
+	visual.add_child(perch)
+	perch.add_child((load(FIXTURE_RIG) as PackedScene).instantiate())
+	var model: Node3D = (load(FIXTURE_RIG) as PackedScene).instantiate() as Node3D
+	visual.add_child(model)
+	var tree: AnimationTree = heroine.get_node("AnimationTree") as AnimationTree
+	for lib_name: StringName in tree.get_animation_library_list():
+		tree.remove_animation_library(lib_name)
+	tree.add_animation_library(&"heroine_fixture", load(FIXTURE_CLIPS) as AnimationLibrary)
+	world.add_child(heroine)
+	heroine.global_position = Vector3(0.0, 0.1, 0.0)
+	_bind(heroine)
+	await _physics_frames(5)
+
+	_expect(_driver.rig == model, "the driver binds the model under Visual, not the rigged glb on the perch")
+	_expect(_tree.get_node_or_null(_tree.root_node) == model, "the tree's Root Node is the model (%s)" % _tree.root_node)
+	_expect(_tree.root_motion_track == ^"%GeneralSkeleton:Root", "root_motion_track is the model's Root bone (%s)" % _tree.root_motion_track)
+	var unresolved: Array[String] = _unresolved_tracks(_tree)
+	_expect(unresolved.is_empty(), "every retargeted clip track resolves (unresolved: %s)" % [unresolved])
+	var skeleton: Skeleton3D = model.get_node("%GeneralSkeleton") as Skeleton3D
+	var arm: int = skeleton.find_bone("RightUpperArm")
+	var root_bone: int = skeleton.find_bone("Root")
+
+	_expect(await _wait_state(HeroineClips.LOCOMOTION), "rig: standing still: locomotion")
+	var idle_turn: float = await _max_bone_turn(skeleton, arm, 40)
+	_expect(idle_turn > 10.0, "the retargeted idle turns the arm bone (%.0f°)" % idle_turn)
+
+	var rest_root: Vector3 = skeleton.get_bone_pose_position(root_bone)
+	var swing_state: StringName = HeroineClips.attack_state(_combat.current_form().light_combo[0])
+	await _tap(&"attack")
+	_expect(await _wait_state(swing_state), "rig: attack (%s)" % swing_state)
+	var start: Quaternion = skeleton.get_bone_pose_rotation(arm)
+	var swing_turn: float = 0.0
+	var root_drift: float = 0.0
+	for i: int in 30:
+		await physics_frame
+		swing_turn = maxf(swing_turn, rad_to_deg(start.angle_to(skeleton.get_bone_pose_rotation(arm))))
+		root_drift = maxf(root_drift, skeleton.get_bone_pose_position(root_bone).distance_to(rest_root))
+	_expect(swing_turn > 10.0, "the retargeted swing turns the arm bone (%.0f°)" % swing_turn)
+	_expect(root_drift < 0.02, "the swing's root motion stays out of the displayed pose (Root moved %.3f m)" % root_drift)
+	world.queue_free()
+	await _physics_frames(2)
+
+
+## A world with a 60 m floor at y = 0, added to the tree.
+func _floor_world() -> Node3D:
+	var world: Node3D = Node3D.new()
+	root.add_child(world)
+	var floor_body: StaticBody3D = StaticBody3D.new()
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(60.0, 1.0, 60.0)
+	shape.shape = box
+	shape.position = Vector3(0.0, -0.5, 0.0)
+	floor_body.add_child(shape)
+	world.add_child(floor_body)
+	return world
+
+
+## Every clip track in the tree's library that doesn't resolve from its Root Node, as
+## "clip: path". Godot only warns about these, so the error counter never sees them.
+func _unresolved_tracks(tree: AnimationTree) -> Array[String]:
+	var base: Node = tree.get_node_or_null(tree.root_node)
+	if base == null:
+		return ["Root Node %s" % tree.root_node]
+	var out: Array[String] = []
+	var lib: AnimationLibrary = tree.get_animation_library(&"")
+	for clip: StringName in lib.get_animation_list():
+		var anim: Animation = lib.get_animation(clip)
+		for t: int in anim.get_track_count():
+			var path: NodePath = anim.track_get_path(t)
+			var node: Node = base.get_node_or_null(NodePath(path.get_concatenated_names()))
+			var resolved: bool = node != null
+			if resolved and node is Skeleton3D and path.get_subname_count() > 0:
+				resolved = (node as Skeleton3D).find_bone(path.get_subname(0)) >= 0
+			if not resolved:
+				out.append("%s: %s" % [clip, path])
+	return out
+
+
+## The largest turn (degrees) of a bone from where it is now, over `frames` physics frames.
+func _max_bone_turn(skeleton: Skeleton3D, bone: int, frames: int) -> float:
+	var start: Quaternion = skeleton.get_bone_pose_rotation(bone)
+	var turn: float = 0.0
+	for i: int in frames:
+		await physics_frame
+		turn = maxf(turn, rad_to_deg(start.angle_to(skeleton.get_bone_pose_rotation(bone))))
+	return turn
 
 
 ## Open ground 10 m in front (+Z) of the dummy, facing it, camera yaw 0, on the floor.

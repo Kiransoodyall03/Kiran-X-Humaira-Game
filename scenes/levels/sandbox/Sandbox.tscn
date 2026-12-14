@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/actors/monster01.tscn" id="4_avwy8"]
 [ext_resource type="Script" path="res://scripts/levels/sandbox_rules.gd" id="4_t47af"]
 [ext_resource type="PackedScene" path="res://scenes/world/shrine.tscn" id="6_t47af"]
+[ext_resource type="PackedScene" path="res://scenes/actors/guardian_shieldbearer.tscn" id="7_guard"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8obsl"]
 
@@ -466,3 +467,17 @@ monster = NodePath("../Monster01/Combatant")
 
 [node name="Shrine" parent="." unique_id=1878036530 instance=ExtResource("6_t47af")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 18, 0, 18)
+
+[node name="Guardians" type="Node3D" parent="."]
+
+[node name="GuardianA" parent="Guardians" instance=ExtResource("7_guard")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, 3.0)
+variant = "A"
+
+[node name="GuardianB" parent="Guardians" instance=ExtResource("7_guard")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.0, 0, 3.5)
+variant = "B"
+
+[node name="GuardianC" parent="Guardians" instance=ExtResource("7_guard")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0, 3.0)
+variant = "C"

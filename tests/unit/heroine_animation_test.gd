@@ -218,6 +218,28 @@ func test_stand_ins_and_aliases() -> void:
 	assert_int(HeroineAnimationDriver._stand_in(HeroineClips.LAND_CLIP).loop_mode).is_equal(Animation.LOOP_NONE)
 
 
+## The tree animates the shallowest instanced model under her; her own skeletons and deeper
+## models (the cat on a perch) never win, and the placeholder capsule has none.
+func test_find_rig_skeleton() -> void:
+	var placeholder: Node = auto_free((load(HEROINE) as PackedScene).instantiate())
+	assert_object(HeroineAnimationDriver.find_rig_skeleton(placeholder)).is_null()
+
+	var actor: Node3D = auto_free(Node3D.new())
+	var own: Skeleton3D = Skeleton3D.new()
+	actor.add_child(own)
+	own.owner = actor
+	assert_object(HeroineAnimationDriver.find_rig_skeleton(actor)).is_null()
+
+	var perch: Node3D = Node3D.new()
+	actor.add_child(perch)
+	var cat_skeleton: Skeleton3D = _instanced_model(perch, "Cat")
+	assert_object(HeroineAnimationDriver.find_rig_skeleton(actor)).is_same(cat_skeleton)
+	var body_skeleton: Skeleton3D = _instanced_model(actor, "Body")
+	assert_object(HeroineAnimationDriver.find_rig_skeleton(actor)).is_same(body_skeleton)
+	_instanced_model(actor, "Body2") # same depth, added later: the first one keeps it
+	assert_object(HeroineAnimationDriver.find_rig_skeleton(actor)).is_same(body_skeleton)
+
+
 func test_choose_state_priority() -> void:
 	var attack: AttackData = _forms[0].light_combo[1]
 	var i: HeroineAnimationDriver.Inputs = HeroineAnimationDriver.Inputs.new()
@@ -383,3 +405,15 @@ func _fmt(v: Variant) -> String:
 
 func _num(x: float) -> String:
 	return "%.4f" % (snappedf(x, 0.0001) + 0.0) # + 0.0 turns -0.0 into 0.0
+
+
+## A stand-in for an instanced glb under `parent`: its root owns its skeleton, the way an
+## instanced scene's nodes are owned by the scene's root.
+func _instanced_model(parent: Node, model_name: String) -> Skeleton3D:
+	var model: Node3D = Node3D.new()
+	model.name = model_name
+	parent.add_child(model)
+	var skeleton: Skeleton3D = Skeleton3D.new()
+	model.add_child(skeleton)
+	skeleton.owner = model
+	return skeleton
