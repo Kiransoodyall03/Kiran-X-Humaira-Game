@@ -223,9 +223,9 @@ Telegraph rules: clear anticipation (longer for gap-closers); every unblockable 
 | Greatsword light 1 | 18 | 5 | 26 | 30 (dmg 22) | Reach 2.6 m, width 1.8 m, lunge 0.6 m |
 | Greatsword light 2 | 20 | 5 | 28 | 34 (dmg 24) | Reach 2.6 m, width 1.8 m, lunge 0.6 m |
 | Greatsword light 3 | 26 | 6 | 40 | 50 (dmg 34) | Reach 2.8 m, width 2.0 m, lunge 1.0 m |
-| Katana light 1 | 8 | 3 | 14 | 10 (dmg 12) | Reach 2.2 m, width 1.4 m, lunge 0.4 m |
-| Katana light 2 | 8 | 3 | 14 | 10 (dmg 12) | Reach 2.2 m, width 1.4 m, lunge 0.4 m |
-| Katana light 3 | 12 | 4 | 22 | 16 (dmg 18) | Reach 2.4 m, width 1.6 m, lunge 0.8 m |
+| Katana light 1 | 8 | 3 | 14 | 10 (dmg 12) | Reach 1.8 m, width 1.4 m, lunge 0.4 m |
+| Katana light 2 | 8 | 3 | 14 | 10 (dmg 12) | Reach 1.8 m, width 1.4 m, lunge 0.4 m |
+| Katana light 3 | 12 | 4 | 22 | 16 (dmg 18) | Reach 2.0 m, width 1.6 m, lunge 0.8 m |
 | Form switch | Q / Y | — | — | — | Cancels attack recovery; next combo step uses the new form |
 | Dodge (katana) | C, Left Alt / B | i-frames: dodge frames 2–13 | 18 f dash, 20 f cooldown | — | 3.5 m; backward if no input; cancels attack recovery |
 | Deathblow | Attack on a staggered enemy in reach | lands on the press frame | 50 f lock-out, invulnerable | Takes 1 life | Reach 2.6 m, ±75° facing; see "Deathblow and lives" |

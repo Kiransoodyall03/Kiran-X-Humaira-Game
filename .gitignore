@@ -20,3 +20,13 @@ desktop.ini
 
 # gdUnit4 test reports
 reports/
+
+# Guardian build downloads, extracted packs and the isolated Blender profile (fetch_assets.py gets them again)
+source_art/characters/guardian/_cache/
+
+# Python bytecode, and renders from the design kit scripts (docs/design/heroine/kit/render_*.py)
+__pycache__/
+docs/design/heroine/kit/out*/
+
+# Demon's Souls reference shots: copyrighted, local only (the repo is public)
+docs/design/guardians/refs/

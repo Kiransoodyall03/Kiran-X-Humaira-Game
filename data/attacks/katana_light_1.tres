@@ -11,6 +11,6 @@ active_frames = 3
 recovery_frames = 14
 damage = 12.0
 posture_damage = 10.0
-reach = 2.2
+reach = 1.8
 hit_width = 1.4
 lunge_distance = 0.4
