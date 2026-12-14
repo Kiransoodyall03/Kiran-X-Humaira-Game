@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/guardian_showcase.gd" id="1_show"]
+[ext_resource type="PackedScene" path="res://assets/characters/guardian/SK_guardian_shieldbearer.glb" id="2_body"]
+[ext_resource type="PackedScene" path="res://assets/characters/guardian/SM_guardian_shield.glb" id="3_shield"]
+[ext_resource type="PackedScene" path="res://assets/characters/guardian/SM_guardian_staff.glb" id="4_staff"]
+[ext_resource type="PackedScene" path="res://assets/characters/guardian/SM_guardian_mirror.glb" id="5_mirror"]
+
+[node name="GuardianShieldbearer" type="Node3D"]
+script = ExtResource("1_show")
+
+[node name="Visual" parent="." instance=ExtResource("2_body")]
+
+[node name="Shield" parent="." instance=ExtResource("3_shield")]
+
+[node name="Staff" parent="." instance=ExtResource("4_staff")]
+
+[node name="Mirror" parent="." instance=ExtResource("5_mirror")]

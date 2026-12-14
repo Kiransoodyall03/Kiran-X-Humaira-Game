@@ -1,0 +1,173 @@
+{
+ "downloads/ambientcg_Rope001/Rope001_2K-JPG.zip": {
+  "url": "https://ambientcg.com/get?file=Rope001_2K-JPG.zip",
+  "size": 12187172,
+  "sha256": "598e49d2007e02e3d801050c33617e9359df4a91f94dfd98cb5dee36548ab9db"
+ },
+ "downloads/makehuman_system_assets/makehuman_system_assets_cc0.zip": {
+  "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "size": 280737770,
+  "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+ },
+ "downloads/mpfb/add-on-mpfb-v2.0.18.zip": {
+  "url": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+  "size": 45956992,
+  "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad"
+ },
+ "downloads/polyhaven_brown_leather/brown_leather_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_arm_2k.jpg",
+  "size": 1870765,
+  "sha256": "3c043ed2e4595e735c1cd013dacbcdfbaf8b2e5975b868d1dc188ecfe463f66d",
+  "md5": "bf428c77f7e4ef4a1707e1f4896c20a7"
+ },
+ "downloads/polyhaven_brown_leather/brown_leather_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_leather/brown_leather_disp_2k.png",
+  "size": 8130412,
+  "sha256": "7b359e04854fe3b4cd84680affbdcfbea69c291b66b6f0b91a4d23edd364586b",
+  "md5": "13b4f3f8551d0726c846b90ae273f081"
+ },
+ "downloads/polyhaven_brown_leather/brown_leather_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_nor_gl_2k.jpg",
+  "size": 3030702,
+  "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+  "md5": "6e86bbaf5e995c4154b76a1e4b0f4f1c"
+ },
+ "downloads/polyhaven_hessian_230/hessian_230_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_arm_2k.jpg",
+  "size": 4692408,
+  "sha256": "cbebf37ba0422bbf9df10f2fe69134e06afa4458d17a9066c772991ade0056d3",
+  "md5": "8b852521af9809e7160ba42b8eca0726"
+ },
+ "downloads/polyhaven_hessian_230/hessian_230_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/hessian_230/hessian_230_disp_2k.png",
+  "size": 7148451,
+  "sha256": "02cbba24dfa937fddfe23df2cf100afedc4ae9f8100d5fa4b2bbb97b17cf0021",
+  "md5": "0a27e45822556b1417b8d9931dfde8c3"
+ },
+ "downloads/polyhaven_hessian_230/hessian_230_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_nor_gl_2k.jpg",
+  "size": 3759284,
+  "sha256": "a285b3716eed4e7c8eddbe9412d35049c2e05e85d9dc78d6052ab74db5041204",
+  "md5": "3926d1f27d318a410b41ac5952aae574"
+ },
+ "downloads/polyhaven_hinoki_planks/hinoki_planks_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_arm_2k.jpg",
+  "size": 1852913,
+  "sha256": "1f78e84cfe03fbe4e7b4bf3acf15bb4cfe0ae268e1c2b30b1547c39392ed3506",
+  "md5": "3c55ba3ab62fb80e86e8aafe9c51cb79"
+ },
+ "downloads/polyhaven_hinoki_planks/hinoki_planks_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/hinoki_planks/hinoki_planks_disp_2k.png",
+  "size": 6055248,
+  "sha256": "46b6dd22be1a566c19cc27844f30b53bf051bf1db7c9212ce4d1ba77f4df9d05",
+  "md5": "12382fca21256eb2fb0d8b4ca3b5c6d6"
+ },
+ "downloads/polyhaven_hinoki_planks/hinoki_planks_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_nor_gl_2k.jpg",
+  "size": 2213410,
+  "sha256": "d068ba2c76222280bd54b12dd9bfae7e768ed1c353c184b04826ea844e553762",
+  "md5": "32232e4e48f1004b2c68964a123a582a"
+ },
+ "downloads/polyhaven_japanese_cedar_planks/japanese_cedar_planks_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_arm_2k.jpg",
+  "size": 2782361,
+  "sha256": "48b6a27493efc3b691ee4d3bbca74779f55480ca8a87626d5cf0f4ebd68119be",
+  "md5": "08f5a2ef7b878e65c30b6dc9688007a5"
+ },
+ "downloads/polyhaven_japanese_cedar_planks/japanese_cedar_planks_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/japanese_cedar_planks/japanese_cedar_planks_disp_2k.png",
+  "size": 5405025,
+  "sha256": "d1312d2cfd57b9dcfed0d2b5951a359ecb454024ef382f314519205cd81e15bd",
+  "md5": "88e3b51d6a69bcf3ae9927d8c7059dc1"
+ },
+ "downloads/polyhaven_japanese_cedar_planks/japanese_cedar_planks_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_nor_gl_2k.jpg",
+  "size": 3776186,
+  "sha256": "8f9d6194b9345b9a89702a0a146edf70728a2dc2d23050b60260a1442a2df526",
+  "md5": "bce4943d68cb9296cdb44ecf1f3910c6"
+ },
+ "downloads/polyhaven_rough_linen/rough_linen_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_arm_2k.jpg",
+  "size": 5194705,
+  "sha256": "c5f29705fc1843c15f48ca187bec1d8b61bccb5859cbbf9a8b793eb172f0593b",
+  "md5": "e78a9e39e81a973cba797adfd83f9d88"
+ },
+ "downloads/polyhaven_rough_linen/rough_linen_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rough_linen/rough_linen_disp_2k.png",
+  "size": 7711416,
+  "sha256": "f50d326854357cfcce3b8af26169502d7065282f787439e0b63a7fed23444a55",
+  "md5": "b4d0a842264f27328c232134f7a0d6e3"
+ },
+ "downloads/polyhaven_rough_linen/rough_linen_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg",
+  "size": 3849356,
+  "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6",
+  "md5": "facad45539d3011e197bd87562ba1679"
+ },
+ "downloads/polyhaven_rust_coarse_01/rust_coarse_01_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_arm_2k.jpg",
+  "size": 3527204,
+  "sha256": "22f10597662e8d5268f79960d23c4a03790a2083f9f05d0680c3535152b26843",
+  "md5": "85be306b28a377c9a60217d107c3dcdf"
+ },
+ "downloads/polyhaven_rust_coarse_01/rust_coarse_01_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rust_coarse_01/rust_coarse_01_disp_2k.png",
+  "size": 9252123,
+  "sha256": "1b6c114ee36c89bf9cf86f4e55028346c59e5e6a0e8b0351c3a5b788278ac393",
+  "md5": "e645315a463020e7321e2b9bf59d8c98"
+ },
+ "downloads/polyhaven_rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg",
+  "size": 3685688,
+  "sha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b",
+  "md5": "70e8ba5a8244cffb052b9ba194610867"
+ },
+ "downloads/polyhaven_rusty_metal_02/rusty_metal_02_arm_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_arm_2k.jpg",
+  "size": 705888,
+  "sha256": "500189e41e84d017937608171370b18e862d2c6d808c2b98963b8e23642b1cd4",
+  "md5": "d28c9c1446e2373ff48d0d9c3e7f2ebb"
+ },
+ "downloads/polyhaven_rusty_metal_02/rusty_metal_02_disp_2k.png": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rusty_metal_02/rusty_metal_02_disp_2k.png",
+  "size": 7813121,
+  "sha256": "a0f551c9b91471d158e15edf16c8ffbfe96f51898fd51af81d538963274fd9de",
+  "md5": "86cbabef75abf1068248a47aeef05257"
+ },
+ "downloads/polyhaven_rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg": {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg",
+  "size": 1307478,
+  "sha256": "a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce",
+  "md5": "9d55427ccd90c8f54293232c87e36933"
+ },
+ "ual/Mannequin_F.glb": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 1442824,
+  "sha256": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6"
+ },
+ "ual/UAL1_Standard.glb": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 7618436,
+  "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+ },
+ "ual/UAL1_Standard_RM.glb": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 7620504,
+  "sha256": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01"
+ },
+ "ual/UAL2_Standard.glb": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 8091444,
+  "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8"
+ },
+ "ual/UAL2_Standard_RM.glb": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 8095936,
+  "sha256": "814eee878f82934992d3ea746c539df25e981487109c591f5efbb8dd03286f99"
+ },
+ "ual/ual_bonemap.tres": {
+  "url": "https://quaternius.itch.io (UAL 1 + 2 Standard, CC0)",
+  "size": 2327,
+  "sha256": "902a78d794a9539793294d7d5f241afa1e9ee3349abaf973ab8d44157abddbe1"
+ }
+}

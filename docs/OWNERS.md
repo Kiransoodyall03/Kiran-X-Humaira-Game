@@ -6,6 +6,7 @@ P = Kiran (programmer) · A = Humaira (designer/modeler/animator)
 | Path | Owner | Notes |
 |---|---|---|
 | `source_art/**` | A | .blend working files. Lock before editing (`git lfs lock` or Anchorpoint). Godot ignores this folder (`.gdignore`). |
+| `source_art/characters/guardian/**`, `assets/characters/guardian/**` | P | Exception on Kiran's decision (2026-12-07): guardian art is built by P by Blender script (`source_art/characters/guardian/scripts/`, work order `docs/design/guardians/guardian_production_BRIEF.md`). Humaira hasn't been asked yet. Every other A-owned path stays A's. |
 | `assets/characters/**`, `assets/monsters/**`, `assets/env/**`, `assets/props/**` | A | Exported `.glb`, textures, AnimationLibrary glbs, extracted `MAT_*.tres`, and their `.import` files. |
 | `scenes/actors/*.tscn` | P | Wrapper scenes: CharacterBody3D root → instanced glb child + script, hit/hurtboxes, AnimationTree, BoneAttachment3D sockets. |
 | `scenes/levels/<zone>/<Zone>.tscn` | P | Root level scene. Contains only instances of the three sub-scenes below. |
