@@ -74,3 +74,20 @@ Iron, from the armpits to the waist.
   - Back: two horizontal battens and a rope-wrapped handle at the centre of mass (`shield_L`). No mirror on the shield.
 - **Staff:** 1.50 m, 32 mm across with a slight taper, an iron ferrule at the foot, a bronze cap at the top, and a rope grip at hand height (`weapon_R`).
 - **Chest mirror:** bronze disc 11 cm across with a 5 mm rim and a slightly convex polished face. The back has concentric relief bands and a central knob with a cord loop. Worn at mid chest facing forward, tied to the cuirass (`mirror_chest`). It is the only glint on the guardian.
+
+## Open minors from the clay review (2026-12-14)
+The rebuild passed all three review lenses. These minors are still open:
+- **Helmet:**
+  - in a low 3/4 view, the underside of the beak reads like a cap brim;
+  - the plume is 62 mm thick;
+  - a keel tab sits at the crest cup;
+  - unverified: whether the custom normals survive into Godot.
+- **Shoulder guards:** stepped front cut; lacing only at the top.
+- **Skirt:** a kink where the plates overlap; no dents on the high-poly.
+- **Garments:**
+  - knee cuff 11–14 mm thick (limit 8);
+  - pits at the elbows;
+  - the collar reads as a plain V;
+  - the leg wraps and shoes are plain;
+  - the billow is uneven around the leg.
+- **Cloth pose test (rig step):** fails with 1.2 mm at the armpit and 4 folded hakama faces. `build_cloth.py` exits 1 because of it.

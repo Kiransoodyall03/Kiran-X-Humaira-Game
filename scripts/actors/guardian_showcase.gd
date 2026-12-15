@@ -16,6 +16,10 @@ const MIRROR_NORMAL := Vector3(0.0, 0.0687, 0.9976)
 const GRIP_OFF := Vector3(0.010, -0.024, 0.0)
 ## Height of the staff's origin (its rope grip): its foot then stands on the ground (assemble.py STAFF_GRIP_Z).
 const STAFF_GRIP_Y := 0.80
+## Skin tone per variant, multiplied over the skin texture (spec "Variants": three skin tones as material tints).
+const SKIN_TONES := {"A": Color(1.0, 1.0, 1.0), "B": Color(0.86, 0.76, 0.66), "C": Color(1.0, 0.93, 0.84)}
+## Material name export_wip.py gives the textured body.
+const SKIN_MATERIAL := "guardian_skin"
 
 @export_enum("A", "B", "C") var variant: String = "A"
 
@@ -31,6 +35,7 @@ func _ready() -> void:
 			var index: int = mesh.find_blend_shape_by_name("variant_" + v)
 			if index >= 0:
 				mesh.set_blend_shape_value(index, 1.0 if v == variant else 0.0)
+		_tone_skin(mesh)
 	var skeletons: Array[Node] = find_children("*", "Skeleton3D", true, false)
 	if skeletons.is_empty():
 		push_warning("guardian model has no Skeleton3D")
@@ -49,6 +54,22 @@ func _ready() -> void:
 	_attach(skeleton, _staff, "hand_r", Transform3D(upright, upright * staff_at))
 	var facing: Basis = Basis.looking_at(-MIRROR_NORMAL, Vector3.UP)
 	_attach(skeleton, _mirror, "spine_03", Transform3D(upright * facing, upright * MIRROR_POINT))
+
+
+## Gives the skin surfaces of `mesh` their own copy of the skin material: subsurface scattering and the variant's tone.
+func _tone_skin(mesh: MeshInstance3D) -> void:
+	if mesh.mesh == null:
+		return
+	for surface: int in mesh.mesh.get_surface_count():
+		var skin: BaseMaterial3D = mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+		if skin == null or skin.resource_name != SKIN_MATERIAL:
+			continue
+		skin = skin.duplicate() as BaseMaterial3D
+		skin.albedo_color = SKIN_TONES[variant]
+		skin.subsurf_scatter_enabled = true
+		skin.subsurf_scatter_skin_mode = true
+		skin.subsurf_scatter_strength = 0.3
+		mesh.set_surface_override_material(surface, skin)
 
 
 ## Plays the carry pose and applies it now, so the props can be placed on the posed hands.
