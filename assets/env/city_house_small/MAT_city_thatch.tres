@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0jjf6kaoy2bx"]
+
+[ext_resource type="Shader" path="res://shaders/city_surface.gdshader" id="1_441nh"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_albedo.png" id="2_xjghn"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_normal.png" id="3_jfcw6"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_orm.png" id="4_thu5m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_441nh")
+shader_parameter/albedo_tex = ExtResource("2_xjghn")
+shader_parameter/normal_tex = ExtResource("3_jfcw6")
+shader_parameter/orm_tex = ExtResource("4_thu5m")
+shader_parameter/eave_shade = 0.0
+shader_parameter/moss_amount = 0.8
+shader_parameter/wall_tint = 0.6

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ckeau381ntkfo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucado"]
+albedo_color = Color(0.72, 0.55, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_2102t"]
+material = SubResource("StandardMaterial3D_ucado")
+size = Vector3(2, 0.2, 6.5795135)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aresv"]
+size = Vector3(2, 0.2, 6.5795135)
+
+[node name="RiverRamp" type="StaticBody3D" unique_id=1053668655]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=338407274]
+
+[node name="Slope" type="MeshInstance3D" parent="GreyboxMesh" unique_id=129815387]
+transform = Transform3D(1, 0, 0, 0, 0.9119215, -0.41036466, 0, 0.41036466, 0.9119215, 0, 1.2588079, -3.0410364)
+mesh = SubResource("BoxMesh_2102t")
+
+[node name="SlopeShape" type="CollisionShape3D" parent="." unique_id=1431686735]
+transform = Transform3D(1, 0, 0, 0, 0.9119215, -0.41036466, 0, 0.41036466, 0.9119215, 0, 1.2588079, -3.0410364)
+shape = SubResource("BoxShape3D_aresv")

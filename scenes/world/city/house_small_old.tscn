@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://di5h8bjcfv7rs"]
+
+[ext_resource type="PackedScene" uid="uid://cywyli7at68yp" path="res://assets/env/city_house_small/SM_city_house_small_old.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_neqq8"]
+size = Vector3(6, 2.6, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hu1r4"]
+points = PackedVector3Array(-3.5, -1.1, -3, -3.5, -1.1, 3, 0, 1.1, -3, 3.5, -1.1, -3, 3.5, -1.1, 3, 0, 1.1, 3)
+
+[node name="HouseSmallOld" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_neqq8")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+shape = SubResource("ConvexPolygonShape3D_hu1r4")

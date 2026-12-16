@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://qrxq5300wm5y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucado"]
+albedo_color = Color(0.72, 0.55, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_8cnxb"]
+material = SubResource("StandardMaterial3D_ucado")
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suqus"]
+size = Vector3(2, 0.2, 2)
+
+[node name="RoofPlank" type="StaticBody3D" unique_id=1520912632]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=929447344]
+
+[node name="Deck" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1906598920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_8cnxb")
+
+[node name="DeckShape" type="CollisionShape3D" parent="." unique_id=2060119022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_suqus")

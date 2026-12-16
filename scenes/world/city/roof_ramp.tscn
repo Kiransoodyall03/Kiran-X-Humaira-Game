@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cjp3xiunp7cji"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucado"]
+albedo_color = Color(0.72, 0.55, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_hmtn0"]
+material = SubResource("StandardMaterial3D_ucado")
+size = Vector3(2, 0.2, 5.4626)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1brh"]
+size = Vector3(2, 0.2, 5.4626)
+
+[node name="RoofRamp" type="StaticBody3D" unique_id=1667046358]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1175286260]
+
+[node name="Slope" type="MeshInstance3D" parent="GreyboxMesh" unique_id=314468943]
+transform = Transform3D(1, 0, 0, 0, 0.91531503, -0.40273863, 0, 0.40273863, 0.91531503, 0, 1.0084685, -2.540274)
+mesh = SubResource("BoxMesh_hmtn0")
+
+[node name="SlopeShape" type="CollisionShape3D" parent="." unique_id=1406951324]
+transform = Transform3D(1, 0, 0, 0, 0.91531503, -0.40273863, 0, 0.40273863, 0.91531503, 0, 1.0084685, -2.540274)
+shape = SubResource("BoxShape3D_n1brh")

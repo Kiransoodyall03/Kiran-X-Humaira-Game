@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bind72e8khtj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_aooer"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7xim"]
+size = Vector3(0.8, 3.4, 0.8)
+
+[node name="PalisadeCorner" type="StaticBody3D" unique_id=1306321162]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=2010048372]
+
+[node name="Post" type="MeshInstance3D" parent="GreyboxMesh" unique_id=621630562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("BoxMesh_aooer")
+
+[node name="PostShape" type="CollisionShape3D" parent="." unique_id=745902097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("BoxShape3D_o7xim")

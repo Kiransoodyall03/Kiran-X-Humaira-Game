@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dwxc55vruyn1j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucado"]
+albedo_color = Color(0.72, 0.55, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_8rrji"]
+material = SubResource("StandardMaterial3D_ucado")
+size = Vector3(6, 0.3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ux0g"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(6, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8b02k"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(6, 0.15, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40n4f"]
+size = Vector3(6, 0.3, 4)
+
+[node name="Bridge" type="StaticBody3D" unique_id=584185837]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1460805606]
+
+[node name="Deck" type="MeshInstance3D" parent="GreyboxMesh" unique_id=648038677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("BoxMesh_8rrji")
+
+[node name="RailN" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1917083629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.9)
+mesh = SubResource("BoxMesh_2ux0g")
+
+[node name="RailS" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1539959787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.9)
+mesh = SubResource("BoxMesh_8b02k")
+
+[node name="DeckShape" type="CollisionShape3D" parent="." unique_id=2051303357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("BoxShape3D_40n4f")

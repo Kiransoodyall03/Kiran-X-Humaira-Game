@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b00ttvsabqqss"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jh70m"]
+albedo_color = Color(0.45, 0.36, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_0eh5n"]
+material = SubResource("StandardMaterial3D_jh70m")
+size = Vector3(6, 2.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_5xl7k"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.1, 1.9, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hqud"]
+size = Vector3(6, 1.1, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dg5hl"]
+size = Vector3(6, 1.1, 6)
+
+[node name="Workshop" type="StaticBody3D" unique_id=662658434]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1388886724]
+
+[node name="Body" type="MeshInstance3D" parent="GreyboxMesh" unique_id=70619656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("BoxMesh_0eh5n")
+
+[node name="Door" type="MeshInstance3D" parent="GreyboxMesh" unique_id=260175419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02, 0.95, 0)
+mesh = SubResource("BoxMesh_5xl7k")
+
+[node name="LowerShape" type="CollisionShape3D" parent="." unique_id=861335843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_3hqud")
+
+[node name="UpperShape" type="CollisionShape3D" parent="." unique_id=967534743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+shape = SubResource("BoxShape3D_dg5hl")

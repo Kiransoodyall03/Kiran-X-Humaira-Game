@@ -7,6 +7,7 @@ P = Kiran (programmer) · A = Humaira (designer/modeler/animator)
 |---|---|---|
 | `source_art/**` | A | .blend working files. Lock before editing (`git lfs lock` or Anchorpoint). Godot ignores this folder (`.gdignore`). |
 | `source_art/characters/guardian/**`, `assets/characters/guardian/**` | P | Exception on Kiran's decision (2026-12-07): guardian art is built by P by Blender script (`source_art/characters/guardian/scripts/`, work order `docs/design/guardians/guardian_production_BRIEF.md`). Humaira hasn't been asked yet. Every other A-owned path stays A's. |
+| `source_art/env/city_house_small/**`, `assets/env/city_house_small/**` | P | Exception on Kiran's decision (2026-12-15): the city's small common house is built by P by Blender script (`docs/design/city/HOUSE_SMALL_SPEC.md`). Widened 2026-12-16 to its three variations (`docs/design/city/HOUSE_SMALL_VARIANTS_PLAN.md`). Those four houses only. Humaira hasn't been asked yet. |
 | `assets/characters/**`, `assets/monsters/**`, `assets/env/**`, `assets/props/**` | A | Exported `.glb`, textures, AnimationLibrary glbs, extracted `MAT_*.tres`, and their `.import` files. |
 | `scenes/actors/*.tscn` | P | Wrapper scenes: CharacterBody3D root → instanced glb child + script, hit/hurtboxes, AnimationTree, BoneAttachment3D sockets. |
 | `scenes/levels/<zone>/<Zone>.tscn` | P | Root level scene. Contains only instances of the three sub-scenes below. |
@@ -28,7 +29,7 @@ P = Kiran (programmer) · A = Humaira (designer/modeler/animator)
 | `VISION.md`, `NAMING.md` | Both (edit only in the joint session; otherwise propose via comment) | — |
 | `CHARACTER_BIBLE.md`, `WORLD_BIBLE.md`, `ITEM_TEXT.md` | P | A |
 | `COMBAT_SPEC.md`, `BOSS_TEMPLATE.md`, `ANIMATION_CLIPS.md` | P | A |
-| `ZONE01.md` | P (layout sections) / A (visual sections) | each other |
+| `ZONE01.md`, `CITY.md` | P (layout sections) / A (visual sections) | each other |
 | `ART_BIBLE.md` | A | P |
 
 > **P = Kiran** (programmer) · **A = Humaira** (designer: modeling, rigging, animation)

@@ -1,18 +1,21 @@
 extends SceneTree
-## Rebuilds Zone 01's navigation (docs/COMBAT_SPEC.md "Level navigation"):
-##  1. NavSource/BlockerFootprints in scenes/levels/zone01/Zone01_Gameplay.tscn: one
+## Rebuilds a level's navigation (docs/COMBAT_SPEC.md "Level navigation"), Zone 01's unless
+## `-- city_common` is passed:
+##  1. NavSource/BlockerFootprints in the level's _Gameplay.tscn: one
 ##     NavigationObstacle3D per solid blocker below the Blockers node (walls, pillars, the
 ##     arena landmark), the footprint of its box collision. Blockers are not in the nav source
 ##     group, so their tops never become walkable islands; their footprints carve the
 ##     navmeshes instead (grown by each profile's agent radius).
-##  2. data/navigation/zone01_nav_human.tres and zone01_nav_large.tres, baked from the source
+##  2. data/navigation/<level>_nav_human.tres and <level>_nav_large.tres, baked from the source
 ##     group with the profiles in data/world/nav_profiles.tres, with the shortcut gate closed.
 ## Existing UIDs are kept. Run after moving greybox pieces or changing nav_profiles.tres:
 ##   godot --headless --path . --script res://scripts/levels/rebuild_zone01_navmesh.gd
+##   (the city district: add ` -- city_common`)
 
-const GAMEPLAY: String = "res://scenes/levels/zone01/Zone01_Gameplay.tscn"
-const HUMAN: String = "res://data/navigation/zone01_nav_human.tres"
-const LARGE: String = "res://data/navigation/zone01_nav_large.tres"
+const LEVELS: Dictionary[String, String] = {
+	"zone01": "res://scenes/levels/zone01/Zone01_Gameplay.tscn",
+	"city_common": "res://scenes/levels/city_common/CityCommon_Gameplay.tscn",
+}
 const BLOCKERS: NodePath = ^"Blockers"
 const FOOTPRINTS: NodePath = ^"NavSource/BlockerFootprints"
 ## The footprint reaches this far below a blocker's bottom, so the floor it stands on is
@@ -25,19 +28,25 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var scene: PackedScene = rebuild_footprints()
-	var ok: bool = scene != null and await bake(scene, root)
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var level: String = args[0] if args.size() > 0 else "zone01"
+	if not LEVELS.has(level):
+		printerr("unknown level '%s' (have %s)" % [level, LEVELS.keys()])
+		quit(1)
+		return
+	var scene: PackedScene = rebuild_footprints(LEVELS[level])
+	var ok: bool = scene != null and await bake(scene, root, level)
 	quit(0 if ok else 1)
 
 
 ## Regenerates the footprint obstacles from the blockers and saves the scene. Returns the
 ## saved scene, or null on failure.
-static func rebuild_footprints() -> PackedScene:
-	var gp: Node3D = (load(GAMEPLAY) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_MAIN) as Node3D
+static func rebuild_footprints(gameplay: String) -> PackedScene:
+	var gp: Node3D = (load(gameplay) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_MAIN) as Node3D
 	var blockers: Node3D = gp.get_node_or_null(BLOCKERS) as Node3D
 	var footprints: Node3D = gp.get_node_or_null(FOOTPRINTS) as Node3D
 	if blockers == null or footprints == null:
-		printerr("Zone01_Gameplay needs %s and %s" % [BLOCKERS, FOOTPRINTS])
+		printerr("%s needs %s and %s" % [gameplay, BLOCKERS, FOOTPRINTS])
 		gp.free()
 		return null
 	for child: Node in footprints.get_children():
@@ -69,14 +78,14 @@ static func rebuild_footprints() -> PackedScene:
 	var scene: PackedScene = PackedScene.new()
 	var err: Error = scene.pack(gp)
 	gp.free()
-	if err != OK or not _save(scene, GAMEPLAY):
+	if err != OK or not _save(scene, gameplay):
 		return null
 	print("%d blocker footprints" % count)
 	return scene
 
 
 ## Bakes both navmeshes from `scene` (added under `tree_root`, gate closed) and saves them.
-static func bake(scene: PackedScene, tree_root: Node) -> bool:
+static func bake(scene: PackedScene, tree_root: Node, level: String) -> bool:
 	var gp: Node3D = scene.instantiate() as Node3D
 	tree_root.add_child(gp)
 	await tree_root.get_tree().process_frame
@@ -87,8 +96,8 @@ static func bake(scene: PackedScene, tree_root: Node) -> bool:
 		printerr("the shortcut gate must be closed for the bake")
 	else:
 		var group: StringName = nav.human_region.navigation_mesh.geometry_source_group_name
-		ok = _bake_region(nav.human_region, nav.config, false, group, HUMAN) \
-			and _bake_region(nav.large_region, nav.config, true, group, LARGE)
+		ok = _bake_region(nav.human_region, nav.config, false, group, "res://data/navigation/%s_nav_human.tres" % level) \
+			and _bake_region(nav.large_region, nav.config, true, group, "res://data/navigation/%s_nav_large.tres" % level)
 	tree_root.remove_child(gp)
 	gp.queue_free()
 	return ok

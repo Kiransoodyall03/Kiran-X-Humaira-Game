@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bntwi5f23r2eh"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/city_common/CityCommon_Gameplay.tscn" id="1_5dl3j"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7kaf6"]
+
+[sub_resource type="Sky" id="Sky_2048u"]
+sky_material = SubResource("ProceduralSkyMaterial_7kaf6")
+
+[sub_resource type="Environment" id="Environment_jr3hl"]
+background_mode = 2
+sky = SubResource("Sky_2048u")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[node name="CityCommon" type="Node3D" unique_id=2020415588]
+
+[node name="CityCommon_Gameplay" type="Node3D" parent="." unique_id=2053335942 instance=ExtResource("1_5dl3j")]
+
+[node name="TEMP_PlaceholderLighting" type="Node3D" parent="." unique_id=1376610345]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="TEMP_PlaceholderLighting" unique_id=185304515]
+environment = SubResource("Environment_jr3hl")
+
+[node name="Sun" type="DirectionalLight3D" parent="TEMP_PlaceholderLighting" unique_id=987779444]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0

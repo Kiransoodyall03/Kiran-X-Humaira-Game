@@ -23,6 +23,7 @@ reports/
 
 # Guardian build downloads, extracted packs and the isolated Blender profile (fetch_assets.py gets them again)
 source_art/characters/guardian/_cache/
+source_art/env/city_house_small/_cache/
 
 # Python bytecode, and renders from the design kit scripts (docs/design/heroine/kit/render_*.py)
 __pycache__/

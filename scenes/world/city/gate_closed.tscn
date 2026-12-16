@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://drqjhjws551oi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_3hupn"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.5, 4, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s1wxn"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.5, 4, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8330i"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(5.6, 0.5, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gstld"]
+albedo_color = Color(0.55, 0.2, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_m4k6b"]
+material = SubResource("StandardMaterial3D_gstld")
+size = Vector3(4, 4, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4q1k"]
+size = Vector3(0.5, 4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22ovb"]
+size = Vector3(0.5, 4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c2lb5"]
+size = Vector3(5.6, 0.5, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ua6yf"]
+size = Vector3(4, 4, 0.3)
+
+[node name="GateClosed" type="StaticBody3D" unique_id=439321695]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1395374103]
+
+[node name="PostL" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1295085257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, 0)
+mesh = SubResource("BoxMesh_3hupn")
+
+[node name="PostR" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1271711593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 2, 0)
+mesh = SubResource("BoxMesh_s1wxn")
+
+[node name="Lintel" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1364018970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+mesh = SubResource("BoxMesh_8330i")
+
+[node name="Doors" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1735856378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("BoxMesh_m4k6b")
+
+[node name="PostLShape" type="CollisionShape3D" parent="." unique_id=722490346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, 0)
+shape = SubResource("BoxShape3D_d4q1k")
+
+[node name="PostRShape" type="CollisionShape3D" parent="." unique_id=264578377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 2, 0)
+shape = SubResource("BoxShape3D_22ovb")
+
+[node name="LintelShape" type="CollisionShape3D" parent="." unique_id=1203861601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+shape = SubResource("BoxShape3D_c2lb5")
+
+[node name="DoorsShape" type="CollisionShape3D" parent="." unique_id=281050566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_ua6yf")

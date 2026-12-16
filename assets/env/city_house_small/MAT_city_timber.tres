@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d3qpbogq404j2"]
+
+[ext_resource type="Shader" path="res://shaders/city_surface.gdshader" id="1_pltew"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_timber_albedo.png" id="2_w0fmn"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_timber_normal.png" id="3_5mec4"]
+[ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_timber_orm.png" id="4_141yq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pltew")
+shader_parameter/albedo_tex = ExtResource("2_w0fmn")
+shader_parameter/normal_tex = ExtResource("3_5mec4")
+shader_parameter/orm_tex = ExtResource("4_141yq")
+shader_parameter/eave_shade = 0.35
+shader_parameter/moss_amount = 0.0
+shader_parameter/board_bands = 6.0

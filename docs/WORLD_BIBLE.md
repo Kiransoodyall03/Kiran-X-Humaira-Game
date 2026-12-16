@@ -42,5 +42,7 @@ Each pair of factions shares one interest and has one hard conflict. No pure vil
 ## Places
 _(Zone list is an open question; add as decided. Zone 1 → `ZONE01.md`.)_
 
+- **The city** (name TBD): the first major organized city. A circle with the guardian stronghold at the centre; wealth falls toward the edge. Also the political centre. → `CITY.md` (draft).
+
 ## Never reveal (in game)
 - _(secrets the game hints at but never states)_

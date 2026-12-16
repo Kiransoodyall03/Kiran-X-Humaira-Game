@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b8hm01fsf7sk6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ha764"]
+albedo_color = Color(0.58, 0.52, 0.43, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_je66t"]
+material = SubResource("StandardMaterial3D_ha764")
+size = Vector3(5, 2.6, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_clc5r"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.1, 2.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qghl4"]
+material = SubResource("StandardMaterial3D_mhgfa")
+size = Vector3(0.1, 2.2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jod3c"]
+albedo_color = Color(0.62, 0.54, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_a528a"]
+material = SubResource("StandardMaterial3D_jod3c")
+size = Vector3(6, 2.2, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04kpd"]
+size = Vector3(5, 2.6, 10)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fffhv"]
+points = PackedVector3Array(3, -1.1, 5.499999, 0, 1.1, 5.499999, -3, -1.1, 5.499999, 3, -1.1, -5.5, 0, 1.1, -5.5, -3, -1.1, -5.5)
+
+[node name="HouseLong" type="StaticBody3D" unique_id=1551328300]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=721911283]
+
+[node name="Walls" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1539097932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_je66t")
+
+[node name="DoorW" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1904670935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.52, 1.1, 2)
+mesh = SubResource("BoxMesh_clc5r")
+
+[node name="DoorE" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1089819273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.52, 1.1, 2)
+mesh = SubResource("BoxMesh_qghl4")
+
+[node name="Roof" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1346780603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+mesh = SubResource("PrismMesh_a528a")
+
+[node name="WallsShape" type="CollisionShape3D" parent="." unique_id=1761153036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_04kpd")
+
+[node name="RoofShape" type="CollisionShape3D" parent="." unique_id=1891402529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+shape = SubResource("ConvexPolygonShape3D_fffhv")
