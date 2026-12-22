@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_willow_many.glb" id="1_dlw5i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2rd7m"]
+size = Vector3(0.756, 1, 0.756)
+
+[node name="WillowMany" type="StaticBody3D" unique_id=2140936771]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." unique_id=274062524 instance=ExtResource("1_dlw5i")]
+
+[node name="TrunkShape" type="CollisionShape3D" parent="." unique_id=159113135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_2rd7m")

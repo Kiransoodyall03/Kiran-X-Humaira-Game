@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_knotweed.glb" id="1_qg5ig"]
+
+[node name="Knotweed" type="Node3D" unique_id=1459883452]
+
+[node name="Model" type="Node3D" parent="." unique_id=395104535 instance=ExtResource("1_qg5ig")]

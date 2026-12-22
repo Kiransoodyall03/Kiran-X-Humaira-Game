@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://c6fkegd1rrg23"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqxv6"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_u1fcy"]
+material = SubResource("StandardMaterial3D_lqxv6")
+size = Vector3(4, 3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqgym"]
+albedo_color = Color(0.33, 0.29, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_yqrpf"]
+material = SubResource("StandardMaterial3D_vqgym")
+size = Vector3(5, 2.2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jetnc"]
+albedo_color = Color(0.45, 0.36, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_w13uo"]
+material = SubResource("StandardMaterial3D_jetnc")
+size = Vector3(1.1, 1.9, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdyqh"]
+transparency = 1
+albedo_color = Color(0.75, 0.75, 0.75, 0.16)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_w1jlw"]
+material = SubResource("StandardMaterial3D_wdyqh")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_4hxyx"]
+material = SubResource("StandardMaterial3D_wdyqh")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_cyhfq"]
+material = SubResource("StandardMaterial3D_wdyqh")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_jfhs2"]
+material = SubResource("StandardMaterial3D_wdyqh")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pycdm"]
+size = Vector3(4, 3, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l7d4s"]
+points = PackedVector3Array(-2.5, -1.1, -2.5, -2.5, -1.1, 2.5, 0, 1.1, -2.5, 2.5, -1.1, -2.5, 2.5, -1.1, 2.5, 0, 1.1, 2.5)
+
+[node name="Smokehouse" type="StaticBody3D" unique_id=1878310613]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=443880270]
+
+[node name="Walls" type="MeshInstance3D" parent="GreyboxMesh" unique_id=2098071327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_u1fcy")
+
+[node name="Roof" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1878404322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+mesh = SubResource("PrismMesh_yqrpf")
+
+[node name="Door" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1734218959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 2.03)
+mesh = SubResource("BoxMesh_w13uo")
+
+[node name="Smoke0" type="MeshInstance3D" parent="GreyboxMesh" unique_id=2016107837]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 5.4, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_w1jlw")
+
+[node name="Smoke1" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1070759237]
+transform = Transform3D(2.7, 0, 0, 0, 2.7, 0, 0, 0, 2.7, 0.25, 7.1, 0.4)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_4hxyx")
+
+[node name="Smoke2" type="MeshInstance3D" parent="GreyboxMesh" unique_id=736152677]
+transform = Transform3D(3.8, 0, 0, 0, 3.8, 0, 0, 0, 3.8, 1, 8.8, 0.8)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_cyhfq")
+
+[node name="Smoke3" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1627931935]
+transform = Transform3D(4.9, 0, 0, 0, 4.9, 0, 0, 0, 4.9, 2.25, 10.5, 1.2)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_jfhs2")
+
+[node name="WallsShape" type="CollisionShape3D" parent="." unique_id=2146697560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_pycdm")
+
+[node name="RoofShape" type="CollisionShape3D" parent="." unique_id=1823278130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+shape = SubResource("ConvexPolygonShape3D_l7d4s")

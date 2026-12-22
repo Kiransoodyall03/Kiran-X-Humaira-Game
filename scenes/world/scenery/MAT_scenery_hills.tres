@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/green = Color(0.40, 0.44, 0.33, 1)
+shader_parameter/dry = Color(0.55, 0.62, 0.72, 1)
+shader_parameter/cutout = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/glow_through = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/variety = 0.0
+shader_parameter/sway = 0.0
+shader_parameter/flutter = 0.0

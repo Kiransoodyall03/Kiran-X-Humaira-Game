@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_litter_stones.glb" id="1_xc8sk"]
+
+[node name="LitterStones" type="Node3D" unique_id=1944895497]
+
+[node name="Model" type="Node3D" parent="." unique_id=1946822253 instance=ExtResource("1_xc8sk")]

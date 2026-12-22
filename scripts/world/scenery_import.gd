@@ -1,0 +1,36 @@
+@tool
+extends EditorScenePostImport
+## Finishes a scenery model as Godot imports it: shared materials by name, and the light "_far" mesh takes over from
+## the detailed one past FAR_SWITCH. See docs/design/scenery/SCENERY_PLAN.md.
+
+const FAR_SWITCH := {"tree": 34.0, "plant": 20.0}
+const LOW := 1.2 ## Pieces this short (metres) with no far mesh are not drawn beyond LOW_GONE.
+const LOW_GONE := 45.0
+const TINY := 0.45 ## Grass and litter below this cast no shadow: over a thousand of them stand in one district.
+const MATERIALS := "res://scenes/world/scenery/MAT_%s.tres"
+
+
+func _post_import(scene: Node) -> Object:
+	var meshes: Array[Node] = scene.find_children("*", "MeshInstance3D", true, false)
+	var has_far: bool = meshes.any(func(m: Node) -> bool: return String(m.name).ends_with("_far"))
+	for node: Node in meshes:
+		var part := node as MeshInstance3D
+		for i: int in part.mesh.get_surface_count():
+			var path: String = MATERIALS % part.mesh.surface_get_material(i).resource_name
+			if not ResourceLoader.exists(path):
+				push_error("Scenery: no material %s for %s" % [path, get_source_file()])
+				continue
+			part.mesh.surface_set_material(i, load(path) as Material)
+		if part.name == &"SM_basin_hills":
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif has_far:
+			var switch: float = FAR_SWITCH["tree" if part.mesh.get_aabb().size.y > 3.5 else "plant"]
+			if String(part.name).ends_with("_far"):
+				part.visibility_range_begin = switch
+			else:
+				part.visibility_range_end = switch
+		elif part.mesh.get_aabb().size.y < LOW:
+			part.visibility_range_end = LOW_GONE
+			if part.mesh.get_aabb().size.y < TINY:
+				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return scene

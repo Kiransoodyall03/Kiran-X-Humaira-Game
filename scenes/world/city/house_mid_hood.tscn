@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b677u68wwvuns"]
+
+[ext_resource type="PackedScene" uid="uid://001m4pfh3gqi" path="res://assets/env/city_house_mid/SM_city_house_mid_hood.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3cq7a"]
+size = Vector3(7, 2.6, 6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_shpkn"]
+points = PackedVector3Array(-3.88, 2.85, -3.5, -3.88, 2.85, 3.5, -3.88, 5.45, 0, -3.75, 2.56, -3, -3.75, 2.56, 3, 3.88, 2.85, -3.5, 3.88, 2.85, 3.5, 3.88, 5.45, 0, 3.75, 2.56, -3, 3.75, 2.56, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6e5b"]
+size = Vector3(0.13, 2.5, 1.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmmg7"]
+size = Vector3(0.13, 2.5, 1.16)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjw8j"]
+points = PackedVector3Array(-1.15, 2.55, -0.95, 1.15, 2.55, -0.95, 0, 3.4, -0.95, -0.85, 2.46, -0.95, 0.85, 2.46, -0.95, -1.15, 2.55, 0.9, 1.15, 2.55, 0.9, 0, 3.4, 0.9, -0.85, 2.46, 0.9, 0.85, 2.46, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_baske"]
+size = Vector3(0.36, 0.37, 0.36)
+
+[node name="HouseMidHood" type="StaticBody3D" unique_id=788851368]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="." unique_id=818625880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_3cq7a")
+
+[node name="RoofShape" type="CollisionShape3D" parent="." unique_id=111798686]
+shape = SubResource("ConvexPolygonShape3D_shpkn")
+
+[node name="Hood" type="StaticBody3D" parent="." unique_id=1829561416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 3.62)
+collision_mask = 0
+
+[node name="SideLShape" type="CollisionShape3D" parent="Hood" unique_id=377222737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.785, 1.25, -0.04)
+shape = SubResource("BoxShape3D_b6e5b")
+
+[node name="SideRShape" type="CollisionShape3D" parent="Hood" unique_id=1733551075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.785, 1.25, -0.04)
+shape = SubResource("BoxShape3D_kmmg7")
+
+[node name="HoodRoofShape" type="CollisionShape3D" parent="Hood" unique_id=680656924]
+shape = SubResource("ConvexPolygonShape3D_wjw8j")
+
+[node name="BasketShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.185, 3.3)
+shape = SubResource("BoxShape3D_baske")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_driftwood.glb" id="1_rsn1d"]
+
+[node name="Driftwood" type="Node3D" unique_id=29296165]
+
+[node name="Model" type="Node3D" parent="." unique_id=123095735 instance=ExtResource("1_rsn1d")]

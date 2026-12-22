@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://clj3kaqis4xk4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqxv6"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vb8yr"]
+material = SubResource("StandardMaterial3D_lqxv6")
+top_radius = 0.4
+bottom_radius = 0.65
+height = 6.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhj4p"]
+albedo_color = Color(0.8, 0.74, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tedxm"]
+material = SubResource("StandardMaterial3D_lhj4p")
+top_radius = 0.7
+bottom_radius = 0.72
+height = 0.22
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_3nruy"]
+material = SubResource("StandardMaterial3D_lhj4p")
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aruaq"]
+material = SubResource("StandardMaterial3D_lhj4p")
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kjl5e"]
+material = SubResource("StandardMaterial3D_lhj4p")
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j0f0h"]
+material = SubResource("StandardMaterial3D_lhj4p")
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esmph"]
+albedo_color = Color(0.22, 0.3, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_a8gb1"]
+material = SubResource("StandardMaterial3D_esmph")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_ltel4"]
+material = SubResource("StandardMaterial3D_esmph")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_edogs"]
+material = SubResource("StandardMaterial3D_esmph")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_ltg3c"]
+material = SubResource("StandardMaterial3D_esmph")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kn2s0"]
+albedo_color = Color(0.78, 0.74, 0.64, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_m5864"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.35, 0.12, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhqs1"]
+size = Vector3(1.1, 6, 1.1)
+
+[node name="RopeTree" type="StaticBody3D" unique_id=2051006268]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1087695115]
+
+[node name="Trunk" type="MeshInstance3D" parent="GreyboxMesh" unique_id=919016994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("CylinderMesh_vb8yr")
+
+[node name="Rope" type="MeshInstance3D" parent="GreyboxMesh" unique_id=449118882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("CylinderMesh_tedxm")
+
+[node name="Tassel0" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1194336408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55068636, 1.35, 0.46383673)
+mesh = SubResource("BoxMesh_3nruy")
+
+[node name="Tassel1" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1365797935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46383673, 1.35, 0.55068636)
+mesh = SubResource("BoxMesh_aruaq")
+
+[node name="Tassel2" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1355317966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55068636, 1.35, -0.46383673)
+mesh = SubResource("BoxMesh_kjl5e")
+
+[node name="Tassel3" type="MeshInstance3D" parent="GreyboxMesh" unique_id=840036324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46383673, 1.35, -0.55068636)
+mesh = SubResource("BoxMesh_j0f0h")
+
+[node name="Crown46" type="MeshInstance3D" parent="GreyboxMesh" unique_id=763138029]
+transform = Transform3D(4.6, 0, 0, 0, 3.45, 0, 0, 0, 4.6, 0, 7.6, 0)
+mesh = SubResource("SphereMesh_a8gb1")
+
+[node name="Crown34" type="MeshInstance3D" parent="GreyboxMesh" unique_id=734365056]
+transform = Transform3D(3.4, 0, 0, 0, 2.55, 0, 0, 0, 3.4, 1.9, 6.6, 0.6)
+mesh = SubResource("SphereMesh_ltel4")
+
+[node name="Crown36" type="MeshInstance3D" parent="GreyboxMesh" unique_id=828089573]
+transform = Transform3D(3.6, 0, 0, 0, 2.7, 0, 0, 0, 3.6, -1.7, 6.8, -0.9)
+mesh = SubResource("SphereMesh_edogs")
+
+[node name="Crown30" type="MeshInstance3D" parent="GreyboxMesh" unique_id=594271621]
+transform = Transform3D(3, 0, 0, 0, 2.25, 0, 0, 0, 3, -0.3, 6.4, 1.8)
+mesh = SubResource("SphereMesh_ltg3c")
+
+[node name="Bowl" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1100650244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 1.1)
+mesh = SubResource("BoxMesh_m5864")
+
+[node name="TrunkShape" type="CollisionShape3D" parent="." unique_id=1991708966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_mhqs1")

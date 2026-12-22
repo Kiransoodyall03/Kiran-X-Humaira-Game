@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ca6xrfsgfmx3r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqxv6"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_lr5g3"]
+material = SubResource("StandardMaterial3D_lqxv6")
+size = Vector3(0.2, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lcy3u"]
+material = SubResource("StandardMaterial3D_lqxv6")
+size = Vector3(1.8, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p8qb7"]
+albedo_color = Color(0.5, 0.2, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_axpuu"]
+material = SubResource("StandardMaterial3D_p8qb7")
+size = Vector3(0.28, 0.8, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0udyu"]
+material = SubResource("StandardMaterial3D_p8qb7")
+size = Vector3(0.28, 0.8, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jetnc"]
+albedo_color = Color(0.45, 0.36, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_5usnl"]
+material = SubResource("StandardMaterial3D_jetnc")
+size = Vector3(0.6, 0.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0umg1"]
+size = Vector3(0.2, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eaw4q"]
+size = Vector3(0.6, 0.5, 0.6)
+
+[node name="HookPost" type="StaticBody3D" unique_id=1400602244]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1352711179]
+
+[node name="Post" type="MeshInstance3D" parent="GreyboxMesh" unique_id=188564282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_lr5g3")
+
+[node name="Bar" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1426775911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+mesh = SubResource("BoxMesh_lcy3u")
+
+[node name="Meat0" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1220795376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.85, 0)
+mesh = SubResource("BoxMesh_axpuu")
+
+[node name="Meat1" type="MeshInstance3D" parent="GreyboxMesh" unique_id=70291311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.85, 0)
+mesh = SubResource("BoxMesh_0udyu")
+
+[node name="Block" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1109149083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.25, 0.75)
+mesh = SubResource("BoxMesh_5usnl")
+
+[node name="PostShape" type="CollisionShape3D" parent="." unique_id=17470501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_0umg1")
+
+[node name="BlockShape" type="CollisionShape3D" parent="." unique_id=1308873097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.25, 0.75)
+shape = SubResource("BoxShape3D_eaw4q")

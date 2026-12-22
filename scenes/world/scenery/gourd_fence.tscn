@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_gourd_fence.glb" id="1_dlq5h"]
+
+[node name="GourdFence" type="Node3D" unique_id=888294267]
+
+[node name="Model" type="Node3D" parent="." unique_id=218282944 instance=ExtResource("1_dlq5h")]

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cnuleqvdoooch"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2gsq"]
+albedo_color = Color(0.45, 0.41, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_3src6"]
+material = SubResource("StandardMaterial3D_m2gsq")
+size = Vector3(3.2, 2.1, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqxv6"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_p17dr"]
+material = SubResource("StandardMaterial3D_lqxv6")
+size = Vector3(1.3, 1.45, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y4knt"]
+material = SubResource("StandardMaterial3D_lqxv6")
+size = Vector3(0.1, 0.1, 4.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jnrbr"]
+points = PackedVector3Array(1.6, -1.05, 1.8, 0, 1.05, 1.8, -1.6, -1.05, 1.8, 1.6, -1.05, -1.8, 0, 1.05, -1.8, -1.6, -1.05, -1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fr1at"]
+size = Vector3(3.1, 0.5, 3.5)
+
+[node name="ShackTent" type="StaticBody3D" unique_id=196960490]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=736679946]
+
+[node name="Thatch" type="MeshInstance3D" parent="GreyboxMesh" unique_id=643518263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("PrismMesh_3src6")
+
+[node name="Door" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1383819728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 1.8)
+mesh = SubResource("PrismMesh_p17dr")
+
+[node name="Ridge" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1911801830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("BoxMesh_y4knt")
+
+[node name="ThatchShape" type="CollisionShape3D" parent="." unique_id=1398690742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("ConvexPolygonShape3D_jnrbr")
+
+[node name="FootShape" type="CollisionShape3D" parent="." unique_id=1888302962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_fr1at")

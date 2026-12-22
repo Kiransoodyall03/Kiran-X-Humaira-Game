@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://biid7342qa3do"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onwwj"]
+albedo_color = Color(0.36, 0.36, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_orggf"]
+material = SubResource("StandardMaterial3D_onwwj")
+bottom_radius = 0.6
+height = 0.22
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjkb6"]
+albedo_color = Color(1, 0.45, 0.12, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.45, 0.12, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mc0k3"]
+material = SubResource("StandardMaterial3D_kjkb6")
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yi1ni"]
+size = Vector3(0.9, 0.22, 0.9)
+
+[node name="FirePit" type="StaticBody3D" unique_id=570657508]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=1143375433]
+
+[node name="Ring" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1778413055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_orggf")
+
+[node name="Embers" type="MeshInstance3D" parent="GreyboxMesh" unique_id=563148078]
+transform = Transform3D(0.7, 0, 0, 0, 0.25, 0, 0, 0, 0.7, 0, 0.22, 0)
+mesh = SubResource("SphereMesh_mc0k3")
+
+[node name="RingShape" type="CollisionShape3D" parent="." unique_id=797829535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+shape = SubResource("BoxShape3D_yi1ni")

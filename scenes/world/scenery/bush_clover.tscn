@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_bush_clover.glb" id="1_wys6w"]
+
+[node name="BushClover" type="Node3D" unique_id=1189245458]
+
+[node name="Model" type="Node3D" parent="." unique_id=717362584 instance=ExtResource("1_wys6w")]

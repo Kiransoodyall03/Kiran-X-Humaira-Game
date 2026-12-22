@@ -1,6 +1,6 @@
 # The city (name TBD)
 
-Owners: P (layout & gameplay sections) · A (visual sections) · Status: DRAFT 2026-12-15, for Kiran and Humaira to react to; first district greyboxed
+Owners: P (layout & gameplay sections) · A (visual sections) · Status: DRAFT 2026-12-15, for Kiran and Humaira to react to; Common and Outer slices greyboxed
 
 **Decided (Kiran, 2026-12-15):** one city that is the ordinary people's town, the guardian stronghold and the political centre together. It is the first major organized city. It is laid out as a circle with the stronghold in the middle, and wealth falls the further out you go.
 
@@ -23,6 +23,8 @@ All radii and heights are _(proposal)_, to be tested in greybox. Each ring is a 
 | 4 Outer | 160–240 m | 0 m | Farmers, refugees, the orphaned | Sunken thatched pit houses, sheds, broken fences, paddies | Few patrols; monsters get in |
 
 The whole circle is 480 m across: about 18 ha, roughly ten times Zone 01's footprint. At her 4.5 m/s walk, the edge to the centre is under a minute in a straight line, so bends and gates must make it feel longer. Bigger would only add empty ground.
+
+**Sections and economy:** the rings are divided into 17 sections: six are to be built, and three are greyboxed so far. What each one makes, who lives there and what she can trade are in [DISTRICTS_ECONOMY_PLAN](design/city/DISTRICTS_ECONOMY_PLAN.md) (plan, 2026-12-16).
 
 ## Keeping it ours
 A ring city with the powerful at the centre and the poor outside is close to both Attack on Titan **and Bleach's own city**. The layout is fine to use; these choices make it different:
@@ -61,8 +63,9 @@ graph LR
 Greybox checks (all in `tests/smoke/city_common_smoke_test.gd`):
 - [x] She walks from the outer gate to the middle gate by street, rooftop and river.
 - [x] The stronghold landmark is visible from the arrival point, the market and the rooftops.
-- [x] The shortcut opens only from the yard side and returns to the shrine (77 m → 33 m).
+- [x] The shortcut opens only from the yard side and returns to the shrine (81 m → 34 m).
 - [x] Patrol routes are walkable on the human navmesh.
+- [x] Every edge is closed higher than she can jump. (Fixed 2026-12-21: from the rooftop route she could land on a ledge beside the officials' fence.)
 
 **Run it:** open `scenes/levels/city_common/CityCommon.tscn` and press **F6**. Scene y = 0 is the Common ring's ground; the city centre is the scene origin, so other districts can share the same coordinates.
 
@@ -71,13 +74,19 @@ Every piece is its own scene in `scenes/world/city/`: `house_small` (and `house_
 
 1. In `CityCommon_Gameplay.tscn`, select a building and press **Ctrl+D**, or drag a scene in from `scenes/world/city/`.
 2. Solid things go under `Blockers/WedgeEast` or `WedgeWest`. Things she walks on (bridges, planks, ramps, flat roofs) go under `NavSource/WedgeEast` or `WedgeWest`. Snap to 1 m; each wedge has its own rotated grid.
-3. Rebake: `godot --headless --path . --script res://scripts/levels/rebuild_zone01_navmesh.gd -- city_common`
+3. Run the four commands under "After moving a building in the Common ring" in [SCENERY_PLAN](design/scenery/SCENERY_PLAN.md), in order: rebake, shape and paint the ground, rebake, replant. The ground is shaped round the buildings, so a rebake alone leaves a house over a ditch or a door in the weeds. `city_common_smoke_test.gd` catches it if you forget.
 
 **Changing a building scene changes every copy.** When Humaira's model is ready, it replaces the `GreyboxMesh` node inside that one scene; the collision stays.
 
 **`house_small` is the first finished building** (built by P by Blender script, see [HOUSE_SMALL_SPEC](design/city/HOUSE_SMALL_SPEC.md)). It has three [variations](design/city/HOUSE_SMALL_VARIANTS_PLAN.md): grass walls, a side door, and an old patched one. All are the same size with the same collision, so you can swap one for another without rebaking. Each kind is one mesh, and all share two materials. Each copy's brightness, greyness and moss come from where it stands, so just place it; don't scale it negatively or give a copy its own material. Rebuild: `python -I source_art/characters/guardian/scripts/blender_run.py source_art/env/city_house_small/scripts/build_house.py` (add `grass`, `side` or `old` for a variation, and `build_textures.py`), then `godot --headless --path . --import`.
 
+**The other buildings are designed but not modelled:** storehouse, long house, stalls, workshops, market tower, palisade, gates, bridge, lamps. See [COMMON_BUILDINGS_DESIGN](design/city/COMMON_BUILDINGS_DESIGN.md) (2026-12-22).
+
+**Three better-off houses are finished models too** (dues-keeper, woodworker, guardian's family): [HOUSE_MID_DESIGN](design/city/HOUSE_MID_DESIGN.md) (2026-12-22). Seven copies of `house_mid_corner`, `house_mid_lean` and `house_mid_hood` stand among the 33 small houses. Read its placing rules before you move one: some spots open a way round the shortcut gate.
+
 `city_silhouette.tscn` is the rest of the city as distant shapes: no collision, look only.
+
+**Plants, trees and stones** are in `scenes/world/scenery/`, with their research and rules in [SCENERY_PLAN](design/scenery/SCENERY_PLAN.md). `CityCommon_Scenery.tscn` is written by a script, and so is the ground: its lanes, ditches, banks and puddles are real height, worked out from the layout. **After moving buildings, run the four commands under "After moving a building" in SCENERY_PLAN, in that order.** Solid trees go under `Blockers/Trees`, fenced vegetable plots under `Blockers/Plots`. The Outer ring works the same way, with `place_outer.gd` and `paint_ground.gd -- city_outer`; its ground is still flat.
 
 ### Known limits
 - She can't climb or crouch yet, so the rooftops use ramps and planks, and the river is 2.7 m deep instead of a crawlspace. The space under raised storehouses is blocked.
@@ -85,6 +94,44 @@ Every piece is its own scene in `scenes/world/city/`: `house_small` (and `house_
 - The coloured boxes are debug marks for lantern light, patrols, hiding spots and routes.
 
 **Not in this district:** the other rings (simple silhouettes only), interiors, shops, dialogue, crowds, background loading. **Missing dependency:** guardian patrol and detection AI does not exist yet. Build it against this greybox, before final art.
+
+## Second district: the Outer ring (greybox built 2026-12-21)
+A 120° slice (four wedges) of ring 4, 2 m below the Common ring: the **Breach** (grey mud, right of the fence as you face the centre) and the **Killing Ground** (red-brown earth, left). Both follow section 5 of [DISTRICTS_ECONOMY_PLAN](design/city/DISTRICTS_ECONOMY_PLAN.md).
+
+```mermaid
+graph LR
+  A[Arrival: Far Paddies edge] --> Y[Scrap yard: large monster, gap in the palisade]
+  A --> LN[Lane under the bank]
+  Y --> LN
+  LN --> F[Market's outer gate, closed: beggars]
+  F --> P[Passage: lit, watched]
+  P --> K[Butchers' yard]
+  K --> B[Bridge] --> S[Slag bank: closed gate to the Forge Row]
+  Y --> D[Low: waste ditch under the fence] --> R[River bed]
+  R --> S
+  R --> W[Closed water gate to the Great Market]
+  D --> H[Hanging hides, plank bridge, pig pens] --> S
+  K --> SC{{Shortcut: one-way gate}}
+  SC -.opens back to.-> SH[Rope-tree shrine]
+```
+
+![Outer ring greybox](design/city/greybox_outer.png)
+
+Greybox checks (all in `tests/smoke/city_outer_smoke_test.gd`):
+- [x] She walks the lane to the forge gate, and the ditch, hides and river routes. The ditch and hides routes stay out of every lamp's light.
+- [x] The large monster can come in through the 12 m gap. No enemy notices her on arrival or at the shrine.
+- [x] The stronghold is in sight from the arrival point, the scrap yard and the shrine. (Close under the bank, the palisade hides it.)
+- [x] Every edge is closed higher than she can jump, and nothing beside the ramps lets her walk around the lit passage.
+- [x] Each section has loops for 15 walkers and 10 grey figures in place.
+- [x] The shortcut opens only from the Killing Ground (128 m → 90 m back to the shrine, and it skips the lit passage).
+
+**Run it:** open `scenes/levels/city_outer/CityOuter.tscn` and press **F6**. Rebake with `-- city_outer`.
+
+**New pieces** in `scenes/world/city/`: `shack_lean`, `shack_tent`, `shack_boards`, `pit_house`, `pit_house_patched`, `windbreak`, `fire_pit`, `hook_post`, `rope_tree`, `guard_post_ruined`, `scrap_heap`, `bone_heap`, `butcher_shed`, `pig_pen`, `hide_frame`, `smokehouse`, `bank_ramp`, `person_standin` (looks only) and `city_silhouette_outer`. Solid things go under `Blockers/<wedge>/Buildings`. All are grey stand-ins.
+
+**Shack roofs** have an invisible block on top, because the plan says they won't hold her. Pig pens are 1.5 m high so she can't jump in.
+
+**Limits:** the people don't move and the smoke, pigs and lamps have no rules yet. The gate to the Common ring is closed and the two city levels aren't joined. The story props (meat piles, hoe tag, essence ash) aren't placed.
 
 ## Performance target
 60 fps at 1080p on the RTX 3050 Laptop with 8 guardians in view and the painterly filter on (the bar in `design/guardians/guardian_production_BRIEF.md`). Measure it on one finished street corner before dressing the rest.
@@ -99,7 +146,7 @@ _Starting suggestions from P; Humaira hasn't reviewed them._
 ## Open decisions
 1. Is this district the vertical slice, or does it come after? (Scope lock is this week.)
 2. Does the theft happen here as the opening? If so, what is Zone 01: the land outside the walls?
-3. Who rules: the council, the order, or an uneasy split?
+3. ~~Who rules?~~ **Decided by Kiran, 2026-12-16:** an uneasy split. The order holds safety and takes the rice; the clan heads hold the iron.
 4. Where is the hideout: in the outer ring or outside the city?
 5. `VISION.md` is edited jointly. Its "hideout hub" structure needs a line about the city if both agree.
 6. How does this city relate to the later city in `WORLD_BIBLE.md`: the same place, or is it destroyed?

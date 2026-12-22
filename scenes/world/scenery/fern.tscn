@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_fern.glb" id="1_rjl87"]
+
+[node name="Fern" type="Node3D" unique_id=1985389399]
+
+[node name="Model" type="Node3D" parent="." unique_id=591371034 instance=ExtResource("1_rjl87")]

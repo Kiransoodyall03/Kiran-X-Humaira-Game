@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_arrowhead.glb" id="1_56h01"]
+
+[node name="Arrowhead" type="Node3D" unique_id=1227404353]
+
+[node name="Model" type="Node3D" parent="." unique_id=1590144874 instance=ExtResource("1_56h01")]

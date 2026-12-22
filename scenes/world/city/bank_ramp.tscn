@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://g6ap2wd6kv4o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvwll"]
+albedo_color = Color(0.72, 0.55, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_34fav"]
+material = SubResource("StandardMaterial3D_bvwll")
+left_to_right = 1.0
+size = Vector3(7, 2, 8)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3endm"]
+points = PackedVector3Array(3.5, 1, 4, 3.5, -1, 4, 3.5, 1, -4, -3.5, -1, 4, 3.5, -1, -4, -3.5, -1, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4nxvn"]
+points = PackedVector3Array(3.5, 0.5, 4, 3.5, -0.5, 4, 3.5, 0.5, -4, -3.5, -0.5, 4, 3.5, -0.5, -4, -3.5, -0.5, -4)
+
+[node name="BankRamp" type="StaticBody3D" unique_id=78783315]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=160221231]
+
+[node name="Slope" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1513337563]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, -3.5)
+mesh = SubResource("PrismMesh_34fav")
+
+[node name="SlopeShape" type="CollisionShape3D" parent="." unique_id=1238603802]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, -3.5)
+shape = SubResource("ConvexPolygonShape3D_3endm")
+
+[node name="InnerSlopeShape" type="CollisionShape3D" parent="." unique_id=1073453701]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.5, -3.5)
+shape = SubResource("ConvexPolygonShape3D_4nxvn")

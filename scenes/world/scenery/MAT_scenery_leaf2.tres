@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_leaves2_albedo.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_leaves2_normal.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/green = Color(0.80, 0.77, 0.74, 1)
+shader_parameter/cutout = 0.4
+shader_parameter/normal_strength = 0.5
+shader_parameter/glow_through = 0.35
+shader_parameter/roughness = 0.7
+shader_parameter/sway = 0.22
+shader_parameter/flutter = 0.03

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b6agt8c6wok73"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8a8f"]
+albedo_color = Color(0.7, 0.68, 0.64, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bsgow"]
+material = SubResource("StandardMaterial3D_s8a8f")
+radius = 0.22
+height = 1.35
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_26p5v"]
+material = SubResource("StandardMaterial3D_s8a8f")
+radial_segments = 10
+rings = 5
+
+[node name="PersonStandIn" type="Node3D" unique_id=1724893340]
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=797314510]
+
+[node name="Body" type="MeshInstance3D" parent="GreyboxMesh" unique_id=425473546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("CapsuleMesh_bsgow")
+
+[node name="Head" type="MeshInstance3D" parent="GreyboxMesh" unique_id=182539354]
+transform = Transform3D(0.26, 0, 0, 0, 0.26, 0, 0, 0, 0.26, 0, 1.45, 0)
+mesh = SubResource("SphereMesh_26p5v")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_reeds.glb" id="1_4ceit"]
+
+[node name="Reeds" type="Node3D" unique_id=621566363]
+
+[node name="Model" type="Node3D" parent="." unique_id=192506024 instance=ExtResource("1_4ceit")]

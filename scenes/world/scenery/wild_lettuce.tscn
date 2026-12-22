@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_wild_lettuce.glb" id="1_52vyy"]
+
+[node name="WildLettuce" type="Node3D" unique_id=593260207]
+
+[node name="Model" type="Node3D" parent="." unique_id=1172671155 instance=ExtResource("1_52vyy")]

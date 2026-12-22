@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_cocklebur.glb" id="1_ayn1r"]
+
+[node name="Cocklebur" type="Node3D" unique_id=291007341]
+
+[node name="Model" type="Node3D" parent="." unique_id=422859477 instance=ExtResource("1_ayn1r")]

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_clay_albedo.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_clay_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_gravel_albedo.png" id="4"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_gravel_normal.png" id="5"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_sand_albedo.png" id="6"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_sand_normal.png" id="7"]
+
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_mud_albedo.png" id="8"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_mud_normal.png" id="9"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/clay_tex = ExtResource("2")
+shader_parameter/clay_normal = ExtResource("3")
+shader_parameter/gravel_tex = ExtResource("4")
+shader_parameter/gravel_normal = ExtResource("5")
+shader_parameter/sand_tex = ExtResource("6")
+shader_parameter/sand_normal = ExtResource("7")
+shader_parameter/mud_tex = ExtResource("8")
+shader_parameter/mud_normal = ExtResource("9")

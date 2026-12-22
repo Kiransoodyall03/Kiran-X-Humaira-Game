@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="1_au7eb"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_clay_normal.png" id="2_b2s4y"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_clay_albedo.png" id="3_8pps4"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_gravel_normal.png" id="4_gnp3t"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_gravel_albedo.png" id="5_aix08"]
+[ext_resource type="Texture2D" path="res://scenes/levels/city_outer/city_outer_ground.res" id="6_26g4a"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_mud_normal.png" id="7_8pps4"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_sand_normal.png" id="7_g5kf2"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_mud_albedo.png" id="8_gnp3t"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_sand_albedo.png" id="8_ou6kt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_au7eb")
+shader_parameter/clay_tex = ExtResource("3_8pps4")
+shader_parameter/clay_normal = ExtResource("2_b2s4y")
+shader_parameter/gravel_tex = ExtResource("5_aix08")
+shader_parameter/gravel_normal = ExtResource("4_gnp3t")
+shader_parameter/sand_tex = ExtResource("8_ou6kt")
+shader_parameter/sand_normal = ExtResource("7_g5kf2")
+shader_parameter/mud_tex = ExtResource("8_gnp3t")
+shader_parameter/mud_normal = ExtResource("7_8pps4")
+shader_parameter/mask_tex = ExtResource("6_26g4a")
+shader_parameter/mask_rect = Vector4(-216.17812, 66.6646, 432.4, 183.2)
+shader_parameter/plain = null
+shader_parameter/relief = null
+shader_parameter/metres_per_tile = null
+shader_parameter/normal_strength = null
+shader_parameter/puddles = 0.7
+shader_parameter/ground_y = -2.0
+shader_parameter/river_bed = null
+shader_parameter/soil = Color(0.82, 0.75, 0.71, 1)
+shader_parameter/weedy = null

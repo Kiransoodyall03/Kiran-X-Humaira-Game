@@ -1,6 +1,6 @@
 extends SceneTree
 ## Rebuilds a level's navigation (docs/COMBAT_SPEC.md "Level navigation"), Zone 01's unless
-## `-- city_common` is passed:
+## a city district is named after `--`:
 ##  1. NavSource/BlockerFootprints in the level's _Gameplay.tscn: one
 ##     NavigationObstacle3D per solid blocker below the Blockers node (walls, pillars, the
 ##     arena landmark), the footprint of its box collision. Blockers are not in the nav source
@@ -10,11 +10,12 @@ extends SceneTree
 ##     group with the profiles in data/world/nav_profiles.tres, with the shortcut gate closed.
 ## Existing UIDs are kept. Run after moving greybox pieces or changing nav_profiles.tres:
 ##   godot --headless --path . --script res://scripts/levels/rebuild_zone01_navmesh.gd
-##   (the city district: add ` -- city_common`)
+##   (the city districts: add ` -- city_common` or ` -- city_outer`)
 
 const LEVELS: Dictionary[String, String] = {
 	"zone01": "res://scenes/levels/zone01/Zone01_Gameplay.tscn",
 	"city_common": "res://scenes/levels/city_common/CityCommon_Gameplay.tscn",
+	"city_outer": "res://scenes/levels/city_outer/CityOuter_Gameplay.tscn",
 }
 const BLOCKERS: NodePath = ^"Blockers"
 const FOOTPRINTS: NodePath = ^"NavSource/BlockerFootprints"
@@ -47,6 +48,11 @@ static func rebuild_footprints(gameplay: String) -> PackedScene:
 	var footprints: Node3D = gp.get_node_or_null(FOOTPRINTS) as Node3D
 	if blockers == null or footprints == null:
 		printerr("%s needs %s and %s" % [gameplay, BLOCKERS, FOOTPRINTS])
+		gp.free()
+		return null
+	var nav: ZoneNavigation = gp.get_node(^"Navigation") as ZoneNavigation
+	if nav.human_region.navigation_mesh == null or nav.large_region.navigation_mesh == null: # saved like this, the scene would lose them for good
+		printerr("%s: a navmesh file is missing from data/navigation, restore it first" % gameplay)
 		gp.free()
 		return null
 	for child: Node in footprints.get_children():

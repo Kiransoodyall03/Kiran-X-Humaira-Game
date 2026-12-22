@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b3n88rfnnmr5h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2haa"]
+albedo_color = Color(0.43, 0.32, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_prbs6"]
+material = SubResource("StandardMaterial3D_d2haa")
+bottom_radius = 1.6
+height = 1.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kn2s0"]
+albedo_color = Color(0.78, 0.74, 0.64, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_c7ctf"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.9, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5mbed"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.82, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7kotw"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.74, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxkeo"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.66, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vy000"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.58, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f6irw"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.5, 0.09, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xr4nv"]
+material = SubResource("StandardMaterial3D_kn2s0")
+size = Vector3(0.42, 0.09, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6aetc"]
+size = Vector3(2.4, 1, 2.4)
+
+[node name="BoneHeap" type="StaticBody3D" unique_id=1041974165]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="." unique_id=677452658]
+
+[node name="Mound" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1360408888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_prbs6")
+
+[node name="Bit0" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1861638416]
+transform = Transform3D(0.9825144, -0.08665202, 0.16479331, 0.115224056, 0.97822887, -0.17260276, -0.14624918, 0.18857287, 0.9711084, 0.8750079, 0.72, 0.36994743)
+mesh = SubResource("BoxMesh_c7ctf")
+
+[node name="Bit1" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1293650886]
+transform = Transform3D(0.7278943, -0.6637315, 0.17213514, 0.44699353, 0.64967805, 0.6149108, -0.51996803, -0.37064677, 0.7695806, 0.256322, 0.77, 0.9147672)
+mesh = SubResource("BoxMesh_5mbed")
+
+[node name="Bit2" type="MeshInstance3D" parent="GreyboxMesh" unique_id=57881255]
+transform = Transform3D(0.01019641, -0.9488321, 0.31561643, 0.5796799, 0.26279363, 0.7713046, -0.81478053, 0.17509198, 0.55269843, -0.5553796, 0.82, 0.7707486)
+mesh = SubResource("BoxMesh_7kotw")
+
+[node name="Bit3" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1001257794]
+transform = Transform3D(0.54273957, 0.72383904, 0.42601746, 0.7831483, -0.2528488, -0.5681076, -0.3035004, 0.6419693, -0.7041043, -0.9488691, 0.72, 0.046340607)
+mesh = SubResource("BoxMesh_nxkeo")
+
+[node name="Bit4" type="MeshInstance3D" parent="GreyboxMesh" unique_id=2141719257]
+transform = Transform3D(-0.9622045, -0.09377463, 0.2556734, -0.22875924, -0.23106262, -0.94566345, 0.1477558, -0.9684093, 0.20087788, -0.62784076, 0.77, -0.7129628)
+mesh = SubResource("BoxMesh_vy000")
+
+[node name="Bit5" type="MeshInstance3D" parent="GreyboxMesh" unique_id=1553914796]
+transform = Transform3D(-0.09379843, -0.84330356, 0.529189, -0.083705336, -0.52297056, -0.84823066, 0.99206614, -0.12385863, -0.021535218, 0.16596448, 0.82, -0.9353907)
+mesh = SubResource("BoxMesh_f6irw")
+
+[node name="Bit6" type="MeshInstance3D" parent="GreyboxMesh" unique_id=34407751]
+transform = Transform3D(0.16305512, -0.025319457, -0.98629206, 0.9553453, 0.2537439, 0.151425, 0.24643153, -0.96694005, 0.06556305, 0.83479506, 0.72, -0.45345032)
+mesh = SubResource("BoxMesh_xr4nv")
+
+[node name="MoundShape" type="CollisionShape3D" parent="." unique_id=1493361899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_6aetc")

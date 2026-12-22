@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_millet_plot.glb" id="1_2qg3k"]
+
+[node name="MilletPlot" type="Node3D" unique_id=1941685848]
+
+[node name="Model" type="Node3D" parent="." unique_id=1679297626 instance=ExtResource("1_2qg3k")]

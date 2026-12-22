@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/rock.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_rock_albedo.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_rock_normal.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")

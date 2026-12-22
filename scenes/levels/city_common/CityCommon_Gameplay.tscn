@@ -1,11 +1,19 @@
-[gd_scene format=4 uid="uid://c62v8oruxc8lx"]
+[gd_scene format=3 uid="uid://c62v8oruxc8lx"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/shrine.tscn" id="1_fb5nb"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/east_mesh.res" id="1_ubugd"]
+[ext_resource type="Shape3D" path="res://scenes/levels/city_common/ground/east_shape.res" id="2_5vctu"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/west_bank_mesh.res" id="4_ispei"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/bridge_6m.tscn" id="4_uahwr"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/river_ramp.tscn" id="5_kcq1k"]
+[ext_resource type="Shape3D" path="res://scenes/levels/city_common/ground/west_bank_shape.res" id="5_y0uhq"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/workshop_flat_roof.tscn" id="6_wehu3"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/mid_bank_mesh.res" id="6_xqjts"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/roof_plank_2m.tscn" id="7_ol6ln"]
+[ext_resource type="Shape3D" path="res://scenes/levels/city_common/ground/mid_bank_shape.res" id="7_ulj80"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/river_bed_mesh.res" id="8_0lx7e"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/roof_ramp.tscn" id="8_22c0u"]
+[ext_resource type="Shape3D" path="res://scenes/levels/city_common/ground/river_bed_shape.res" id="9_4xohd"]
 [ext_resource type="PackedScene" path="res://scenes/world/shortcut_gate.tscn" id="9_dvqim"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/palisade_run_4m.tscn" id="12_xpou0"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/gate_closed.tscn" id="13_5x6km"]
@@ -13,9 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/city/house_long.tscn" id="15_5vctu"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/market_stall.tscn" id="16_ispei"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/house_small.tscn" id="17_y0uhq"]
-[ext_resource type="PackedScene" uid="uid://di5h8bjcfv7rs" path="res://scenes/world/city/house_small_old.tscn" id="house_old"]
-[ext_resource type="PackedScene" uid="uid://db2nhivrl6nfj" path="res://scenes/world/city/house_small_side.tscn" id="house_side"]
-[ext_resource type="PackedScene" uid="uid://dk4cifgjpqtv" path="res://scenes/world/city/house_small_grass.tscn" id="house_grass"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/inner_bank_east_mesh.res" id="18_ulj80"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/storehouse.tscn" id="18_xqjts"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/crate_1m.tscn" id="19_ulj80"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/lantern_post.tscn" id="20_0lx7e"]
@@ -26,73 +32,31 @@
 [ext_resource type="PackedScene" path="res://scenes/actors/heroine.tscn" id="25_ce8ge"]
 [ext_resource type="Script" path="res://scripts/world/stealth_volume.gd" id="28_vfepa"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/city_silhouette.tscn" id="29_hqabi"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_corner.tscn" id="29_y0uhq"]
 [ext_resource type="PackedScene" path="res://scenes/ui/combat_hud.tscn" id="30_2illv"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i55i8"]
-albedo_color = Color(0.46, 0.43, 0.36, 1)
-roughness = 0.9
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_goudx"]
-_surfaces = [{
-"aabb": AABB(-42.871872, -3.2, 90, 85.743744, 3.2, 70),
-"format": 34359738375,
-"material": SubResource("StandardMaterial3D_i55i8"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("AAAAAAAAAAAAAPpCZezAwQAAAAAAALRCZezAQQAAAAAAALRCZezAwQAAAAAAALRCZezAwc3MTMAAALRCZezAQc3MTMAAALRCZezAwQAAAAAAALRCZezAQc3MTMAAALRCZezAQQAAAAAAALRCAAAAAAAAAAAAAPpCZezAQQAAAAAAALRCzHwrQgAAAAAAACBDZezAQQAAAAAAALRCZezAQc3MTMAAALRCzHwrQs3MTMAAACBDZezAQQAAAAAAALRCzHwrQs3MTMAAACBDzHwrQgAAAAAAACBDAAAAAAAAAAAAAPpCzHwrQgAAAAAAACBDzHwrwgAAAAAAACBDzHwrQgAAAAAAACBDzHwrQs3MTMAAACBDzHwrws3MTMAAACBDzHwrQgAAAAAAACBDzHwrws3MTMAAACBDzHwrwgAAAAAAACBDAAAAAAAAAAAAAPpCzHwrwgAAAAAAACBDZezAwQAAAAAAALRCzHwrwgAAAAAAACBDzHwrws3MTMAAACBDZezAwc3MTMAAALRCzHwrwgAAAAAAACBDZezAwc3MTMAAALRCZezAwQAAAAAAALRC/3///wAA/7//f///AAD/v/9///8AAP+///////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA/3///wAA/7//f///AAD/v/9///8AAP+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3///wAA/7//f///AAD/v/9///8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
-}]
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mkdxl"]
-points = PackedVector3Array(-24.115427, -1.5, 90, -24.115427, 0, 90, 24.115427, -1.5, 90, 24.115427, 0, 90, 42.871872, -1.5, 160, 42.871872, 0, 160, -42.871872, -1.5, 160, -42.871872, 0, 160)
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_lean.tscn" id="30_xqjts"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_hood.tscn" id="31_ulj80"]
+[ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/inner_bank_west_mesh.res" id="32_0lx7e"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/brush_fence_fallen.tscn" id="brush_fallen"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/brush_fence.tscn" id="brush_fence"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_small_grass.tscn" id="house_grass"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_small_old.tscn" id="house_old"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_small_side.tscn" id="house_side"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/camellia.tscn" id="tree_camellia"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hackberry.tscn" id="tree_hackberry"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/peach.tscn" id="tree_peach"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/river_bamboo.tscn" id="tree_river_bamboo"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/willow_bank.tscn" id="tree_willow_bank"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/willow_many.tscn" id="tree_willow_many"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5rbre"]
-points = PackedVector3Array(-24.115427, -3.2, 90, -24.115427, -1.5, 90, 24.115427, -3.2, 90, 24.115427, -1.5, 90, 42.871872, -3.2, 160, 42.871872, -1.5, 160, -42.871872, -3.2, 160, -42.871872, -1.5, 160)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_4akue"]
-_surfaces = [{
-"aabb": AABB(-42.871872, -3.2, 90, 39.871872, 3.2, 70),
-"format": 34359738375,
-"material": SubResource("StandardMaterial3D_i55i8"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("f/mRwQAAAAAAAPpCZezAwQAAAAAAALRCAABAwAAAAAAAALRCZezAwQAAAAAAALRCZezAwc3MTMAAALRCAABAwM3MTMAAALRCZezAwQAAAAAAALRCAABAwM3MTMAAALRCAABAwAAAAAAAALRCf/mRwQAAAAAAAPpCAABAwAAAAAAAALRCAABAwAAAAAAAACBDAABAwAAAAAAAALRCAABAwM3MTMAAALRCAABAwM3MTMAAACBDAABAwAAAAAAAALRCAABAwM3MTMAAACBDAABAwAAAAAAAACBDf/mRwQAAAAAAAPpCAABAwAAAAAAAACBDzHwrwgAAAAAAACBDAABAwAAAAAAAACBDAABAwM3MTMAAACBDzHwrws3MTMAAACBDAABAwAAAAAAAACBDzHwrws3MTMAAACBDzHwrwgAAAAAAACBDf/mRwQAAAAAAAPpCzHwrwgAAAAAAACBDZezAwQAAAAAAALRCzHwrwgAAAAAAACBDzHwrws3MTMAAACBDZezAwc3MTMAAALRCzHwrwgAAAAAAACBDZezAwc3MTMAAALRCZezAwQAAAAAAALRC/3///wAA/7//f///AAD/v/9///8AAP+////f8OKOcIj//9/w4o5wiP//3/DijnCI///f8OKOcIj//9/w4o5wiP//3/DijnCI/3///wAA/7//f///AAD/v/9///8AAP+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///wAA/7//f///AAD/v/9///8AAP+/4HD/f+KOcIjgcP9/4o5wiOBw/3/ijnCI4HD/f+KOcIjgcP9/4o5wiOBw/3/ijnCI/3///wAA/7//f///AAD/v/9///8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
-}]
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tdeiq"]
-points = PackedVector3Array(-24.115427, -1.5, 90, -24.115427, 0, 90, -3, -1.5, 90, -3, 0, 90, -3, -1.5, 160, -3, 0, 160, -42.871872, -1.5, 160, -42.871872, 0, 160)
+points = PackedVector3Array(-24.115427, -3.2, 90, -24.115427, -0.9, 90, 24.115427, -3.2, 90, 24.115427, -0.9, 90, 42.871872, -3.2, 160, 42.871872, -0.9, 160, -42.871872, -3.2, 160, -42.871872, -0.9, 160)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_705de"]
-points = PackedVector3Array(-24.115427, -3.2, 90, -24.115427, -1.5, 90, -3, -3.2, 90, -3, -1.5, 90, -3, -3.2, 160, -3, -1.5, 160, -42.871872, -3.2, 160, -42.871872, -1.5, 160)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_qr7es"]
-_surfaces = [{
-"aabb": AABB(3, -3.2, 90, 39.871872, 3.2, 70),
-"format": 34359738375,
-"material": SubResource("StandardMaterial3D_i55i8"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("f/mRQQAAAAAAAPpCAABAQAAAAAAAALRCZezAQQAAAAAAALRCAABAQAAAAAAAALRCAABAQM3MTMAAALRCZezAQc3MTMAAALRCAABAQAAAAAAAALRCZezAQc3MTMAAALRCZezAQQAAAAAAALRCf/mRQQAAAAAAAPpCZezAQQAAAAAAALRCzHwrQgAAAAAAACBDZezAQQAAAAAAALRCZezAQc3MTMAAALRCzHwrQs3MTMAAACBDZezAQQAAAAAAALRCzHwrQs3MTMAAACBDzHwrQgAAAAAAACBDf/mRQQAAAAAAAPpCzHwrQgAAAAAAACBDAABAQAAAAAAAACBDzHwrQgAAAAAAACBDzHwrQs3MTMAAACBDAABAQM3MTMAAACBDzHwrQgAAAAAAACBDAABAQM3MTMAAACBDAABAQAAAAAAAACBDf/mRQQAAAAAAAPpCAABAQAAAAAAAACBDAABAQAAAAAAAALRCAABAQAAAAAAAACBDAABAQM3MTMAAACBDAABAQM3MTMAAALRCAABAQAAAAAAAACBDAABAQM3MTMAAALRCAABAQAAAAAAAALRC/3///wAA/7//f///AAD/v/9///8AAP+/AADf8BxxcIgAAN/wHHFwiAAA3/AccXCIAADf8BxxcIgAAN/wHHFwiAAA3/AccXCI/3///wAA/7//f///AAD/v/9///8AAP+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///wAA/7//f///AAD/v/9///8AAP+/Ho//fxxxcIgej/9/HHFwiB6P/38ccXCIHo//fxxxcIgej/9/HHFwiB6P/38ccXCI/3///wAA/7//f///AAD/v/9///8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
-}]
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tibxn"]
-points = PackedVector3Array(3, -1.5, 90, 3, 0, 90, 24.115427, -1.5, 90, 24.115427, 0, 90, 42.871872, -1.5, 160, 42.871872, 0, 160, 3, -1.5, 160, 3, 0, 160)
+points = PackedVector3Array(-24.115427, -3.2, 90, -24.115427, -0.9, 90, -3.9, -3.2, 90, -3.9, -0.9, 90, -3.9, -3.2, 160, -3.9, -0.9, 160, -42.871872, -3.2, 160, -42.871872, -0.9, 160)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_326cx"]
-points = PackedVector3Array(3, -3.2, 90, 3, -1.5, 90, 24.115427, -3.2, 90, 24.115427, -1.5, 90, 42.871872, -3.2, 160, 42.871872, -1.5, 160, 3, -3.2, 160, 3, -1.5, 160)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bmyhv"]
-albedo_color = Color(0.3, 0.33, 0.3, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_vgbag"]
-material = SubResource("StandardMaterial3D_bmyhv")
-size = Vector3(6, 0.5, 70)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_c1pel"]
-size = Vector3(6, 0.5, 70)
+points = PackedVector3Array(3.9, -3.2, 90, 3.9, -0.9, 90, 24.115427, -3.2, 90, 24.115427, -0.9, 90, 42.871872, -3.2, 160, 42.871872, -0.9, 160, 3.9, -3.2, 160, 3.9, -0.9, 160)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucado"]
 albedo_color = Color(0.72, 0.55, 0.3, 1)
@@ -112,19 +76,23 @@ size = Vector3(2, 0.2, 1.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fb74v"]
 size = Vector3(2, 0.2, 1.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_pl8lg"]
-material = SubResource("StandardMaterial3D_i55i8")
-size = Vector3(48.230854, 3, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_pb05f"]
 size = Vector3(48.230854, 3, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_5wlls"]
-material = SubResource("StandardMaterial3D_i55i8")
-size = Vector3(48.230854, 3, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_xqjts"]
+size = Vector3(48.230854, 0.2, 0.33)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ulj80"]
+points = PackedVector3Array(-24.115427, 0, 89.9, -24.115427, 0, 90.36, -24.115427, 3, 90.05, -24.115427, 3, 89.9, 24.115427, 0, 89.9, 24.115427, 0, 90.36, 24.115427, 3, 90.05, 24.115427, 3, 89.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahcs0"]
 size = Vector3(48.230854, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t0owg"]
+size = Vector3(48.230854, 0.2, 0.33)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xvy38"]
+points = PackedVector3Array(-24.115427, 0, 89.9, -24.115427, 0, 90.36, -24.115427, 3, 90.05, -24.115427, 3, 89.9, 24.115427, 0, 89.9, 24.115427, 0, 90.36, 24.115427, 3, 90.05, 24.115427, 3, 89.9)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhgfa"]
 albedo_color = Color(0.3, 0.25, 0.2, 1)
@@ -153,8 +121,8 @@ size = Vector3(6, 3, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xa5ig"]
 transparency = 1
-albedo_color = Color(0.2, 0.4, 0.5, 0.5)
-roughness = 0.9
+albedo_color = Color(0.17, 0.2, 0.14, 0.62)
+roughness = 0.08
 
 [sub_resource type="BoxMesh" id="BoxMesh_tncvy"]
 material = SubResource("StandardMaterial3D_xa5ig")
@@ -166,11 +134,20 @@ size = Vector3(85.743744, 8, 0.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7migu"]
 size = Vector3(72.46933, 8, 0.4)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bankwall"]
+size = Vector3(48.12, 3, 0.4)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_n6mhn"]
 size = Vector3(85.743744, 8, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tr3h1"]
 size = Vector3(72.46933, 8, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0lx7e"]
+size = Vector3(27.6, 11, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xohd"]
+size = Vector3(0.4, 11, 28.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o74uq"]
 size = Vector3(2.5, 2, 4)
@@ -311,10 +288,10 @@ transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.965
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="NavSource/WedgeEast/Floor_East" unique_id=2096846833]
-mesh = SubResource("ArrayMesh_goudx")
+mesh = ExtResource("1_ubugd")
 
 [node name="TopShape" type="CollisionShape3D" parent="NavSource/WedgeEast/Floor_East" unique_id=1070534949]
-shape = SubResource("ConvexPolygonShape3D_mkdxl")
+shape = ExtResource("2_5vctu")
 
 [node name="BaseShape" type="CollisionShape3D" parent="NavSource/WedgeEast/Floor_East" unique_id=618766704]
 shape = SubResource("ConvexPolygonShape3D_5rbre")
@@ -330,10 +307,10 @@ transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.965
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="NavSource/WedgeWest/Floor_WestBank" unique_id=1167852556]
-mesh = SubResource("ArrayMesh_4akue")
+mesh = ExtResource("4_ispei")
 
 [node name="TopShape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_WestBank" unique_id=1288921948]
-shape = SubResource("ConvexPolygonShape3D_tdeiq")
+shape = ExtResource("5_y0uhq")
 
 [node name="BaseShape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_WestBank" unique_id=1285045275]
 shape = SubResource("ConvexPolygonShape3D_705de")
@@ -342,10 +319,10 @@ shape = SubResource("ConvexPolygonShape3D_705de")
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="NavSource/WedgeWest/Floor_MidBank" unique_id=1009685578]
-mesh = SubResource("ArrayMesh_qr7es")
+mesh = ExtResource("6_xqjts")
 
 [node name="TopShape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_MidBank" unique_id=982322024]
-shape = SubResource("ConvexPolygonShape3D_tibxn")
+shape = ExtResource("7_ulj80")
 
 [node name="BaseShape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_MidBank" unique_id=132802225]
 shape = SubResource("ConvexPolygonShape3D_326cx")
@@ -354,12 +331,10 @@ shape = SubResource("ConvexPolygonShape3D_326cx")
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="NavSource/WedgeWest/Floor_RiverBed" unique_id=1365237994]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.95, 125)
-mesh = SubResource("BoxMesh_vgbag")
+mesh = ExtResource("8_0lx7e")
 
 [node name="Shape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_RiverBed" unique_id=562266022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.95, 125)
-shape = SubResource("BoxShape3D_c1pel")
+shape = ExtResource("9_4xohd")
 
 [node name="Bridge_RingStreet" parent="NavSource/WedgeWest" unique_id=584185837 instance=ExtResource("4_uahwr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
@@ -443,1501 +418,1655 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 
 [node name="BlockerFootprints" type="Node3D" parent="NavSource" unique_id=1051877314]
 
-[node name="E_OuterFence_W_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=571695267]
+[node name="E_OuterFence_W_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2041851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9318542, -0.5, 165.12654)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836154, 0, -0.32444763, -1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1287161127]
+[node name="E_OuterFence_W_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=275206875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.664501, -0.5, 164.12639)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836154, 0, -0.32444763, -1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=887846526]
+[node name="E_OuterFence_W_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=222962312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.397152, -0.5, 163.12622)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1971333574]
+[node name="E_OuterFence_W_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=199198639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.129799, -0.5, 162.12607)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=403908084]
+[node name="E_OuterFence_W_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=158604096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.86245, -0.5, 161.1259)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1447085948]
+[node name="E_OuterFence_W_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=260916406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.595098, -0.5, 160.12575)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800869, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800869, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=121335663]
+[node name="E_OuterFence_W_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1400458845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.327747, -0.5, 159.12558)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1120661666]
+[node name="E_OuterFence_W_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=801580933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.060398, -0.5, 158.12543)
 height = 3.5
 vertices = PackedVector3Array(-1.9836178, 0, 0.32444763, 1.880085, 0, -0.7108307, 1.983614, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1288125819]
+[node name="E_OuterFence_W_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=970721413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.793045, -0.5, 157.12526)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1301465653]
+[node name="E_OuterFence_W_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1772293499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.525696, -0.5, 156.1251)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=670143977]
+[node name="E_OuterFence_W_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=867638753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.258343, -0.5, 155.12494)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1174324534]
+[node name="E_OuterFence_W_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1214239172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.990993, -0.5, 154.12479)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_W_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=453290118]
+[node name="E_OuterFence_W_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=314502285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.72364, -0.5, 153.12462)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=571675640]
+[node name="E_OuterFence_E_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1985261554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.416973, -0.5, 150.79526)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2036980992]
+[node name="E_OuterFence_E_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=17441920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.05601, -0.5, 149.82018)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1345415942]
+[node name="E_OuterFence_E_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=623346473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.695053, -0.5, 148.8451)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1744402828]
+[node name="E_OuterFence_E_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=993734643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.33409, -0.5, 147.87001)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1536425407]
+[node name="E_OuterFence_E_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=807301374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.97313, -0.5, 146.89494)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1060355825]
+[node name="E_OuterFence_E_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=623236252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.61217, -0.5, 145.91986)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1996745072]
+[node name="E_OuterFence_E_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=294279069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.251205, -0.5, 144.94478)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterFence_E_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1028093633]
+[node name="E_OuterFence_E_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2096445739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.89024, -0.5, 143.96971)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836121, 0, -0.32444763, -1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterGate" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=11411029]
+[node name="E_OuterGate" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1802103300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.070305, -0.5, 151.95993)
 height = 4.95
 vertices = PackedVector3Array(-2.8081207, 0, 0.33831787, 2.6010666, 0, -1.1110687, 2.8081207, 0, -0.33831787, -2.6010666, 0, 1.1110687)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=779246897]
+[node name="E_TEMP_DistrictEdge_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1630183889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.587425, -0.5, 82.42386)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320572, -0.8267937, 0, -1.8320618, 1.1732063, 0, 1.6320419, 0.8267937, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1079943595]
+[node name="E_TEMP_DistrictEdge_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1516439481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.489357, -0.5, 85.71808)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732063, 0, 1.6320496, 0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=848738576]
+[node name="E_TEMP_DistrictEdge_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1637933537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.39128, -0.5, 89.01231)
 height = 3.5
 vertices = PackedVector3Array(-1.1732101, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.82678986, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1605493278]
+[node name="E_TEMP_DistrictEdge_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=577778956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.293205, -0.5, 92.306526)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320419, -0.8267937, 0, -1.8320465, 1.1732063, 0, 1.6320572, 0.8267937, 0, 1.8320618)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=289553802]
+[node name="E_TEMP_DistrictEdge_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1226386730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.19513, -0.5, 95.60077)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732063, 0, 1.6320496, 0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=978078849]
+[node name="E_TEMP_DistrictEdge_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=821160855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.09706, -0.5, 98.895004)
 height = 3.5
 vertices = PackedVector3Array(-1.1732101, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.82678986, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1027765447]
+[node name="E_TEMP_DistrictEdge_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=998801759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.998985, -0.5, 102.18924)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732063, 0, 1.6320496, 0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=49347755]
+[node name="E_TEMP_DistrictEdge_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1188912490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.90091, -0.5, 105.48347)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732063, 0, 1.6320496, 0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=891889408]
+[node name="E_TEMP_DistrictEdge_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1777213235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.802834, -0.5, 108.777695)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732063, 0, 1.6320496, 0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1584617716]
+[node name="E_TEMP_DistrictEdge_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1236125563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.70476, -0.5, 112.07194)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, -1.6320496, -0.8267937, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=537824578]
+[node name="E_TEMP_DistrictEdge_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=156541241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.60669, -0.5, 115.36616)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320419, -0.8267975, 0, -1.8320465, 1.1732025, 0, 1.6320572, 0.8267975, 0, 1.8320618)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=894326909]
+[node name="E_TEMP_DistrictEdge_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=879471480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.50861, -0.5, 118.6604)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=121180723]
+[node name="E_TEMP_DistrictEdge_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1015031850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.41054, -0.5, 121.954636)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_13" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=526559751]
+[node name="E_TEMP_DistrictEdge_13" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1600488970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.31247, -0.5, 125.24887)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=645136760]
+[node name="E_TEMP_DistrictEdge_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1839714094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.214386, -0.5, 128.54309)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320541, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=125514471]
+[node name="E_TEMP_DistrictEdge_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=664612614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.11632, -0.5, 131.83734)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320465, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_16" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=737558794]
+[node name="E_TEMP_DistrictEdge_16" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1625784061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.01824, -0.5, 135.13156)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320648, -0.8267975, 0, -1.8320618, 1.1732025, 0, 1.6320343, 0.8267975, 0, 1.8320313)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_17" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1180538237]
+[node name="E_TEMP_DistrictEdge_17" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=364086045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.920166, -0.5, 138.42581)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320648, -0.8267975, 0, -1.8320618, 1.1732025, 0, 1.6320343, 0.8267975, 0, 1.8320313)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_TEMP_DistrictEdge_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=64188190]
+[node name="E_TEMP_DistrictEdge_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=857772168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.82209, -0.5, 141.72002)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, -1.6320496, -0.8267975, 0, -1.8320465, 1.1732025, 0, 1.6320496, 0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_InnerBank" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=31854660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.164303, -0.5, 86.45036)
+[node name="E_InnerBank" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=926876094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.565607, -0.5, 87.92277)
 height = 3.5
-vertices = PackedVector3Array(-23.42312, 0, 5.758568, 23.164303, 0, -6.724495, 23.423122, 0, -5.758568, -23.1643, 0, 6.724495)
+vertices = PackedVector3Array(-18.824425, 0, 4.2861633, 27.762999, 0, -8.196899, 28.10723, 0, -6.912216, -18.480194, 0, 5.5708466, -18.565605, 0, 5.2520905)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1351068650]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8024426, 2.5, 92.174255)
-height = 3.5
-vertices = PackedVector3Array(-1.9836154, 0, 0.32445526, 1.8800879, 0, -0.71082306, 1.9836154, 0, -0.32445526, -1.8800879, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_BankFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1092247639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.362753, 2.5, 91.220276)
+[node name="E_BankFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1118599172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8800888, 2.5, 92.464035)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, 0.32445526, 1.8800879, 0, -0.71082306, 1.9836154, 0, -0.32445526, -1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1773942455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.923063, 2.5, 90.26629)
+[node name="E_BankFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2128024626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.440399, 2.5, 91.510056)
 height = 3.5
-vertices = PackedVector3Array(-1.9836154, 0, 0.32445526, 1.8800879, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800879, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836154, 0, 0.32445526, 1.8800879, 0, -0.71082306, 1.9836154, 0, -0.32445526, -1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1349719850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.483374, 2.5, 89.31231)
+[node name="E_BankFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1213187688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.00071, 2.5, 90.556076)
 height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800879, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800879, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836154, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836159, 0, -0.3244629, -1.8800879, 0, 0.7108154)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1243892934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.043684, 2.5, 88.35833)
+[node name="E_BankFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1805006702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.56102, 2.5, 89.6021)
 height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800869, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800879, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800879, 0, -0.7108307, 1.9836159, 0, -0.3244629, -1.8800879, 0, 0.7108154)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=63091166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.603996, 2.5, 87.40434)
+[node name="E_BankFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=531724333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.12133, 2.5, 88.64812)
 height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836159, 0, 0.32444763, 1.8800888, 0, -0.7108307, 1.9836159, 0, -0.3244629, -1.8800879, 0, 0.7108154)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=42623137]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.164305, 2.5, 86.45036)
-height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800869, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800869, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_BankFence_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=50513997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.724613, 2.5, 85.49638)
+[node name="E_BankFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=702431066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.68164, 2.5, 87.69412)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1919485927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.284925, 2.5, 84.5424)
-height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800869, 0, -0.71082306, 1.983614, 0, -0.32445526, -1.8800869, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_BankFence_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=651150641]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.845238, 2.5, 83.58842)
+[node name="E_BankFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1265142048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.241951, 2.5, 86.74014)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1575869422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.40555, 2.5, 82.63443)
+[node name="E_BankFence_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=906243512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.802261, 2.5, 85.78616)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1478171648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.965855, 2.5, 81.68045)
+[node name="E_BankFence_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=996132685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.362572, 2.5, 84.83218)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_BankFence_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1294295114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.52617, 2.5, 80.72647)
+[node name="E_BankFence_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=726223391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.922882, 2.5, 83.8782)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1207547783]
+[node name="E_BankFence_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=718039418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.483192, 2.5, 82.92421)
+height = 3.5
+vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="E_BankFence_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1099900648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.043503, 2.5, 81.97023)
+height = 3.5
+vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="E_BankFence_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1763285390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.603813, 2.5, 81.01625)
+height = 3.5
+vertices = PackedVector3Array(-1.9836159, 0, 0.32445526, 1.8800888, 0, -0.71082306, 1.9836159, 0, -0.32445526, -1.8800888, 0, 0.71082306)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="E_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2028021687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.8221, -0.5, 143.45207)
 height = 3.9
 vertices = PackedVector3Array(-0.48989868, 0, -0.2828369, 0.28284454, 0, -0.48989868, 0.48989868, 0, 0.2828369, -0.28284454, 0, 0.48989868)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_W0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1235114447]
+[node name="E_MarketHouse_W0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1287383423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.44952, -0.5, 126.37219)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.182579, 1.1207199, 0, -5.476677, 3.708908, 0, 4.1825867, -1.1207199, 0, 5.4766693)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_E0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1201799255]
+[node name="E_MarketHouse_E0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=586558154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.938408, -0.5, 122.48991)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.182579, 1.1207199, 0, -5.476677, 3.708908, 0, 4.182579, -1.1207199, 0, 5.476677)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_W1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=978102905]
+[node name="E_MarketHouse_W1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=387233999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.296528, -0.5, 136.99738)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.1825867, 1.1207199, 0, -5.4766693, 3.708908, 0, 4.1825867, -1.1207199, 0, 5.4766693)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_E1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2147175401]
+[node name="E_MarketHouse_E1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1929279952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.785416, -0.5, 133.11508)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.1825714, 1.1207199, 0, -5.4766617, 3.708908, 0, 4.182602, -1.1207199, 0, 5.4766846)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_W2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=433214522]
+[node name="E_MarketHouse_W2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=726954561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.143536, -0.5, 147.62256)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.1825867, 1.1207199, 0, -5.4766693, 3.708908, 0, 4.1825867, -1.1207199, 0, 5.4766693)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_MarketHouse_E2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1630457464]
+[node name="E_MarketHouse_E2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=592346416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.632423, -0.5, 143.74026)
 height = 3.1
 vertices = PackedVector3Array(-3.708908, 0, -4.1825714, 1.1207199, 0, -5.476654, 3.708908, 0, 4.182602, -1.1207199, 0, 5.4766846)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_W0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1164519453]
+[node name="E_Stall_W0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2076782349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.183212, -0.5, 123.05151)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900711, 0.57769775, 0, -1.7077103, 1.3541527, 0, 1.1900711, -0.57769775, 0, 1.7077103)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_E0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1686087351]
+[node name="E_Stall_E0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1863904127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.910618, -0.5, 120.98096)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900787, -0.57769775, 0, 1.7077179)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_W1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=64860755]
+[node name="E_Stall_W1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1412999768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.477306, -0.5, 127.88113)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900711, -0.57769775, 0, 1.7077103)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_E1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1775967138]
+[node name="E_Stall_E1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1984493938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.204712, -0.5, 125.81059)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900787, 0.57769775, 0, -1.7077179, 1.3541527, 0, 1.1900635, -0.57769775, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_W2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1123038339]
+[node name="E_Stall_W2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1567819438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.7714, -0.5, 132.71077)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900635, -0.57769775, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_W3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=762983681]
+[node name="E_Stall_W3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1114074697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.0655, -0.5, 137.5404)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900635, -0.57769775, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_E3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=825296498]
+[node name="E_Stall_E3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=943722623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.792908, -0.5, 135.46985)
 height = 3.06
 vertices = PackedVector3Array(-1.3541565, 0, -1.1900635, 0.57769394, 0, -1.7077026, 1.3541489, 0, 1.1900635, -0.57770157, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_W4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=263645692]
+[node name="E_Stall_W4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1178382907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.359592, -0.5, 142.37003)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900635, -0.57769775, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Stall_E4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=47635526]
+[node name="E_Stall_E4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=775109007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.086998, -0.5, 140.29947)
 height = 3.06
 vertices = PackedVector3Array(-1.3541527, 0, -1.1900635, 0.57769775, 0, -1.7077026, 1.3541527, 0, 1.1900635, -0.57769775, 0, 1.7077026)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1454897639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.592102, -0.5, 126.15735)
-height = 3.1
-vertices = PackedVector3Array(-3.5448246, 0, -1.6383591, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383591, -2.2507305, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_South_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=964510914]
+[node name="E_South_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=470175156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.662655, -0.5, 133.88475)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448265, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=803087534]
+[node name="E_South_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1157432280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.733208, -0.5, 141.61217)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971748, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1218718260]
+[node name="E_South_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=212711244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.803757, -0.5, 149.33957)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507286, 0, -3.191269, 3.5448265, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1035224729]
+[node name="E_South_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1765656344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.89877, -0.5, 128.48671)
 height = 3.1
 vertices = PackedVector3Array(-3.5448256, 0, -1.6383591, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1974712452]
+[node name="E_South_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=49508711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.969322, -0.5, 136.21411)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1629758153]
+[node name="E_South_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1663755508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.039875, -0.5, 143.94153)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971767, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1553398978]
+[node name="E_South_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1597893786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.110424, -0.5, 151.66893)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2103129543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.205438, -0.5, 130.81609)
-height = 3.1
-vertices = PackedVector3Array(-3.544826, 0, -1.6383514, 2.2507296, 0, -3.191269, 3.5448236, 0, 1.6383514, -2.250731, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_South_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=894020039]
+[node name="E_South_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1605424609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.27599, -0.5, 138.54349)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=530479906]
+[node name="E_South_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=902529758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.346542, -0.5, 146.2709)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971767, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2131730478]
+[node name="E_South_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=839179734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.417091, -0.5, 153.9983)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1562635171]
+[node name="E_South_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=130451001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6532116, -0.5, 148.60028)
 height = 4.1
 vertices = PackedVector3Array(-2.9324527, 0, -1.2848053, 1.8971763, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971763, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=478205798]
+[node name="E_South_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=390742811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7237606, -0.5, 156.32768)
 height = 3.1
 vertices = PackedVector3Array(-3.544825, 0, -1.6383514, 2.2507305, 0, -3.191269, 3.5448246, 0, 1.6383514, -2.25073, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_16" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1904063782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.50173, -0.5, 117.87514)
-height = 3.1
-vertices = PackedVector3Array(-3.5448303, 0, -1.6383591, 2.2507248, 0, -3.191269, 3.5448227, 0, 1.6383591, -2.2507324, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_South_17" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1524863567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.572277, -0.5, 125.60254)
-height = 3.1
-vertices = PackedVector3Array(-3.5448227, 0, -1.6383591, 2.2507324, 0, -3.191269, 3.5448265, 0, 1.6383591, -2.2507248, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_South_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1649016387]
+[node name="E_South_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=219650945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.642838, -0.5, 133.32996)
 height = 4.1
 vertices = PackedVector3Array(-2.932457, 0, -1.2848053, 1.897171, 0, -2.5789032, 2.9324493, 0, 1.2848053, -1.8971786, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_19" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1992399441]
+[node name="E_South_19" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1795307422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.71338, -0.5, 141.05736)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, -1.6383514, 2.2507324, 0, -3.191269, 3.5448227, 0, 1.6383514, -2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_South_23" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2132531414]
+[node name="E_South_23" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=18237968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.406715, -0.5, 138.72798)
 height = 3.1
 vertices = PackedVector3Array(-3.5448227, 0, -1.6383514, 2.2507324, 0, -3.191269, 3.5448227, 0, 1.6383514, -2.2507324, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Inner_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1362212619]
+[node name="E_Inner_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1616809855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.11077, -0.5, 88.13948)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, -1.6383514, 2.2507286, 0, -3.1912613, 3.5448265, 0, 1.6383667, -2.2507286, 0, 3.1912766)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Inner_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=959281272]
+[node name="E_Inner_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1836543825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.181324, -0.5, 95.86689)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, -1.6383591, 2.2507286, 0, -3.191269, 3.5448265, 0, 1.6383591, -2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Inner_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=730532082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.251877, -0.5, 103.5943)
+[node name="E_Inner_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=772998109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.814537, -0.5, 101.032)
 height = 4.1
-vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971748, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971748, 0, 2.5789032)
+vertices = PackedVector3Array(-2.9324493, 0, -1.2848129, 1.8971786, 0, -2.5789032, 2.932457, 0, 1.2847977, -1.897171, 0, 2.578888)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Inner_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=112856954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.945206, -0.5, 101.26493)
-height = 3.1
-vertices = PackedVector3Array(-3.5448265, 0, -1.6383591, 2.2507286, 0, -3.191269, 3.5448265, 0, 1.6383591, -2.2507286, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_Plaza_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1914714525]
+[node name="E_Plaza_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=499095930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3987026, -0.5, 97.4223)
 height = 3.1
 vertices = PackedVector3Array(-3.544825, 0, -1.6383591, 2.25073, 0, -3.191269, 3.5448246, 0, 1.6383591, -2.25073, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Plaza_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=787606765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.092034, -0.5, 95.092926)
-height = 3.1
-vertices = PackedVector3Array(-3.5448256, 0, -1.6383591, 2.2507296, 0, -3.191269, 3.5448256, 0, 1.6383591, -2.2507296, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="E_Store_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=47289687]
+[node name="E_Store_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=58378740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.621883, -0.5, 92.021774)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971767, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Store_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=777618974]
+[node name="E_Store_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=320786069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.692436, -0.5, 99.749176)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971767, 0, -2.5789032, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Store_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1683220056]
+[node name="E_Store_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=347587597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.762989, -0.5, 107.476585)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, -1.2848053, 1.8971767, 0, -2.5788956, 2.9324532, 0, 1.2848053, -1.8971767, 0, 2.5788956)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Crate_7" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=477700225]
+[node name="E_Crate_7" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1085209906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.808432, -0.5, 101.63025)
 height = 1.5
 vertices = PackedVector3Array(-0.6123724, 0, -0.35354614, 0.35355377, 0, -0.6123657, 0.6123724, 0, 0.3535614, -0.35355377, 0, 0.612381)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Crate_8" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=868092301]
+[node name="E_Crate_8" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1760414794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.13236, -0.5, 112.67586)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, -0.35355377, 0.35355377, 0, -0.61237335, 0.61237335, 0, 0.35355377, -0.35355377, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Crate_9" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=36492924]
+[node name="E_Crate_9" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=580485153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.487476, -0.5, 118.17113)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, -0.3535614, 0.35355377, 0, -0.612381, 0.61237335, 0, 0.35354614, -0.35355377, 0, 0.6123657)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Lantern_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=666924946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.882225, -0.5, 117.66958)
+[node name="E_Lantern_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=878143582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.882225, -0.8027005, 117.66958)
 height = 2.9
 vertices = PackedVector3Array(-0.12247467, 0, -0.07070923, 0.07070923, 0, -0.12247467, 0.12247467, 0, 0.07070923, -0.07070923, 0, 0.12247467)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="E_Lantern_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=37582172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.500046, -0.5, 115.67086)
+[node name="E_Lantern_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1066860988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.500046, -0.46802235, 115.67086)
 height = 2.9
 vertices = PackedVector3Array(-0.12247467, 0, -0.07070923, 0.070711136, 0, -0.12247467, 0.12247467, 0, 0.07070923, -0.070711136, 0, 0.12247467)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1150415400]
+[node name="MidCorner_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1477396387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.774544, -0.5, 103.26617)
+height = 3.1
+vertices = PackedVector3Array(-4.8424187, 0, -1.6293488, -0.5923462, 0, -2.768158, 1.9190598, 0, -3.4410858, 2.7731628, 0, -0.2535324, 3.3303185, 0, 1.8644333, 0.8311577, 0, 2.5444336, -3.4189148, 0, 3.6832428)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MidCorner_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=112787505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.906669, -0.5, 95.213326)
+height = 3.1
+vertices = PackedVector3Array(-4.8424225, 0, -1.6293488, -0.59234905, 0, -2.768158, 1.9190588, 0, -3.4410782, 2.773162, 0, -0.25351715, 3.3303137, 0, 1.8644333, 0.8311558, 0, 2.5444336, -3.4189177, 0, 3.6832428)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MidCorner_6" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2112919456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.74047, -0.5, 125.11058)
+height = 3.1
+vertices = PackedVector3Array(-4.8424225, 0, -1.629364, -0.5923538, 0, -2.7681732, 1.9190521, 0, -3.441101, 2.7731552, 0, -0.25354004, 3.3303146, 0, 1.8644257, 0.83115387, 0, 2.5444183, -3.4189186, 0, 3.6832275)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MidLean_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=484556069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2654057, -0.5, 132.10884)
+height = 3.1
+vertices = PackedVector3Array(-2.990714, 0, -1.2875824, -1.1050949, 0, -3.8323212, 5.173423, 0, -5.5146484, 6.7263374, 0, 0.28089905, 0.46075964, 0, 2.0115204, -1.8574624, 0, 2.6326904, -1.9399114, 0, 2.6340637, -1.9813223, 0, 2.4795227, -2.4860182, 0, 0.5959778)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MidHood_3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=54532352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.92098, -0.5, 124.61862)
+height = 3.1
+vertices = PackedVector3Array(-3.6154861, 0, -0.9361496, -1.2572899, 0, -2.0649643, -0.90955734, 0, -2.1581345, 3.1459942, 0, -2.747879, 4.6989098, 0, 3.047676, -2.0625706, 0, 4.8594055)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Hood" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=404444702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.32871, -0.5, 122.539894)
+height = 3.0
+vertices = PackedVector3Array(-0.97115135, 0, -0.34024048, 0.545351, 0, -0.74658966, 0.6709213, 0, -0.7802353, 0.97115135, 0, 0.34023285, -0.545351, 0, 0.74658203, -0.6709213, 0, 0.78022766)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="MidHood_5" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=749111933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.699936, -0.5, 116.10346)
+height = 3.1
+vertices = PackedVector3Array(-3.6154785, 0, -0.93614197, -1.2572899, 0, -2.0649567, -0.90955734, 0, -2.1581268, 3.146, 0, -2.7478714, 4.6989136, 0, 3.0476837, -2.0625648, 0, 4.859413)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="@NavigationObstacle3D@2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1271132415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.10767, -0.5, 114.02475)
+height = 3.0
+vertices = PackedVector3Array(-0.97115326, 0, -0.34024048, 0.5453491, 0, -0.74658966, 0.6709213, 0, -0.7802353, 0.97115326, 0, 0.34023285, -0.5453491, 0, 0.74658203, -0.6709213, 0, 0.78022766)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Stack_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=456560290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0080338, -0.5, 132.99432)
+height = 1.5
+vertices = PackedVector3Array(-0.6123724, 0, -0.35354614, 0.3535533, 0, -0.6123657, 0.6123724, 0, 0.35354614, -0.3535533, 0, 0.6123657)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="W_OuterFence_W_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2138571219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.89024, -0.5, 143.96971)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836121, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1306988227]
+[node name="W_OuterFence_W_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1385420781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0403, -0.5, 145.0013)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836121, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1363247704]
+[node name="W_OuterFence_W_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1172369148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.19034, -0.5, 146.0329)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836121, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1199560878]
+[node name="W_OuterFence_W_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1389097080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.34039, -0.5, 147.06448)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836121, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1530132869]
+[node name="W_OuterFence_W_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=834061637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.49043, -0.5, 148.09607)
 height = 3.5
 vertices = PackedVector3Array(-1.9836121, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1691494474]
+[node name="W_OuterFence_W_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1461200038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.640488, -0.5, 149.12767)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1264572827]
+[node name="W_OuterFence_W_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1983859969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.790535, -0.5, 150.15926)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=46930107]
+[node name="W_OuterFence_W_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2099404901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.940582, -0.5, 151.19084)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1547478447]
+[node name="W_OuterFence_W_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=725955465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.09063, -0.5, 152.22244)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_W_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1172739223]
+[node name="W_OuterFence_W_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2126209515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.240677, -0.5, 153.25403)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1850001902]
+[node name="W_OuterFence_E_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2012833793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.58142, -0.5, 155.84222)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=895222833]
+[node name="W_OuterFence_E_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1023060585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.73147, -0.5, 156.87381)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=652455062]
+[node name="W_OuterFence_E_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1462395160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.881516, -0.5, 157.90541)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1479884308]
+[node name="W_OuterFence_E_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=816297818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.031567, -0.5, 158.937)
 height = 3.5
 vertices = PackedVector3Array(-1.983614, 0, -0.32444763, -1.880085, 0, -0.7108307, 1.9836178, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1616065269]
+[node name="W_OuterFence_E_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=735418841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.181614, -0.5, 159.96858)
 height = 3.5
 vertices = PackedVector3Array(-1.983614, 0, -0.32444763, -1.880085, 0, -0.7108307, 1.9836178, 0, 0.32444763, 1.8800888, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=412124144]
+[node name="W_OuterFence_E_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1576370845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.331661, -0.5, 161.00018)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1962705696]
+[node name="W_OuterFence_E_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1993615643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.481709, -0.5, 162.03177)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800879, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1077968670]
+[node name="W_OuterFence_E_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=362707530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.631756, -0.5, 163.06335)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32444763, -1.8800879, 0, -0.7108307, 1.9836154, 0, 0.32444763, 1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=193917115]
+[node name="W_OuterFence_E_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1455338422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.781803, -0.5, 164.09496)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32444763, -1.8800879, 0, -0.7108307, 1.9836154, 0, 0.32444763, 1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterFence_E_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1636695766]
+[node name="W_OuterFence_E_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1945054064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9318542, -0.5, 165.12654)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32444763, -1.8800879, 0, -0.7108307, 1.9836154, 0, 0.32444763, 1.8800879, 0, 0.7108307)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1252568245]
+[node name="W_TEMP_DistrictEdge_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2104241889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.587425, -0.5, 82.42386)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320419, 0.8267937, 0, -1.8320618, 1.1732063, 0, -1.6320572, -0.8267937, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1829872769]
+[node name="W_TEMP_DistrictEdge_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1743538261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.489357, -0.5, 85.71808)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1257872357]
+[node name="W_TEMP_DistrictEdge_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=832439238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.39128, -0.5, 89.01231)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732101, 0, -1.6320496, -0.82678986, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=272235545]
+[node name="W_TEMP_DistrictEdge_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=677480891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.293205, -0.5, 92.306526)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320572, 0.8267937, 0, -1.8320465, 1.1732063, 0, -1.6320419, -0.8267937, 0, 1.8320618)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=422452457]
+[node name="W_TEMP_DistrictEdge_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1792187327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.19513, -0.5, 95.60077)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=813925326]
+[node name="W_TEMP_DistrictEdge_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=995834807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.09706, -0.5, 98.895004)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732101, 0, -1.6320496, -0.82678986, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=365351259]
+[node name="W_TEMP_DistrictEdge_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=527170413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.998985, -0.5, 102.18924)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1952636721]
+[node name="W_TEMP_DistrictEdge_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1175661947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.90091, -0.5, 105.48347)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1636877859]
+[node name="W_TEMP_DistrictEdge_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=260692609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.802834, -0.5, 108.777695)
 height = 3.5
 vertices = PackedVector3Array(-1.1732063, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267937, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1383278017]
+[node name="W_TEMP_DistrictEdge_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1369149196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.70476, -0.5, 112.07194)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267937, 0, -1.8320541, 1.1732063, 0, -1.6320496, -0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1638226128]
+[node name="W_TEMP_DistrictEdge_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=311224111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.60669, -0.5, 115.36616)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320572, 0.8267975, 0, -1.8320465, 1.1732025, 0, -1.6320419, -0.8267975, 0, 1.8320618)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1246315043]
+[node name="W_TEMP_DistrictEdge_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1066794782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.50861, -0.5, 118.6604)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1544221950]
+[node name="W_TEMP_DistrictEdge_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1200853026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.41054, -0.5, 121.954636)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_13" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=343224427]
+[node name="W_TEMP_DistrictEdge_13" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=289508896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.31247, -0.5, 125.24887)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320541)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=720669633]
+[node name="W_TEMP_DistrictEdge_14" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=86153859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.214386, -0.5, 128.54309)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320541, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=29983562]
+[node name="W_TEMP_DistrictEdge_15" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1249096526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.11632, -0.5, 131.83734)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320465, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_16" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2034324018]
+[node name="W_TEMP_DistrictEdge_16" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=979261755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.01824, -0.5, 135.13156)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320343, 0.8267975, 0, -1.8320618, 1.1732025, 0, -1.6320648, -0.8267975, 0, 1.8320313)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_17" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1553092754]
+[node name="W_TEMP_DistrictEdge_17" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=39790984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.920166, -0.5, 138.42581)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320343, 0.8267975, 0, -1.8320618, 1.1732025, 0, -1.6320648, -0.8267975, 0, 1.8320313)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_TEMP_DistrictEdge_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=341716555]
+[node name="W_TEMP_DistrictEdge_18" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=300648138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.82209, -0.5, 141.72002)
 height = 3.5
 vertices = PackedVector3Array(-1.1732025, 0, 1.6320496, 0.8267975, 0, -1.8320465, 1.1732025, 0, -1.6320496, -0.8267975, 0, 1.8320465)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_InnerBank" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1443765553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.164303, -0.5, 86.45036)
+[node name="W_InnerBank" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1627801381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.565607, -0.5, 87.92277)
 height = 3.5
-vertices = PackedVector3Array(-23.423122, 0, -5.758568, -23.164303, 0, -6.724495, 23.42312, 0, 5.758568, 23.1643, 0, 6.724495)
+vertices = PackedVector3Array(-28.10723, 0, -6.912216, -27.762999, 0, -8.196899, 18.824425, 0, 4.2861633, 18.565605, 0, 5.2520905, 18.480194, 0, 5.5708466)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=552788293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.52617, 2.5, 80.72647)
-height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="W_BankFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=407227821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.96586, 2.5, 81.68045)
+[node name="W_BankFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1489582108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.603813, 2.5, 81.01625)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2052784258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.40555, 2.5, 82.63444)
+[node name="W_BankFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=128035880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.043503, 2.5, 81.97023)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=88433441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.845238, 2.5, 83.58842)
+[node name="W_BankFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=186710621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.483192, 2.5, 82.92422)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=717996529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.284924, 2.5, 84.5424)
-height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.983614, 0, 0.32445526, 1.880085, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="W_BankFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=995655824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.724613, 2.5, 85.49638)
+[node name="W_BankFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=78432791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.922882, 2.5, 83.8782)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1385630095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.164305, 2.5, 86.45036)
-height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800869, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800869, 0, 0.71082306)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="W_BankFence_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=127888748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.603996, 2.5, 87.40434)
+[node name="W_BankFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1855976868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.362572, 2.5, 84.83218)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=846162019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.043684, 2.5, 88.35833)
+[node name="W_BankFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=43547079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.802261, 2.5, 85.78616)
 height = 3.5
-vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800869, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800879, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1329195356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.483374, 2.5, 89.31231)
+[node name="W_BankFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1213267438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.241951, 2.5, 86.74014)
 height = 3.5
-vertices = PackedVector3Array(-1.983614, 0, -0.32445526, -1.8800869, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
+vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=457527113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.923061, 2.5, 90.2663)
+[node name="W_BankFence_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1233016202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.68164, 2.5, 87.69412)
+height = 3.5
+vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="W_BankFence_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1876274067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.12133, 2.5, 88.64812)
+height = 3.5
+vertices = PackedVector3Array(-1.9836159, 0, -0.3244629, -1.8800888, 0, -0.7108307, 1.9836159, 0, 0.32444763, 1.8800879, 0, 0.7108154)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="W_BankFence_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=227129840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.561019, 2.5, 89.6021)
+height = 3.5
+vertices = PackedVector3Array(-1.9836149, 0, -0.3244629, -1.8800879, 0, -0.7108307, 1.9836149, 0, 0.32444763, 1.8800879, 0, 0.7108154)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="W_BankFence_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=615310384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.000708, 2.5, 90.556076)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1868791819]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.362755, 2.5, 91.220276)
+[node name="W_BankFence_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=69981431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.440401, 2.5, 91.510056)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_BankFence_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=15521565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8024426, 2.5, 92.174255)
+[node name="W_BankFence_12" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=955927271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8800888, 2.5, 92.464035)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=6994352]
+[node name="W_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=304491050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.8221, -0.5, 143.45207)
 height = 3.9
 vertices = PackedVector3Array(-0.48989868, 0, 0.2828369, -0.28284454, 0, -0.48989868, 0.48989868, 0, -0.2828369, 0.28284454, 0, 0.48989868)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_MiddleGate" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1232448489]
+[node name="W_MiddleGate" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1650987335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9928856, -0.5, 92.04407)
 height = 4.95
 vertices = PackedVector3Array(-2.8081198, 0, -0.3383255, -2.6010647, 0, -1.1110611, 2.8081198, 0, 0.3383255, 2.6010647, 0, 1.1110611)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_WaterGate_90" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1057584407]
+[node name="W_WaterGate_90" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1959622142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.293715, -3.2, 86.93332)
 height = 6.4
 vertices = PackedVector3Array(-2.949541, 0, -0.5832672, -2.846014, 0, -0.969635, 2.949541, 0, 0.5832825, 2.846014, 0, 0.96965027)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_WaterGate_160" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1463150290]
+[node name="W_WaterGate_160" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=317894787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.41105, -3.2, 154.54813)
 height = 6.4
 vertices = PackedVector3Array(-2.949543, 0, -0.5832672, -2.846012, 0, -0.969635, 2.949543, 0, 0.5832672, 2.846012, 0, 0.969635)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=931731491]
+[node name="W_YardFence_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=227967462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.675743, -0.5, 111.40964)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1648693269]
+[node name="W_YardFence_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=334317492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.885094, -0.5, 112.42534)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1961531222]
+[node name="W_YardFence_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1488812754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.094444, -0.5, 113.44104)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800888, 0, -0.71082306, 1.9836159, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=712631648]
+[node name="W_YardFence_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1027326446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.303798, -0.5, 114.45674)
 height = 3.5
 vertices = PackedVector3Array(-1.9836149, 0, -0.32445526, -1.8800869, 0, -0.71082306, 1.9836168, 0, 0.32445526, 1.8800888, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=220879668]
+[node name="W_YardFence_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=162200468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.513149, -0.5, 115.47244)
 height = 3.5
 vertices = PackedVector3Array(-1.9836159, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1966075719]
+[node name="W_YardFence_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=676912644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7225, -0.5, 116.488144)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=646838627]
+[node name="W_YardFence_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=422787868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9318523, -0.5, 117.503845)
 height = 3.5
 vertices = PackedVector3Array(-1.9836154, 0, -0.32445526, -1.8800879, 0, -0.71082306, 1.9836154, 0, 0.32445526, 1.8800879, 0, 0.71082306)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_RiverFence" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1702874925]
+[node name="W_RiverFence" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=212531836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.505371, -0.5, 110.11554)
 height = 3.5
 vertices = PackedVector3Array(-2.9365997, 0, -0.6315689, -2.8589554, 0, -0.9213486, 2.9365997, 0, 0.6315689, 2.8589554, 0, 0.9213486)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2027268094]
+[node name="W_SouthMid_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=774431136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.245436, -0.5, 127.32204)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.1912766, 3.5448246, 0, -1.6383667, 2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2101386770]
+[node name="W_SouthMid_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1801964617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.31599, -0.5, 135.04944)
 height = 3.1
 vertices = PackedVector3Array(-3.5448227, 0, 1.6383514, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383514, 2.2507324, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1900066173]
+[node name="W_SouthMid_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1728507658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.386541, -0.5, 142.77686)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, 1.2848053, -1.8971767, 0, -2.5789032, 2.9324532, 0, -1.2848053, 1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1395844699]
+[node name="W_SouthMid_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1798115984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.457088, -0.5, 150.50426)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383514, -2.2507324, 0, -3.191269, 3.5448227, 0, -1.6383514, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=472896037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.552103, -0.5, 129.6514)
-height = 3.1
-vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.191269, 3.5448246, 0, -1.6383514, 2.2507305, 0, 3.191269)
-affect_navigation_mesh = true
-avoidance_enabled = false
-
-[node name="W_SouthMid_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=540780741]
+[node name="W_SouthMid_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=29716414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.622656, -0.5, 137.3788)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.191269, 3.5448246, 0, -1.6383514, 2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=593392906]
+[node name="W_SouthMid_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2127985517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.69321, -0.5, 145.10622)
 height = 4.1
 vertices = PackedVector3Array(-2.9324512, 0, 1.2848053, -1.8971748, 0, -2.5789032, 2.932455, 0, -1.2848053, 1.8971786, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2127525559]
+[node name="W_SouthMid_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1857831037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.76376, -0.5, 152.83362)
 height = 3.1
 vertices = PackedVector3Array(-3.5448227, 0, 1.6383514, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383514, 2.2507324, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=904508476]
+[node name="W_SouthMid_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1099203524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8587723, -0.5, 131.98077)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.191269, 3.544825, 0, -1.6383514, 2.25073, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=229704098]
+[node name="W_SouthMid_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1912700717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.929325, -0.5, 139.70818)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.191269, 3.544825, 0, -1.6383514, 2.25073, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1668592841]
+[node name="W_SouthMid_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=609219488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.999878, -0.5, 147.4356)
 height = 4.1
 vertices = PackedVector3Array(-2.9324522, 0, 1.2848053, -1.8971767, 0, -2.5789032, 2.9324522, 0, -1.2848053, 1.8971767, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthMid_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=505285635]
+[node name="W_SouthMid_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=693211970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.070427, -0.5, 155.163)
 height = 3.1
 vertices = PackedVector3Array(-3.5448246, 0, 1.6383514, -2.2507305, 0, -3.191269, 3.5448246, 0, -1.6383514, 2.2507305, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1875834267]
+[node name="W_SouthWest_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1118228002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.01284, -0.5, 121.75742)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383591, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=998414596]
+[node name="W_SouthWest_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=982943204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.083397, -0.5, 129.48482)
 height = 3.1
 vertices = PackedVector3Array(-3.5448227, 0, 1.6383514, -2.2507248, 0, -3.191269, 3.5448303, 0, -1.6383591, 2.2507324, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=245079181]
+[node name="W_SouthWest_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=612784146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.153946, -0.5, 137.21223)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, 1.2848053, -1.8971748, 0, -2.5789032, 2.9324532, 0, -1.2848053, 1.8971748, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2027100728]
+[node name="W_SouthWest_03" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1361049196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.224495, -0.5, 144.93964)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383514, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383514, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1099423247]
+[node name="W_SouthWest_04" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1624353759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.706173, -0.5, 119.428055)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383514, -2.2507286, 0, -3.1912766, 3.5448265, 0, -1.6383667, 2.2507286, 0, 3.1912613)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1275454593]
+[node name="W_SouthWest_05" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=208473003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.776726, -0.5, 127.15546)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383514, -2.2507286, 0, -3.1912766, 3.5448265, 0, -1.6383667, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1174220174]
+[node name="W_SouthWest_06" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1522396046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.84728, -0.5, 134.88287)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, 1.2848053, -1.8971748, 0, -2.5789032, 2.9324532, 0, -1.2848053, 1.8971748, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=673750566]
+[node name="W_SouthWest_07" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=74156219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.917828, -0.5, 142.61028)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383514, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383514, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=968985905]
+[node name="W_SouthWest_08" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=468718829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.3995, -0.5, 117.09868)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507324, 0, -3.191269, 3.5448227, 0, -1.6383591, 2.2507248, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=573740942]
+[node name="W_SouthWest_09" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1047029088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.47006, -0.5, 124.82608)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383591, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1934898592]
+[node name="W_SouthWest_10" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=324760611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.54061, -0.5, 132.5535)
 height = 4.1
 vertices = PackedVector3Array(-2.9324493, 0, 1.2848053, -1.8971786, 0, -2.5789032, 2.9324532, 0, -1.2848053, 1.8971748, 0, 2.5789032)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_SouthWest_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2043866514]
+[node name="W_SouthWest_11" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=102384908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.61116, -0.5, 140.2809)
 height = 3.1
 vertices = PackedVector3Array(-3.5448227, 0, 1.6383514, -2.2507324, 0, -3.191269, 3.5448227, 0, -1.6383514, 2.2507324, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Store_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1892576001]
+[node name="W_Store_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=398308765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.035736, -0.5, 87.069534)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383591, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Store_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=324800216]
+[node name="W_Store_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1368403057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.106285, -0.5, 94.796936)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507286, 0, -3.191269, 3.5448265, 0, -1.6383591, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Store_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=862351853]
+[node name="W_Store_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=661913799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.17684, -0.5, 102.524345)
 height = 4.1
 vertices = PackedVector3Array(-2.9324532, 0, 1.2848053, -1.8971748, 0, -2.5788956, 2.9324532, 0, -1.2848053, 1.8971748, 0, 2.5788956)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_YardHouse" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1466758390]
+[node name="W_YardHouse" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=991077863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.688313, -0.5, 108.90938)
 height = 3.1
 vertices = PackedVector3Array(-3.5448265, 0, 1.6383591, -2.2507305, 0, -3.191269, 3.5448246, 0, -1.6383591, 2.2507286, 0, 3.191269)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1554293681]
+[node name="W_Crate_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1622185087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.257923, -0.5, 103.04448)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, 0.35354614, -0.35355377, 0, -0.612381, 0.61237335, 0, -0.3535614, 0.35355377, 0, 0.6123657)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=815120901]
+[node name="W_Crate_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=87993501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.291996, -0.5, 103.30328)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, 0.3535614, -0.35355377, 0, -0.6123657, 0.6123724, 0, -0.35354614, 0.35355377, 0, 0.612381)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=195776141]
+[node name="W_Crate_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=60576240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.339845, -0.5, 104.66674)
 height = 1.5
 vertices = PackedVector3Array(-0.6123729, 0, 0.35355377, -0.35355377, 0, -0.61237335, 0.6123719, 0, -0.35355377, 0.35355282, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=610184717]
+[node name="W_Crate_3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=760195388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9268327, -0.5, 110.721115)
 height = 1.5
 vertices = PackedVector3Array(-0.6123719, 0, 0.35355377, -0.3535533, 0, -0.61237335, 0.6123729, 0, -0.35355377, 0.35355377, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1111539005]
+[node name="W_Crate_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=615685596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.26625, -0.5, 106.501366)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, 0.35355377, -0.35355377, 0, -0.61237335, 0.61237335, 0, -0.35355377, 0.35355377, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_5" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=284255634]
+[node name="W_Crate_5" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=956996680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.298521, -0.5, 101.35286)
 height = 1.5
 vertices = PackedVector3Array(-0.61237144, 0, 0.35355377, -0.35355377, 0, -0.61237335, 0.61237144, 0, -0.35355377, 0.35355377, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Crate_6" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=287472641]
+[node name="W_Crate_6" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=968659701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.46525, -0.5, 110.40655)
 height = 1.5
 vertices = PackedVector3Array(-0.61237335, 0, 0.35355377, -0.35355377, 0, -0.61237335, 0.61237335, 0, -0.35355377, 0.35355377, 0, 0.61237335)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Lantern_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=297864871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.53556, -0.5, 118.83426)
+[node name="W_Lantern_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2129175922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.53556, -0.6380904, 118.83426)
 height = 2.9
 vertices = PackedVector3Array(-0.12247467, 0, 0.07070923, -0.07070923, 0, -0.12247467, 0.12247467, 0, -0.07070923, 0.07070923, 0, 0.12247467)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Lantern_3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2128684563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.45829, -0.5, 98.98981)
+[node name="W_Lantern_3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=288954259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.45829, -0.7750536, 98.98981)
 height = 2.9
 vertices = PackedVector3Array(-0.12247467, 0, 0.07070923, -0.070711136, 0, -0.12247467, 0.12247467, 0, -0.07070923, 0.070711136, 0, 0.12247467)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="W_Lantern_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1426640875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.651837, -0.5, 101.440796)
+[node name="W_Lantern_4" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=756374086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.651837, -0.6889591, 101.440796)
 height = 2.9
 vertices = PackedVector3Array(-0.12247467, 0, 0.07070923, -0.070711136, 0, -0.12247467, 0.12247467, 0, -0.07070923, 0.070711136, 0, 0.12247467)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=586750713]
+[node name="MidHood_7" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=699017159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.622765, -0.5, 128.9492)
+height = 3.1
+vertices = PackedVector3Array(-4.215946, 0, 3.1770782, -2.6630325, 0, -2.6184769, -0.05636978, 0, -2.4169617, 0.29136372, 0, -2.3237915, 4.0984488, 0, -0.80674744, 2.545535, 0, 4.9888153)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="@NavigationObstacle3D@3" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1115792650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.962346, -0.5, 126.35282)
+height = 3.0
+vertices = PackedVector3Array(-0.9711523, 0, 0.34024048, -0.6709223, 0, -0.78022766, -0.545352, 0, -0.74658203, 0.9711523, 0, -0.34023285, 0.6709223, 0, 0.7802353, 0.545352, 0, 0.74658966)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Seam_OuterCorner" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1735813401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 165.6442)
 height = 3.9
 vertices = PackedVector3Array(-0.4, 0, -0.3999939, 0.4, 0, -0.3999939, 0.4, 0, 0.3999939, -0.4, 0, 0.3999939)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_N_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2102914715]
+[node name="Seam_YardFence_N_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=28662342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 95.17486)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_N_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2105228016]
+[node name="Seam_YardFence_N_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=41194623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 98.08743)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_N_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=462047616]
+[node name="Seam_YardFence_N_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1727469097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 101)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_S_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1140484611]
+[node name="Seam_YardFence_S_00" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1864959660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 111)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_S_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1613521099]
+[node name="Seam_YardFence_S_01" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=607904812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 113.51074)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="Seam_YardFence_S_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1963452433]
+[node name="Seam_YardFence_S_02" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=552071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 116.021484)
 height = 3.5
 vertices = PackedVector3Array(-0.20000009, 0, 2, -0.19999991, 0, -2, 0.20000009, 0, -2, 0.19999991, 0, 2)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_Shrine_Hackberry" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=363815541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2791796, -0.5, 106.504)
+height = 5.5
+vertices = PackedVector3Array(-0.4512434, 0, 0.079566956, -0.079566, 0, -0.45124054, 0.45124435, 0, -0.079566956, 0.079566956, 0, 0.45124054)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_Market_Camellia" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=906614649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.449303, -0.5, 116.020004)
+height = 1.5
+vertices = PackedVector3Array(-0.13227463, 0, -0.07637787, 0.07636261, 0, -0.13227844, 0.132267, 0, 0.07636261, -0.07637024, 0, 0.13226318)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_Yard_Peach" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=132471734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96779, -0.5, 111.532)
+height = 1.5
+vertices = PackedVector3Array(-0.13227248, 0, 0.07637024, -0.07636762, 0, -0.13227081, 0.13227248, 0, -0.07637024, 0.07636762, 0, 0.13227081)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_WestBank_Willow" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=70264947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.2259, -0.5, 133.125)
+height = 1.8299999
+vertices = PackedVector3Array(-0.25131607, 0, 0.14509583, -0.14509964, 0, -0.25131226, 0.25131607, 0, -0.14509583, 0.14509964, 0, 0.25131226)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_EastBank_Willow" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2115688756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6997, -0.5, 143.156)
+height = 1.35
+vertices = PackedVector3Array(-0.3935089, 0, 0.22718811, -0.22719193, 0, -0.3935089, 0.3935089, 0, -0.22718811, 0.22719193, 0, 0.3935089)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Tree_WestBank_Bamboo" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1512357370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.172, -0.5, 147.079)
+height = 2.3
+vertices = PackedVector3Array(-0.5456238, 0, 0.3150177, -0.3150177, 0, -0.5456238, 0.5456238, 0, -0.3150177, 0.3150177, 0, 0.5456238)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_South_15_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=784078098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5129738, -0.5, 156.92639)
+height = 2.0
+vertices = PackedVector3Array(-0.38120055, 0, -0.9590149, -0.1493783, 0, -1.0211334, 0.38120055, 0, 0.9590149, 0.1493783, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_South_15_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=2097425331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4182891, -0.5, 159.08443)
+height = 1.3
+vertices = PackedVector3Array(-0.8383746, 0, -0.8106384, 0.32073665, 0, -1.1212158, 0.83837473, 0, 0.8106384, -0.32073665, 0, 1.1212158)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_South_15_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1449766318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2630148, -0.5, 155.51414)
+height = 2.0
+vertices = PackedVector3Array(-1.0211323, 0, 0.14938354, 0.95901585, 0, -0.38119507, 1.0211325, 0, -0.14938354, -0.95901585, 0, 0.38119507)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_Inner_01_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1928682574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.387074, -0.5, 95.27322)
+height = 2.0
+vertices = PackedVector3Array(-0.38119888, 0, -0.9590149, -0.14937973, 0, -1.0211334, 0.38119888, 0, 0.9590149, 0.14937973, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_Inner_01_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=19405127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.853912, -0.5, 93.28341)
+height = 2.0
+vertices = PackedVector3Array(-0.3812027, 0, -0.9590149, -0.14938354, 0, -1.0211334, 0.38119507, 0, 0.9590149, 0.14937592, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_E_Inner_01_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1208915192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.805267, -0.5, 97.313324)
+height = 1.3
+vertices = PackedVector3Array(-1.1212158, 0, -0.32074738, 0.8106346, 0, -0.8383789, 1.1212158, 0, 0.32073212, -0.8106346, 0, 0.83836365)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_08_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=639436874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1861409, -0.5, 134.5662)
+height = 2.0
+vertices = PackedVector3Array(-0.3812006, 0, 0.9590149, 0.14937836, 0, -1.0211334, 0.3812006, 0, -0.9590149, -0.14937836, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_08_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=659406251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34702623, -0.5, 132.57639)
+height = 2.0
+vertices = PackedVector3Array(-0.3812006, 0, 0.9590149, 0.14937836, 0, -1.0211334, 0.3812006, 0, -0.9590149, -0.14937836, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_08_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=1788741317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40301475, -0.5, 131.16414)
+height = 2.0
+vertices = PackedVector3Array(-1.0211323, 0, -0.14938354, -0.95901585, 0, -0.38119507, 1.0211323, 0, 0.14938354, 0.95901585, 0, 0.38119507)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_11_0" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=732984639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7682886, -0.5, 157.91443)
+height = 1.3
+vertices = PackedVector3Array(-0.8383751, 0, 0.8106384, -0.32073689, 0, -1.1212158, 0.83837414, 0, -0.8106384, 0.32073593, 0, 1.1212158)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_11_1" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=759010330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8629737, -0.5, 155.7564)
+height = 2.0
+vertices = PackedVector3Array(-0.3812008, 0, 0.9590149, 0.1493783, 0, -1.0211334, 0.3812008, 0, -0.9590149, -0.1493783, 0, 1.0211334)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Fence_W_SouthMid_11_2" type="NavigationObstacle3D" parent="NavSource/BlockerFootprints" unique_id=21056374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6130147, -0.5, 154.34415)
+height = 2.0
+vertices = PackedVector3Array(-1.0211325, 0, -0.14938354, -0.95901585, 0, -0.38119507, 1.0211325, 0, 0.14938354, 0.95901585, 0, 0.38119507)
 affect_navigation_mesh = true
 avoidance_enabled = false
 
@@ -2073,51 +2202,57 @@ transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.2588
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="Blockers/WedgeEast/E_InnerBank" unique_id=1129079976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 89.5)
-mesh = SubResource("BoxMesh_pl8lg")
+mesh = ExtResource("18_ulj80")
 
 [node name="Shape" type="CollisionShape3D" parent="Blockers/WedgeEast/E_InnerBank" unique_id=631560728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 89.5)
 shape = SubResource("BoxShape3D_pb05f")
 
+[node name="FootShape" type="CollisionShape3D" parent="Blockers/WedgeEast/E_InnerBank" unique_id=1443565402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 90.165)
+shape = SubResource("BoxShape3D_xqjts")
+
+[node name="FaceShape" type="CollisionShape3D" parent="Blockers/WedgeEast/E_InnerBank" unique_id=1681773072]
+shape = SubResource("ConvexPolygonShape3D_ulj80")
+
 [node name="E_BankFence_00" parent="Blockers/WedgeEast" unique_id=2061171433 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.115427, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.115427, 3, 89.8)
 
 [node name="E_BankFence_01" parent="Blockers/WedgeEast" unique_id=220248822 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.429523, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.429523, 3, 89.8)
 
 [node name="E_BankFence_02" parent="Blockers/WedgeEast" unique_id=842903401 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.743618, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.743618, 3, 89.8)
 
 [node name="E_BankFence_03" parent="Blockers/WedgeEast" unique_id=606208087 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0577135, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0577135, 3, 89.8)
 
 [node name="E_BankFence_04" parent="Blockers/WedgeEast" unique_id=566348907 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371809, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371809, 3, 89.8)
 
 [node name="E_BankFence_05" parent="Blockers/WedgeEast" unique_id=1006090221 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6859035, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6859035, 3, 89.8)
 
 [node name="E_BankFence_06" parent="Blockers/WedgeEast" unique_id=338478918 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 89.8)
 
 [node name="E_BankFence_07" parent="Blockers/WedgeEast" unique_id=1031369456 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6859035, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6859035, 3, 89.8)
 
 [node name="E_BankFence_08" parent="Blockers/WedgeEast" unique_id=1654705430 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.371809, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.371809, 3, 89.8)
 
 [node name="E_BankFence_09" parent="Blockers/WedgeEast" unique_id=1042827549 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.057714, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.057714, 3, 89.8)
 
 [node name="E_BankFence_10" parent="Blockers/WedgeEast" unique_id=226022458 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.74362, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.74362, 3, 89.8)
 
 [node name="E_BankFence_11" parent="Blockers/WedgeEast" unique_id=923161784 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.429522, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.429522, 3, 89.8)
 
 [node name="E_BankFence_12" parent="Blockers/WedgeEast" unique_id=2076994957 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.115427, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.115427, 3, 89.8)
 
 [node name="E_OuterCorner" parent="Blockers/WedgeEast" unique_id=1306321162 instance=ExtResource("14_ubugd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.871872, 0, 160)
@@ -2169,9 +2304,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 149)
 [node name="E_Stall_E4" parent="Blockers/WedgeEast/Buildings" unique_id=197195690 instance=ExtResource("16_ispei")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 149)
 
-[node name="E_South_00" parent="Blockers/WedgeEast/Buildings" unique_id=855348570 instance=ExtResource("17_y0uhq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 129)
-
 [node name="E_South_01" parent="Blockers/WedgeEast/Buildings" unique_id=764683202 instance=ExtResource("house_grass")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 137)
 
@@ -2193,9 +2325,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 145)
 [node name="E_South_07" parent="Blockers/WedgeEast/Buildings" unique_id=1471969621 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, 153)
 
-[node name="E_South_08" parent="Blockers/WedgeEast/Buildings" unique_id=1285827048 instance=ExtResource("house_grass")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 129)
-
 [node name="E_South_09" parent="Blockers/WedgeEast/Buildings" unique_id=771266046 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 137)
 
@@ -2210,12 +2339,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, 145)
 
 [node name="E_South_15" parent="Blockers/WedgeEast/Buildings" unique_id=2145254699 instance=ExtResource("house_old")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, 153)
-
-[node name="E_South_16" parent="Blockers/WedgeEast/Buildings" unique_id=384618040 instance=ExtResource("house_old")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26, 0, 129)
-
-[node name="E_South_17" parent="Blockers/WedgeEast/Buildings" unique_id=602174698 instance=ExtResource("17_y0uhq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 137)
 
 [node name="E_South_18" parent="Blockers/WedgeEast/Buildings" unique_id=517915038 instance=ExtResource("18_xqjts")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 145)
@@ -2233,16 +2356,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 95)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14, 0, 103)
 
 [node name="E_Inner_02" parent="Blockers/WedgeEast/Buildings" unique_id=266410377 instance=ExtResource("18_xqjts")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 111)
-
-[node name="E_Inner_05" parent="Blockers/WedgeEast/Buildings" unique_id=564407322 instance=ExtResource("house_side")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 111)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, 0, 111)
 
 [node name="E_Plaza_00" parent="Blockers/WedgeEast/Buildings" unique_id=732336606 instance=ExtResource("house_old")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 95.5)
-
-[node name="E_Plaza_01" parent="Blockers/WedgeEast/Buildings" unique_id=2140323309 instance=ExtResource("17_y0uhq")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, 95.5)
 
 [node name="E_Store_0" parent="Blockers/WedgeEast/Buildings" unique_id=49207657 instance=ExtResource("18_xqjts")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 95)
@@ -2263,10 +2380,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 120)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 121)
 
 [node name="E_Lantern_0" parent="Blockers/WedgeEast/Buildings" unique_id=876959177 instance=ExtResource("20_0lx7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 124.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.30270055, 124.5)
 
 [node name="E_Lantern_1" parent="Blockers/WedgeEast/Buildings" unique_id=1822929447 instance=ExtResource("20_0lx7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 116)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.0319776, 116)
+
+[node name="MidCorner_1" parent="Blockers/WedgeEast/Buildings" unique_id=1824527578 instance=ExtResource("29_y0uhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 111)
+
+[node name="MidCorner_2" parent="Blockers/WedgeEast/Buildings" unique_id=1290086984 instance=ExtResource("29_y0uhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 95.75)
+
+[node name="MidCorner_6" parent="Blockers/WedgeEast/Buildings" unique_id=1440183261 instance=ExtResource("29_y0uhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 136.75)
+
+[node name="MidLean_4" parent="Blockers/WedgeEast/Buildings" unique_id=995238513 instance=ExtResource("30_xqjts")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24, 0, 128.5)
+
+[node name="MidHood_3" parent="Blockers/WedgeEast/Buildings" unique_id=788851368 instance=ExtResource("31_ulj80")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 128.5)
+
+[node name="MidHood_5" parent="Blockers/WedgeEast/Buildings" unique_id=1097448761 instance=ExtResource("31_ulj80")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.9, 0, 128.5)
+
+[node name="Stack_4" parent="Blockers/WedgeEast/Buildings" unique_id=446243779 instance=ExtResource("19_ulj80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.55, 0, 129.5)
 
 [node name="WedgeWest" type="Node3D" parent="Blockers" unique_id=414968642]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
@@ -2392,51 +2530,57 @@ transform = Transform3D(-0.25881904, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="Blockers/WedgeWest/W_InnerBank" unique_id=645254570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 89.5)
-mesh = SubResource("BoxMesh_5wlls")
+mesh = ExtResource("32_0lx7e")
 
 [node name="Shape" type="CollisionShape3D" parent="Blockers/WedgeWest/W_InnerBank" unique_id=435348343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 89.5)
 shape = SubResource("BoxShape3D_ahcs0")
 
+[node name="FootShape" type="CollisionShape3D" parent="Blockers/WedgeWest/W_InnerBank" unique_id=222730456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 90.165)
+shape = SubResource("BoxShape3D_t0owg")
+
+[node name="FaceShape" type="CollisionShape3D" parent="Blockers/WedgeWest/W_InnerBank" unique_id=2006779243]
+shape = SubResource("ConvexPolygonShape3D_xvy38")
+
 [node name="W_BankFence_00" parent="Blockers/WedgeWest" unique_id=2076664627 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.115427, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.115427, 3, 89.8)
 
 [node name="W_BankFence_01" parent="Blockers/WedgeWest" unique_id=904122725 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.429523, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.429523, 3, 89.8)
 
 [node name="W_BankFence_02" parent="Blockers/WedgeWest" unique_id=652808442 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.743618, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.743618, 3, 89.8)
 
 [node name="W_BankFence_03" parent="Blockers/WedgeWest" unique_id=618594453 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0577135, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0577135, 3, 89.8)
 
 [node name="W_BankFence_04" parent="Blockers/WedgeWest" unique_id=1249036602 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371809, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371809, 3, 89.8)
 
 [node name="W_BankFence_05" parent="Blockers/WedgeWest" unique_id=1094196481 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6859035, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6859035, 3, 89.8)
 
 [node name="W_BankFence_06" parent="Blockers/WedgeWest" unique_id=781200093 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 89.8)
 
 [node name="W_BankFence_07" parent="Blockers/WedgeWest" unique_id=388505205 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6859035, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6859035, 3, 89.8)
 
 [node name="W_BankFence_08" parent="Blockers/WedgeWest" unique_id=1006956361 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.371809, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.371809, 3, 89.8)
 
 [node name="W_BankFence_09" parent="Blockers/WedgeWest" unique_id=263839433 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.057714, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.057714, 3, 89.8)
 
 [node name="W_BankFence_10" parent="Blockers/WedgeWest" unique_id=240179460 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.74362, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.74362, 3, 89.8)
 
 [node name="W_BankFence_11" parent="Blockers/WedgeWest" unique_id=1782651184 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.429522, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.429522, 3, 89.8)
 
 [node name="W_BankFence_12" parent="Blockers/WedgeWest" unique_id=1525925280 instance=ExtResource("12_xpou0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.115427, 3, 89.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.115427, 3, 89.8)
 
 [node name="W_OuterCorner" parent="Blockers/WedgeWest" unique_id=1452991580 instance=ExtResource("14_ubugd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.871872, 0, 160)
@@ -2511,9 +2655,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 145)
 
 [node name="W_SouthMid_03" parent="Blockers/WedgeWest/Buildings" unique_id=687923830 instance=ExtResource("house_side")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 153)
-
-[node name="W_SouthMid_04" parent="Blockers/WedgeWest/Buildings" unique_id=1879690576 instance=ExtResource("house_old")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.5, 0, 129)
 
 [node name="W_SouthMid_05" parent="Blockers/WedgeWest/Buildings" unique_id=1333523463 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 137)
@@ -2606,13 +2747,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 106)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 121)
 
 [node name="W_Lantern_2" parent="Blockers/WedgeWest/Buildings" unique_id=2125883036 instance=ExtResource("20_0lx7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 124.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -0.13809036, 124.5)
 
 [node name="W_Lantern_3" parent="Blockers/WedgeWest/Buildings" unique_id=582273058 instance=ExtResource("20_0lx7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, 103.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.2750536, 103.5)
 
 [node name="W_Lantern_4" parent="Blockers/WedgeWest/Buildings" unique_id=1736095622 instance=ExtResource("20_0lx7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 101)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.18895914, 101)
+
+[node name="MidHood_7" parent="Blockers/WedgeWest/Buildings" unique_id=1352249507 instance=ExtResource("31_ulj80")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.5, 0, 129.5)
 
 [node name="Seam" type="Node3D" parent="Blockers" unique_id=1194874431]
 
@@ -2637,6 +2781,76 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 [node name="Seam_YardFence_S_02" parent="Blockers/Seam" unique_id=1541752425 instance=ExtResource("12_xpou0")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 116.021484)
 
+[node name="Trees" type="Node3D" parent="Blockers" unique_id=329077104]
+
+[node name="Tree_Shrine_Hackberry" parent="Blockers/Trees" unique_id=1658097422 instance=ExtResource("tree_hackberry")]
+transform = Transform3D(0.573576, 0, 0.819152, 0, 1, 0, -0.819152, 0, 0.573576, 6.27918, 0, 106.504)
+
+[node name="Tree_Market_Camellia" parent="Blockers/Trees" unique_id=1793826626 instance=ExtResource("tree_camellia")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 53.4493, 0, 116.02)
+
+[node name="Tree_Yard_Peach" parent="Blockers/Trees" unique_id=1424012133 instance=ExtResource("tree_peach")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -2.96779, 0, 111.532)
+
+[node name="Tree_WestBank_Willow" parent="Blockers/Trees" unique_id=1493665398 instance=ExtResource("tree_willow_bank")]
+transform = Transform3D(0.91763, 0, -0.245878, 0, 0.95, 0, 0.245878, 0, 0.91763, -40.2259, 0, 133.125)
+
+[node name="Tree_EastBank_Willow" parent="Blockers/Trees" unique_id=330117 instance=ExtResource("tree_willow_many")]
+transform = Transform3D(-0.821037, 0, 0.219996, 0, 0.85, 0, -0.219996, 0, -0.821037, -33.6997, 0, 143.156)
+
+[node name="Tree_WestBank_Bamboo" parent="Blockers/Trees" unique_id=771963737 instance=ExtResource("tree_river_bamboo")]
+transform = Transform3D(0.869333, 0, -0.232937, 0, 0.9, 0, 0.232937, 0, 0.869333, -44.172, 0, 147.079)
+
+[node name="Plots" type="Node3D" parent="Blockers" unique_id=1119132783]
+
+[node name="Plot_E_South_15" type="Node3D" parent="Blockers/Plots" unique_id=851158381]
+transform = Transform3D(-0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, -0.965926, 3.18015, 0, 157.546)
+
+[node name="Fence_E_South_15_0" parent="Blockers/Plots/Plot_E_South_15" unique_id=406231922 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, 1.03)
+
+[node name="Fence_E_South_15_1" parent="Blockers/Plots/Plot_E_South_15" unique_id=919567871 instance=ExtResource("brush_fallen")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, -1.03)
+
+[node name="Fence_E_South_15_2" parent="Blockers/Plots/Plot_E_South_15" unique_id=123322617 instance=ExtResource("brush_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 2.2)
+
+[node name="Plot_E_Inner_01" type="Node3D" parent="Blockers/Plots" unique_id=1840209196]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 44.7199, 0, 94.6536)
+
+[node name="Fence_E_Inner_01_0" parent="Blockers/Plots/Plot_E_Inner_01" unique_id=1088311219 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, 1.03)
+
+[node name="Fence_E_Inner_01_1" parent="Blockers/Plots/Plot_E_Inner_01" unique_id=1583036430 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, -1.03)
+
+[node name="Fence_E_Inner_01_2" parent="Blockers/Plots/Plot_E_Inner_01" unique_id=1956165774 instance=ExtResource("brush_fallen")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 2.2)
+
+[node name="Plot_W_SouthMid_08" type="Node3D" parent="Blockers/Plots" unique_id=1391619160]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -1.32015, 0, 133.196)
+
+[node name="Fence_W_SouthMid_08_0" parent="Blockers/Plots/Plot_W_SouthMid_08" unique_id=588862552 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, 1.03)
+
+[node name="Fence_W_SouthMid_08_1" parent="Blockers/Plots/Plot_W_SouthMid_08" unique_id=1298704003 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, -1.03)
+
+[node name="Fence_W_SouthMid_08_2" parent="Blockers/Plots/Plot_W_SouthMid_08" unique_id=103577443 instance=ExtResource("brush_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, -2.2)
+
+[node name="Plot_W_SouthMid_11" type="Node3D" parent="Blockers/Plots" unique_id=1520176220]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -7.53015, 0, 156.376)
+
+[node name="Fence_W_SouthMid_11_0" parent="Blockers/Plots/Plot_W_SouthMid_11" unique_id=1440529904 instance=ExtResource("brush_fallen")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, 1.03)
+
+[node name="Fence_W_SouthMid_11_1" parent="Blockers/Plots/Plot_W_SouthMid_11" unique_id=412035360 instance=ExtResource("brush_fence")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.45, 0, -1.03)
+
+[node name="Fence_W_SouthMid_11_2" parent="Blockers/Plots/Plot_W_SouthMid_11" unique_id=1045010468 instance=ExtResource("brush_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, -2.2)
+
 [node name="RiverWater" type="MeshInstance3D" parent="." unique_id=686819993]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -32.35238, -2.5, 120.74073)
 mesh = SubResource("BoxMesh_tncvy")
@@ -2655,6 +2869,10 @@ shape = SubResource("BoxShape3D_m4ohp")
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 33.49365, 7, 125)
 shape = SubResource("BoxShape3D_7migu")
 
+[node name="BankShape" type="CollisionShape3D" parent="Boundary_Invisible/East" unique_id=1464585175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 89.8)
+shape = SubResource("BoxShape3D_bankwall")
+
 [node name="West" type="StaticBody3D" parent="Boundary_Invisible" unique_id=2119668392]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
 collision_mask = 0
@@ -2666,6 +2884,21 @@ shape = SubResource("BoxShape3D_n6mhn")
 [node name="EdgeShape" type="CollisionShape3D" parent="Boundary_Invisible/West" unique_id=246099396]
 transform = Transform3D(-0.25881904, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881904, -33.49365, 7, 125)
 shape = SubResource("BoxShape3D_tr3h1")
+
+[node name="BankShape" type="CollisionShape3D" parent="Boundary_Invisible/West" unique_id=1996333263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 89.8)
+shape = SubResource("BoxShape3D_bankwall")
+
+[node name="YardFenceShape" type="CollisionShape3D" parent="Boundary_Invisible/West" unique_id=242498769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 8.5, 114)
+shape = SubResource("BoxShape3D_0lx7e")
+
+[node name="ShortcutFence" type="StaticBody3D" parent="Boundary_Invisible" unique_id=245094803]
+collision_mask = 0
+
+[node name="SeamShape" type="CollisionShape3D" parent="Boundary_Invisible/ShortcutFence" unique_id=1172328566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 103.8)
+shape = SubResource("BoxShape3D_4xohd")
 
 [node name="Navigation" type="Node3D" parent="." unique_id=1413772964 node_paths=PackedStringArray("human_region", "large_region", "agents_root")]
 script = ExtResource("21_4xohd")
@@ -2683,7 +2916,7 @@ navigation_mesh = ExtResource("24_mtfl5")
 [node name="Actors" type="Node3D" parent="." unique_id=57928784]
 
 [node name="Heroine" parent="Actors" unique_id=241606311 instance=ExtResource("25_ce8ge")]
-transform = Transform3D(-0.9659258, 0, -0.25881913, 0, 1, 0, 0.25881913, 0, -0.9659258, 50.035027, 0, 148.09624)
+transform = Transform3D(-0.9659258, 0, -0.25881913, 0, 1, 0, 0.25881913, 0, -0.9659258, 50.035027, -0.19756767, 148.09624)
 
 [node name="Stealth" type="Node3D" parent="." unique_id=1990938709]
 
@@ -2921,76 +3154,76 @@ mesh = SubResource("BoxMesh_ttc7n")
 [node name="RingStreet" type="Node3D" parent="Patrols" unique_id=500167561]
 
 [node name="Point_0" type="Marker3D" parent="Patrols/RingStreet" unique_id=1119884158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.308655, 0, 110.21708)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.308655, -0.26814556, 110.21708)
 
 [node name="Point_1" type="Marker3D" parent="Patrols/RingStreet" unique_id=1414793331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.976364, 0, 114.28883)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.976364, -0.23174371, 114.28883)
 
 [node name="Point_2" type="Marker3D" parent="Patrols/RingStreet" unique_id=1215491418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.535324, 0, 119.53456)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.535324, -0.2955803, 119.53456)
 
 [node name="Point_3" type="Marker3D" parent="Patrols/RingStreet" unique_id=2053514641]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.739769, 0, 121.08748)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.739769, -0.29554024, 121.08748)
 
 [node name="Point_4" type="Marker3D" parent="Patrols/RingStreet" unique_id=1444694153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.33088, 0, 117.98164)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.33088, -0.27412373, 117.98164)
 
 [node name="Lane" type="Node3D" parent="Patrols" unique_id=367458076]
 
 [node name="Point_0" type="Marker3D" parent="Patrols/Lane" unique_id=168599398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.370876, 0, 114.48759)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.370876, -0.20800701, 114.48759)
 
 [node name="Point_1" type="Marker3D" parent="Patrols/Lane" unique_id=796141821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.78269, 0, 104.82833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.78269, -0.19118844, 104.82833)
 
 [node name="Point_2" type="Marker3D" parent="Patrols/Lane" unique_id=1957849481]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.194496, 0, 95.169075)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.194496, -0.26670337, 95.169075)
 
 [node name="Point_3" type="Marker3D" parent="Patrols/Lane" unique_id=1413429009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.535238, 0, 97.75727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.535238, -0.25058377, 97.75727)
 
 [node name="Point_4" type="Marker3D" parent="Patrols/Lane" unique_id=251060800]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.229774, 0, 99.032776)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.229774, -0.22709754, 99.032776)
 
 [node name="Yard" type="Node3D" parent="Patrols" unique_id=195335826]
 
 [node name="Point_0" type="Marker3D" parent="Patrols/Yard" unique_id=2099529402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.052277, 0, 97.88668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.052277, -0.2996301, 97.88668)
 
 [node name="Point_1" type="Marker3D" parent="Patrols/Yard" unique_id=909736236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.12283, 0, 105.61408)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.12283, -0.27528483, 105.61408)
 
 [node name="Point_2" type="Marker3D" parent="Patrols/Yard" unique_id=1772250059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.789333, 0, 106.080956)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.789333, -0.25713667, 106.080956)
 
 [node name="Point_3" type="Marker3D" parent="Patrols/Yard" unique_id=1173798586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.011675, 0, 99.57829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.011675, -0.26176172, 99.57829)
 
 [node name="Point_4" type="Marker3D" parent="Patrols/Yard" unique_id=299787424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.06605, 0, 98.9913)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.06605, -0.3167011, 98.9913)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1070555676]
 
 [node name="Arrival" type="Marker3D" parent="Markers" unique_id=1855117744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.035027, 0, 148.09624)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.035027, -0.19756767, 148.09624)
 
 [node name="Market" type="Marker3D" parent="Markers" unique_id=467595411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.37629, 0, 130.70956)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.37629, -0.17043851, 130.70956)
 
 [node name="RingStreet" type="Marker3D" parent="Markers" unique_id=234615813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.467175, 0, 119.01692)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.467175, -0.3125015, 119.01692)
 
 [node name="MiddleGate" type="Marker3D" parent="Markers" unique_id=1740384202]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3293514, 0, 93.299774)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3293514, -0.13669468, 93.299774)
 
 [node name="Yard" type="Marker3D" parent="Markers" unique_id=268950422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.413319, 0, 99.62906)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.413319, 0.040499702, 99.62906)
 
 [node name="StreetVia" type="Marker3D" parent="Markers" unique_id=586643459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.26505, 0, 102.89648)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.26505, -0.277518, 102.89648)
 
 [node name="HighStart" type="Marker3D" parent="Markers" unique_id=1792397033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.424652, 0, 112.09817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.424652, -0.06492727, 112.09817)
 
 [node name="HighRoof" type="Marker3D" parent="Markers" unique_id=1240653275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.024727, 2.2, 95.67742)
@@ -2999,22 +3232,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.024727, 2.2, 95.67742)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.32899, 2.2, 90.79703)
 
 [node name="HighEnd" type="Marker3D" parent="Markers" unique_id=1694976545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9423256, 0, 95.45577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9423256, -0.13162807, 95.45577)
 
 [node name="LowStart" type="Marker3D" parent="Markers" unique_id=2026662845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.998621, 0, 129.34305)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.998621, 0.017489195, 129.34305)
 
 [node name="LowBed" type="Marker3D" parent="Markers" unique_id=577025672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.43602, -2.7, 105.99302)
 
 [node name="LowEnd" type="Marker3D" parent="Markers" unique_id=2014842987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.844122, 0, 89.514084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.844122, -0.083192006, 89.514084)
 
 [node name="ShortcutNearSide" type="Marker3D" parent="Markers" unique_id=1874185109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 106)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.03983972, 106)
 
 [node name="ShortcutFarSide" type="Marker3D" parent="Markers" unique_id=879273219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 106)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.03719425, 106)
 
 [node name="StrongholdTop" type="Marker3D" parent="Markers" unique_id=553714814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)

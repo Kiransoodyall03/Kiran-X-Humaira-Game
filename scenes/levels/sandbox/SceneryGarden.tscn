@@ -1,0 +1,616 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/scenery/MAT_scenery_ground.tres" id="1_26u7k"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/oak_large.tscn" id="2_mggxh"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hackberry.tscn" id="3_fpih0"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/willow_bank.tscn" id="4_bhpmq"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/cedar_tall.tscn" id="5_oqhem"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/willow_many.tscn" id="6_6117c"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/chestnut.tscn" id="7_4tjvq"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/peach.tscn" id="8_7uf4k"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/camellia.tscn" id="9_vargy"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/river_bamboo.tscn" id="10_7327u"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/paper_mulberry.tscn" id="11_tnigl"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/deutzia_hedge.tscn" id="12_d1bdi"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/bush_clover.tscn" id="13_0t75k"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hop_fence.tscn" id="14_7y0ce"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/kudzu_mound.tscn" id="15_2j631"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/wild_mulberry.tscn" id="16_rf3lc"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/susuki.tscn" id="17_murwp"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/reeds.tscn" id="18_rrh41"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/cattails.tscn" id="19_adeh7"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/rice_patch.tscn" id="20_l3o77"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/mugwort.tscn" id="21_2gpua"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/dwarf_bamboo.tscn" id="22_i8jsn"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hop_mound.tscn" id="23_lealv"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/cocklebur.tscn" id="24_p3q17"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/wild_lettuce.tscn" id="25_w0vv2"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/goosefoot.tscn" id="26_rieft"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/cogon_grass.tscn" id="27_nicry"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/short_grass.tscn" id="28_0lqnk"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/lane_weeds.tscn" id="29_kt0bv"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/knotweed.tscn" id="30_ala5j"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/fern.tscn" id="31_8y28y"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/cobbles.tscn" id="32_r5ycv"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/melon_vine.tscn" id="33_nnw13"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/sedge.tscn" id="34_8vem0"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/arrowhead.tscn" id="35_qc0k7"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/rock_group.tscn" id="36_p8sep"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/boulder_large.tscn" id="37_0qdmm"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/brush_fence.tscn" id="38_gmm1v"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/brush_fence_fallen.tscn" id="39_01hwd"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/gourd_fence.tscn" id="40_k42p6"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/millet_plot.tscn" id="41_vqjn1"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hemp_plants.tscn" id="42_66uwn"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/hemp_bundles.tscn" id="43_askgs"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/bracken.tscn" id="44_50sjx"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/patrinia.tscn" id="45_bihax"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/fountain_grass.tscn" id="46_ymx0h"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/stubble.tscn" id="47_b8rer"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/driftwood.tscn" id="48_5js1y"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/stump_sprouting.tscn" id="49_rw1br"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_straw.tscn" id="50_sfgcb"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_wood.tscn" id="51_g0qa5"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_sherds.tscn" id="52_8spax"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_stones.tscn" id="53_f6e7p"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_twigs.tscn" id="54_xcm7v"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/basin_hills.tscn" id="55_grael"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_small.tscn" id="56_e7xme"]
+[ext_resource type="PackedScene" path="res://scenes/actors/heroine.tscn" id="57_b17rp"]
+[ext_resource type="Script" path="res://scripts/actors/player_controller.gd" id="58_k404t"]
+[ext_resource type="Resource" path="res://data/heroine_movement.tres" id="59_5ha8b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7kaf6"]
+
+[sub_resource type="Sky" id="Sky_2048u"]
+sky_material = SubResource("ProceduralSkyMaterial_7kaf6")
+
+[sub_resource type="Environment" id="Environment_jr3hl"]
+background_mode = 2
+sky = SubResource("Sky_2048u")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_uy16s"]
+material = ExtResource("1_26u7k")
+size = Vector3(120, 1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ev3cx"]
+size = Vector3(120, 1, 80)
+
+[node name="SceneryGarden" type="Node3D" unique_id=636692515]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=642166896]
+environment = SubResource("Environment_jr3hl")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=489240199]
+transform = Transform3D(0.8660254, 0.2938926, -0.4045085, 0, 0.809017, 0.5877853, 0.5, -0.509037, 0.7006293, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1477191118]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1458797603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_uy16s")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground" unique_id=66759748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ev3cx")
+
+[node name="OakLarge" type="StaticBody3D" parent="." unique_id=1436231821 instance=ExtResource("2_mggxh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_oak_large" type="Label3D" parent="." unique_id=1014430932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "oak large"
+
+[node name="Hackberry" type="StaticBody3D" parent="." unique_id=1315702795 instance=ExtResource("3_fpih0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_hackberry" type="Label3D" parent="." unique_id=1832996115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "hackberry"
+
+[node name="WillowBank" type="StaticBody3D" parent="." unique_id=2037788712 instance=ExtResource("4_bhpmq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_willow_bank" type="Label3D" parent="." unique_id=1598924152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "willow bank"
+
+[node name="CedarTall" type="StaticBody3D" parent="." unique_id=8770326 instance=ExtResource("5_oqhem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_cedar_tall" type="Label3D" parent="." unique_id=1585150704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "cedar tall"
+
+[node name="WillowMany" type="StaticBody3D" parent="." unique_id=2140936771 instance=ExtResource("6_6117c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_willow_many" type="Label3D" parent="." unique_id=1632037087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "willow many"
+
+[node name="Chestnut" type="StaticBody3D" parent="." unique_id=1812492423 instance=ExtResource("7_4tjvq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, -20)
+collision_mask = 0
+
+[node name="Label_chestnut" type="Label3D" parent="." unique_id=426253945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0.15, -18.4)
+pixel_size = 0.003
+billboard = 1
+text = "chestnut"
+
+[node name="Peach" type="StaticBody3D" parent="." unique_id=1601283008 instance=ExtResource("8_7uf4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0, -9)
+collision_mask = 0
+
+[node name="Label_peach" type="Label3D" parent="." unique_id=1157001080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "peach"
+
+[node name="Camellia" type="StaticBody3D" parent="." unique_id=202781428 instance=ExtResource("9_vargy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0, -9)
+collision_mask = 0
+
+[node name="Label_camellia" type="Label3D" parent="." unique_id=122595859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "camellia"
+
+[node name="RiverBamboo" type="StaticBody3D" parent="." unique_id=969518253 instance=ExtResource("10_7327u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, -9)
+collision_mask = 0
+
+[node name="Label_river_bamboo" type="Label3D" parent="." unique_id=1905541217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "river bamboo"
+
+[node name="PaperMulberry" type="Node3D" parent="." unique_id=2024391869 instance=ExtResource("11_tnigl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -9)
+
+[node name="Label_paper_mulberry" type="Label3D" parent="." unique_id=264046198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "paper mulberry"
+
+[node name="DeutziaHedge" type="Node3D" parent="." unique_id=447233653 instance=ExtResource("12_d1bdi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="Label_deutzia_hedge" type="Label3D" parent="." unique_id=115608163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "deutzia hedge"
+
+[node name="BushClover" type="Node3D" parent="." unique_id=1189245458 instance=ExtResource("13_0t75k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -9)
+
+[node name="Label_bush_clover" type="Label3D" parent="." unique_id=1062744950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "bush clover"
+
+[node name="HopFence" type="Node3D" parent="." unique_id=690357731 instance=ExtResource("14_7y0ce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -9)
+
+[node name="Label_hop_fence" type="Label3D" parent="." unique_id=1930780769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "hop fence"
+
+[node name="KudzuMound" type="Node3D" parent="." unique_id=1100561507 instance=ExtResource("15_2j631")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, -9)
+
+[node name="Label_kudzu_mound" type="Label3D" parent="." unique_id=1942316615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "kudzu mound"
+
+[node name="WildMulberry" type="StaticBody3D" parent="." unique_id=779184560 instance=ExtResource("16_rf3lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -9)
+collision_mask = 0
+
+[node name="Label_wild_mulberry" type="Label3D" parent="." unique_id=421749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.15, -8.1)
+pixel_size = 0.003
+billboard = 1
+text = "wild mulberry"
+
+[node name="Susuki" type="Node3D" parent="." unique_id=1885974731 instance=ExtResource("17_murwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0, -2)
+
+[node name="Label_susuki" type="Label3D" parent="." unique_id=959695898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "susuki"
+
+[node name="Reeds" type="Node3D" parent="." unique_id=621566363 instance=ExtResource("18_rrh41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -2)
+
+[node name="Label_reeds" type="Label3D" parent="." unique_id=1779525824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "reeds"
+
+[node name="Cattails" type="Node3D" parent="." unique_id=1451195769 instance=ExtResource("19_adeh7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -2)
+
+[node name="Label_cattails" type="Label3D" parent="." unique_id=474939913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "cattails"
+
+[node name="RicePatch" type="Node3D" parent="." unique_id=1871734885 instance=ExtResource("20_l3o77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -2)
+
+[node name="Label_rice_patch" type="Label3D" parent="." unique_id=796859944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "rice patch"
+
+[node name="Mugwort" type="Node3D" parent="." unique_id=608620987 instance=ExtResource("21_2gpua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -2)
+
+[node name="Label_mugwort" type="Label3D" parent="." unique_id=474839492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "mugwort"
+
+[node name="DwarfBamboo" type="Node3D" parent="." unique_id=686373118 instance=ExtResource("22_i8jsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2)
+
+[node name="Label_dwarf_bamboo" type="Label3D" parent="." unique_id=738621770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "dwarf bamboo"
+
+[node name="HopMound" type="Node3D" parent="." unique_id=1348174860 instance=ExtResource("23_lealv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2)
+
+[node name="Label_hop_mound" type="Label3D" parent="." unique_id=460166463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "hop mound"
+
+[node name="Cocklebur" type="Node3D" parent="." unique_id=291007341 instance=ExtResource("24_p3q17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -2)
+
+[node name="Label_cocklebur" type="Label3D" parent="." unique_id=871508206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "cocklebur"
+
+[node name="WildLettuce" type="Node3D" parent="." unique_id=593260207 instance=ExtResource("25_w0vv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -2)
+
+[node name="Label_wild_lettuce" type="Label3D" parent="." unique_id=1438807121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "wild lettuce"
+
+[node name="Goosefoot" type="Node3D" parent="." unique_id=1859783430 instance=ExtResource("26_rieft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, -2)
+
+[node name="Label_goosefoot" type="Label3D" parent="." unique_id=1574283021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0.15, -1.1)
+pixel_size = 0.003
+billboard = 1
+text = "goosefoot"
+
+[node name="CogonGrass" type="Node3D" parent="." unique_id=2082110410 instance=ExtResource("27_nicry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, 3.5)
+
+[node name="Label_cogon_grass" type="Label3D" parent="." unique_id=1904723077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "cogon grass"
+
+[node name="ShortGrass" type="Node3D" parent="." unique_id=1670669759 instance=ExtResource("28_0lqnk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 3.5)
+
+[node name="Label_short_grass" type="Label3D" parent="." unique_id=1465475350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "short grass"
+
+[node name="LaneWeeds" type="Node3D" parent="." unique_id=2052519730 instance=ExtResource("29_kt0bv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 3.5)
+
+[node name="Label_lane_weeds" type="Label3D" parent="." unique_id=1226817334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "lane weeds"
+
+[node name="Knotweed" type="Node3D" parent="." unique_id=1459883452 instance=ExtResource("30_ala5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 3.5)
+
+[node name="Label_knotweed" type="Label3D" parent="." unique_id=1233306089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "knotweed"
+
+[node name="Fern" type="Node3D" parent="." unique_id=1985389399 instance=ExtResource("31_8y28y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+
+[node name="Label_fern" type="Label3D" parent="." unique_id=1422414268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "fern"
+
+[node name="Cobbles" type="Node3D" parent="." unique_id=1476193611 instance=ExtResource("32_r5ycv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 3.5)
+
+[node name="Label_cobbles" type="Label3D" parent="." unique_id=1980157818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "cobbles"
+
+[node name="MelonVine" type="Node3D" parent="." unique_id=619122400 instance=ExtResource("33_nnw13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 3.5)
+
+[node name="Label_melon_vine" type="Label3D" parent="." unique_id=2000034598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "melon vine"
+
+[node name="Sedge" type="Node3D" parent="." unique_id=1239816887 instance=ExtResource("34_8vem0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 3.5)
+
+[node name="Label_sedge" type="Label3D" parent="." unique_id=637966261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "sedge"
+
+[node name="Arrowhead" type="Node3D" parent="." unique_id=1227404353 instance=ExtResource("35_qc0k7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 3.5)
+
+[node name="Label_arrowhead" type="Label3D" parent="." unique_id=1049251325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0.15, 4.4)
+pixel_size = 0.003
+billboard = 1
+text = "arrowhead"
+
+[node name="RockGroup" type="StaticBody3D" parent="." unique_id=1761268126 instance=ExtResource("36_p8sep")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 8)
+collision_mask = 0
+
+[node name="Label_rock_group" type="Label3D" parent="." unique_id=243346239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.15, 8.9)
+pixel_size = 0.003
+billboard = 1
+text = "rock group"
+
+[node name="BoulderLarge" type="StaticBody3D" parent="." unique_id=999713307 instance=ExtResource("37_0qdmm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 8)
+collision_mask = 0
+
+[node name="Label_boulder_large" type="Label3D" parent="." unique_id=434870203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.15, 8.9)
+pixel_size = 0.003
+billboard = 1
+text = "boulder large"
+
+[node name="BrushFence" type="StaticBody3D" parent="." unique_id=62517435 instance=ExtResource("38_gmm1v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 10.5)
+collision_mask = 0
+
+[node name="Label_brush_fence" type="Label3D" parent="." unique_id=214271583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.15, 11.4)
+pixel_size = 0.003
+billboard = 1
+text = "brush fence"
+
+[node name="BrushFenceFallen" type="StaticBody3D" parent="." unique_id=551831191 instance=ExtResource("39_01hwd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 10.5)
+collision_mask = 0
+
+[node name="Label_brush_fence_fallen" type="Label3D" parent="." unique_id=422892910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.15, 11.4)
+pixel_size = 0.003
+billboard = 1
+text = "brush fence fallen"
+
+[node name="GourdFence" type="Node3D" parent="." unique_id=888294267 instance=ExtResource("40_k42p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0, 18)
+
+[node name="Label_gourd_fence" type="Label3D" parent="." unique_id=1734140413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "gourd fence"
+
+[node name="MilletPlot" type="Node3D" parent="." unique_id=1941685848 instance=ExtResource("41_vqjn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, 18)
+
+[node name="Label_millet_plot" type="Label3D" parent="." unique_id=1220972733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "millet plot"
+
+[node name="HempPlants" type="Node3D" parent="." unique_id=91534714 instance=ExtResource("42_66uwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 18)
+
+[node name="Label_hemp_plants" type="Label3D" parent="." unique_id=271227748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "hemp plants"
+
+[node name="HempBundles" type="Node3D" parent="." unique_id=841409087 instance=ExtResource("43_askgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 18)
+
+[node name="Label_hemp_bundles" type="Label3D" parent="." unique_id=1670909359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "hemp bundles"
+
+[node name="Bracken" type="Node3D" parent="." unique_id=23335515 instance=ExtResource("44_50sjx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 18)
+
+[node name="Label_bracken" type="Label3D" parent="." unique_id=1568506233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "bracken"
+
+[node name="Patrinia" type="Node3D" parent="." unique_id=1828980052 instance=ExtResource("45_bihax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 18)
+
+[node name="Label_patrinia" type="Label3D" parent="." unique_id=1667724016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "patrinia"
+
+[node name="FountainGrass" type="Node3D" parent="." unique_id=357893447 instance=ExtResource("46_ymx0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 18)
+
+[node name="Label_fountain_grass" type="Label3D" parent="." unique_id=818345394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "fountain grass"
+
+[node name="Stubble" type="Node3D" parent="." unique_id=813458859 instance=ExtResource("47_b8rer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 18)
+
+[node name="Label_stubble" type="Label3D" parent="." unique_id=658332920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "stubble"
+
+[node name="Driftwood" type="Node3D" parent="." unique_id=29296165 instance=ExtResource("48_5js1y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 18)
+
+[node name="Label_driftwood" type="Label3D" parent="." unique_id=1304751913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "driftwood"
+
+[node name="StumpSprouting" type="StaticBody3D" parent="." unique_id=1869525702 instance=ExtResource("49_rw1br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 18)
+collision_mask = 0
+
+[node name="Label_stump_sprouting" type="Label3D" parent="." unique_id=61017236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0.15, 18.9)
+pixel_size = 0.003
+billboard = 1
+text = "stump sprouting"
+
+[node name="LitterStraw" type="Node3D" parent="." unique_id=389649197 instance=ExtResource("50_sfgcb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 22)
+
+[node name="Label_litter_straw" type="Label3D" parent="." unique_id=1868947900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.15, 22.9)
+pixel_size = 0.003
+billboard = 1
+text = "litter straw"
+
+[node name="LitterWood" type="Node3D" parent="." unique_id=1232733845 instance=ExtResource("51_g0qa5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 22)
+
+[node name="Label_litter_wood" type="Label3D" parent="." unique_id=1619775888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.15, 22.9)
+pixel_size = 0.003
+billboard = 1
+text = "litter wood"
+
+[node name="LitterSherds" type="Node3D" parent="." unique_id=1208230001 instance=ExtResource("52_8spax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+
+[node name="Label_litter_sherds" type="Label3D" parent="." unique_id=1075075873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 22.9)
+pixel_size = 0.003
+billboard = 1
+text = "litter sherds"
+
+[node name="LitterStones" type="Node3D" parent="." unique_id=1944895497 instance=ExtResource("53_f6e7p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 22)
+
+[node name="Label_litter_stones" type="Label3D" parent="." unique_id=1934290799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.15, 22.9)
+pixel_size = 0.003
+billboard = 1
+text = "litter stones"
+
+[node name="LitterTwigs" type="Node3D" parent="." unique_id=1887570838 instance=ExtResource("54_xcm7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 22)
+
+[node name="Label_litter_twigs" type="Label3D" parent="." unique_id=833270743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.15, 22.9)
+pixel_size = 0.003
+billboard = 1
+text = "litter twigs"
+
+[node name="BasinHills" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("55_grael")]
+
+[node name="Label_basin_hills" type="Label3D" parent="." unique_id=1365249541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.9)
+pixel_size = 0.003
+billboard = 1
+text = "basin hills"
+
+[node name="HouseSmall" type="StaticBody3D" parent="." unique_id=855348570 instance=ExtResource("56_e7xme")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22, 0, 2)
+collision_mask = 0
+
+[node name="Heroine" type="CharacterBody3D" parent="." unique_id=241606311 node_paths=PackedStringArray("camera_rig", "combatant", "combat", "lock_on", "healing") instance=ExtResource("57_b17rp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 14)
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.3
+script = ExtResource("58_k404t")
+config = ExtResource("59_5ha8b")
+camera_rig = NodePath("CameraRig")
+combatant = NodePath("Combatant")
+combat = NodePath("PlayerCombat")
+lock_on = NodePath("LockOn")
+healing = NodePath("Healing")

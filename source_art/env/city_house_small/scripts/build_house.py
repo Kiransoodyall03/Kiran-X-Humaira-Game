@@ -748,4 +748,5 @@ def main():
     print("HOUSE wrote", OUT)
 
 
-main()
+if __name__ == "__main__":
+    main()

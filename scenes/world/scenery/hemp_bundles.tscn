@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_hemp_bundles.glb" id="1_43kbh"]
+
+[node name="HempBundles" type="Node3D" unique_id=841409087]
+
+[node name="Model" type="Node3D" parent="." unique_id=1281701966 instance=ExtResource("1_43kbh")]

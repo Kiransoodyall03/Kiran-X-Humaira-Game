@@ -3,7 +3,9 @@
 Date: 2026-12-16 · Owner: P (Kiran) · Goal: agree every section of every ring and how its economy works, before any plan or building. Planning only.
 
 ## Summary / key decisions
-_(filled in as answers arrive)_
+Safety costs rice, rice needs iron, and one bad year pushes a family outward. 17 sections planned, 6 built. Full plan: [DISTRICTS_ECONOMY_PLAN.md](DISTRICTS_ECONOMY_PLAN.md).
+
+16 questions: 9 took the recommendation as offered, 7 changed or added to it (1, 3, 6, 7, 8, 9, 12).
 
 ## Already settled by the docs (not asked)
 - One circular city, stronghold in the middle, wealth falls outward (decided 2026-12-15). Four rings; sizes are still proposals.
@@ -14,7 +16,7 @@ _(filled in as answers arrive)_
 ## Facts found
 - Yoshinogari has a market area with a market tower and storehouses for exchange goods such as textiles, tools and farm implements ([park guide](https://www.yoshinogari.jp/en/introduction/restore/kuratoichi)).
 - Pigs were kept in the Yayoi period alongside boar hunting, and pig skulls show a distinctive way of splitting ([Rekihaku](https://rekihaku.repo.nii.ac.jp/records/816)). A butcher fits. How much meat people ate is disputed.
-- From memory, NOT yet checked: the Chinese account of Japan (Wei Zhi) describes supervised markets, taxes kept in storehouses, and ranks; no coins were minted in this period, so trade was barter; iron came from the Korean peninsula.
+- Checked while asking: the Wei Zhi describes taxes, granaries and supervised markets; no Japanese coins before the late 7th century. NOT checked: iron from the Korean peninsula.
 
 ## Arithmetic from the proposed ring sizes
 | Ring | Area | If cut into | Each section |
@@ -38,6 +40,11 @@ _(filled in as answers arrive)_
 10. **How sections differ.** Every section meets the same basic needs (food and meat, water, fire, shelter, mending, small shrine) at its own wealth, plus ONE defining trade. _Took the recommendation._
 11. **The six built sections**, edge to centre: the Breach (shacks, waste, monsters get in), the Killing Ground (pigs, butchers, hides), the Forge Row (iron, tool rental, sword upgrades), the Great Market (the existing greybox), the Weighing Court (rice, storage, debts), the Stronghold. Working labels, not names. _Took the recommendation._
 12. **People.** "15 people that are moving around, 10 that dont move and have idle animations beggars, vendors, old people etc". _Own answer; recommended 5 to 8._ Read as per section, to confirm. Flag: 25 people plus 8 guardians at 60 fps on the RTX 3050 laptop is untested.
+13. **How townspeople react to her.** Depends on wealth: the edge stays quiet; the Common ring backs off and some call out if she runs, fights or draws the sword; near the centre anyone calls a guardian. 25 people is per section, only in the section she is in (stated in the question, not corrected). _Took the recommendation._
+14. **Her traders.** Five with motives, one per section except the Stronghold: Breach scrap picker (rumours); Killing Ground butcher (stealth tools, hide armour); Forge Row smith in debt (sword, after dark); Market trader (materials, cloth armour); Weighing Court clerk (rarest secrets). _Took the recommendation._
+15. **Change over time.** Two versions of each section: before the midpoint (evening trade, stocked) and after (night, breaches, empty stalls, dear rice, Breach families camping in the Market). Same buildings; props, people and light swap once. _Took the recommendation._
+16. **Final check, all approved:** 3 armour outfits (cloth, hide, plated: 0, 10, 20% less damage); families fall outward by losing the rented hoe; butchers respected but in debt, never called unclean; 5 sword materials from named monsters or city quests; first build step is a grey-people frame-rate test in the Great Market; not planned: every-stall shopping, timetables, reactive prices, interiors. _Took the recommendation._
 
 ## Open flags
+- Open decisions are listed in section 13 of the plan.
 - Humaira hasn't been asked about any of this. It would add a lot of buildings and props to the art work.

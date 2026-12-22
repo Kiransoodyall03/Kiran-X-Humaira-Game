@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_cedar_tall.glb" id="1_twrm6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3m85"]
+size = Vector3(0.576, 3, 0.576)
+
+[node name="CedarTall" type="StaticBody3D" unique_id=8770326]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." unique_id=1464685253 instance=ExtResource("1_twrm6")]
+
+[node name="TrunkShape" type="CollisionShape3D" parent="." unique_id=1864448459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_x3m85")

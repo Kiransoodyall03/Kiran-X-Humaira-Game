@@ -11,6 +11,8 @@ uniform float eave_height = 2.55;
 uniform float eave_shade : hint_range(0.0, 1.0) = 0.35; // dark under the eaves: timber only
 uniform float moss_amount : hint_range(0.0, 1.0) = 0.0; // thatch only
 uniform float wall_tint : hint_range(0.0, 1.0) = 1.0; // thatch only: grass walls are darker than the roof
+uniform vec3 wall_box = vec3(3.06, 2.56, 2.56); // thatch inside this half-width, height and half-depth is a grass wall
+uniform float age_max : hint_range(0.0, 1.0) = 1.0; // the greyest and mossiest a copy can get: lower for better-kept houses
 uniform float board_bands = 0.0; // timber: the first N board bands (0.07 of the sheet each) trade places per house
 uniform vec3 moss_dir = vec3(-0.707, 0.0, -0.707); // damp side: world north-west
 
@@ -34,7 +36,7 @@ float noise(vec2 p) {
 
 void vertex() {
 	vec2 cell = round(NODE_POSITION_WORLD.xz * 2.0);
-	house = vec3(hash(cell), hash(cell + 17.0), hash(cell + 41.0));
+	house = vec3(hash(cell), hash(cell + 17.0) * age_max, hash(cell + 41.0));
 	UV.x += floor(house.x * 16.0) / 16.0; // sixteenths keep the end-grain discs whole
 	float v = 1.0 - UV.y; // glTF flips V
 	if (v < board_bands * 0.07) {
@@ -52,7 +54,7 @@ void fragment() {
 	a = mix(a, vec3(dot(a, vec3(0.3, 0.59, 0.11))) * vec3(1.02, 1.0, 0.95), house.y * 0.6);
 	a *= 0.88 + 0.24 * house.z;
 	a = mix(a, vec3(0.112, 0.153, 0.034), smoothstep(0.55, 0.8, patches) * facing.y * house.y * moss_amount);
-	vec3 outside = step(vec3(3.06, 2.56, 2.56), abs(model_pos)); // of the wall box
+	vec3 outside = step(wall_box, abs(model_pos));
 	a *= mix(wall_tint, 1.0, max(outside.x, max(outside.y, outside.z)));
 	a *= mix(0.6, 1.0, smoothstep(0.0, 0.45, model_pos.y + patches * 0.12)); // damp, muddy foot
 	float under_eave = smoothstep(eave_height - 0.55, eave_height, model_pos.y) * (1.0 - step(0.3, facing.x));

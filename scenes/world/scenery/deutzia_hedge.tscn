@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_deutzia_hedge.glb" id="1_xr4ew"]
+
+[node name="DeutziaHedge" type="Node3D" unique_id=447233653]
+
+[node name="Model" type="Node3D" parent="." unique_id=227866220 instance=ExtResource("1_xr4ew")]

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://o6gypcurrs6l"]
+
+[ext_resource type="Material" path="res://scenes/world/scenery/MAT_scenery_ground.tres" id="1_03wbb"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_small.tscn" id="2_5wk2m"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_corner.tscn" id="3_gxndx"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/storehouse.tscn" id="4_x0rrl"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_lean.tscn" id="5_lqwj0"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/crate_1m.tscn" id="6_f24kj"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/house_mid_hood.tscn" id="7_rs2g4"]
+[ext_resource type="PackedScene" path="res://scenes/actors/heroine.tscn" id="9_t06a2"]
+[ext_resource type="Script" path="res://scripts/actors/player_controller.gd" id="10_nier4"]
+[ext_resource type="Resource" path="res://data/heroine_movement.tres" id="11_7fadg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7kaf6"]
+
+[sub_resource type="Sky" id="Sky_2048u"]
+sky_material = SubResource("ProceduralSkyMaterial_7kaf6")
+
+[sub_resource type="Environment" id="Environment_jr3hl"]
+background_mode = 2
+sky = SubResource("Sky_2048u")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyxu3"]
+material = ExtResource("1_03wbb")
+size = Vector3(90, 1, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5loqs"]
+size = Vector3(90, 1, 60)
+
+[node name="MidHouses" type="Node3D" unique_id=1074879391]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=966057541]
+environment = SubResource("Environment_jr3hl")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1708822175]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1736165955]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=893425151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_jyxu3")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground" unique_id=1988448115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_5loqs")
+
+[node name="SmallHouse" type="StaticBody3D" parent="." unique_id=855348570 instance=ExtResource("2_5wk2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+collision_mask = 0
+
+[node name="LabelSmallHouse" type="Label3D" parent="." unique_id=1457228828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 6.3, 0)
+pixel_size = 0.016
+billboard = 1
+text = "small house (today)"
+
+[node name="Corner" type="StaticBody3D" parent="." unique_id=1824527578 instance=ExtResource("3_gxndx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 0)
+collision_mask = 0
+
+[node name="LabelCorner" type="Label3D" parent="." unique_id=112372127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 6.3, 0)
+pixel_size = 0.016
+billboard = 1
+text = "dues-keeper"
+
+[node name="Storehouse" type="StaticBody3D" parent="." unique_id=1420125932 instance=ExtResource("4_x0rrl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
+collision_mask = 0
+
+[node name="Lean" type="StaticBody3D" parent="." unique_id=995238513 instance=ExtResource("5_lqwj0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 0)
+collision_mask = 0
+
+[node name="LabelLean" type="Label3D" parent="." unique_id=326746608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 6.3, 0)
+pixel_size = 0.016
+billboard = 1
+text = "woodworker"
+
+[node name="Stack" type="StaticBody3D" parent="." unique_id=1753776612 instance=ExtResource("6_f24kj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.05, 0, -1)
+collision_mask = 0
+
+[node name="Hood" type="StaticBody3D" parent="." unique_id=788851368 instance=ExtResource("7_rs2g4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+collision_mask = 0
+
+[node name="LabelHood" type="Label3D" parent="." unique_id=632672093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 6.3, 0)
+pixel_size = 0.016
+billboard = 1
+text = "guardian's family"
+
+[node name="Heroine" type="CharacterBody3D" parent="." unique_id=241606311 node_paths=PackedStringArray("camera_rig", "combatant", "combat", "lock_on", "healing") instance=ExtResource("9_t06a2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 14)
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.3
+script = ExtResource("10_nier4")
+config = ExtResource("11_7fadg")
+camera_rig = NodePath("CameraRig")
+combatant = NodePath("Combatant")
+combat = NodePath("PlayerCombat")
+lock_on = NodePath("LockOn")
+healing = NodePath("Healing")
