@@ -11,6 +11,7 @@ const BASE_TOP := -0.9 ## a solid block under the thin ground, so nothing falls 
 const LIP := 0.7 ## how far the river bank's edge may have crumbled back
 const PUDDLE := 0.05 ## deepest puddle
 const BANK_FOOT := 0.36 ## how far the bank under the middle wall leans out at its foot
+const BANK_CLEAR := 0.6 ## it stays upright this far to either side of anything close in front of it, so she fits through
 ## Ditches of the Common ring, leading to the river or the street: the wedge, then its corners (u, r).
 const DITCHES := [["West", Vector2(38, 133.5), Vector2(2.6, 133.5)], ["West", Vector2(40, 149), Vector2(2.6, 149)], ["West", Vector2(-40, 141), Vector2(-2.6, 141)],
 	["East", Vector2(-36, 141), Vector2(-1.5, 141), Vector2(-1.5, 124.5)], ["East", Vector2(30.5, 156), Vector2(30.5, 148.5), Vector2(32.2, 145), Vector2(32.2, 126)]]
@@ -232,7 +233,7 @@ func build_bed(body: StaticBody3D, wedge: Transform3D, rows: Vector2, half: floa
 
 
 ## The earth bank under the middle wall, instead of its plain box: it leans out to its foot, rain has run down it, and soil is
-## heaped against the fence on top. `against` = where something stands right in front of it (u from, to). `river` = the bed
+## heaped against the fence on top. `against` = where something stands close in front of it (u from, to). `river` = the bed
 ## passes under its middle.
 func build_bank(body: StaticBody3D, wedge: Transform3D, against: Array[Vector2], river: bool, material: Material, path: String) -> Error:
 	var box := body.get_node("Shape") as CollisionShape3D
@@ -246,7 +247,7 @@ func build_bank(body: StaticBody3D, wedge: Transform3D, against: Array[Vector2],
 		var u: float = lerpf(-half, half, float(j) / steps)
 		var hold := 1.0
 		for span: Vector2 in against:
-			hold = minf(hold, smoothstep(0.0, 1.0, absf(u - (span.x + span.y) / 2.0) - (span.y - span.x) / 2.0))
+			hold = minf(hold, smoothstep(BANK_CLEAR / 2.0, 1.0, absf(u - (span.x + span.y) / 2.0) - (span.y - span.x) / 2.0))
 		var low: float = 0.0 if river and absf(u) < 4.2 else -0.3
 		var world: Vector3 = wedge * Vector3(u, 0.0, front)
 		var line := PackedVector3Array([Vector3(u, low, front - solid.z)])
@@ -255,34 +256,50 @@ func build_bank(body: StaticBody3D, wedge: Transform3D, against: Array[Vector2],
 			var y: float = lerpf(low, solid.y, f)
 			var runnels: float = (0.15 * noise(Vector2(world.x, y * 0.22), 1.3) + 0.07 * noise(Vector2(world.x, y * 0.8), 0.6, 20.0)) * (1.0 - absf(f * 2.0 - 1.0) * 0.6) # down the middle; the fence and the ground hold the edges
 			var slump: float = 0.10 * maxf(0.0, noise(Vector2(world.x, world.z), 5.0, 30.0)) * (1.0 - f) * (1.0 - f)
-			line.append(Vector3(u, y, front + 0.03 + hold * (0.27 * (1.0 - f) + slump + 0.10 + runnels)))
+			var solid_to: float = lerpf(BANK_FOOT, 0.05, clampf(y / solid.y, 0.0, 1.0)) # the face she touches: any further out, the camera would see behind the bank
+			line.append(Vector3(u, y, front + 0.03 + hold * clampf(0.27 * (1.0 - f) + slump + 0.04 + runnels, 0.0, solid_to + 0.05)))
 			var shade: float = clampf(1.05 + runnels * 3.0, 0.5, 1.2) * (1.0 - 0.35 * smoothstep(0.85, 1.0, f)) * (1.0 - 0.25 * (1.0 - smoothstep(0.0, 0.15, f)))
 			shades.append(Color(shade, shade, shade))
 		line.append(Vector3(u, solid.y + 0.02 + 0.16 * maxf(0.0, noise(Vector2(world.x, world.z), 1.7, 70.0)), front + 0.02))
 		line.append(Vector3(u, solid.y + 0.02, front - solid.z))
 		shades.append_array([Color.WHITE, Color.WHITE])
 		lines.append(line)
-	var foot := BoxShape3D.new() # for the navmesh, which reads only boxes; it lies inside the face
-	foot.size = Vector3(solid.x, 0.2, BANK_FOOT - 0.03)
-	_solid(body, "FootShape", foot, Vector3(0.0, 0.1, front + foot.size.z / 2.0))
-	var face := ConvexPolygonShape3D.new()
-	var corners := PackedVector3Array()
-	for u: float in [-solid.x / 2.0, solid.x / 2.0]:
-		corners.append_array([Vector3(u, 0.0, front - 0.1), Vector3(u, 0.0, front + BANK_FOOT), Vector3(u, solid.y, front + 0.05), Vector3(u, solid.y, front - 0.1)])
-	face.points = corners
-	_solid(body, "FaceShape", face, Vector3.ZERO)
+	for old: Node in body.get_children():
+		if (old.name as String).begins_with("FootShape") or (old.name as String).begins_with("FaceShape"):
+			body.remove_child(old)
+			old.free()
+	var spans: Array[Vector2] = against.duplicate()
+	spans.append(Vector2(solid.x / 2.0 + BANK_CLEAR, INF))
+	spans.sort()
+	var from: float = -solid.x / 2.0
+	for i: int in spans.size():
+		var to: float = spans[i].x - BANK_CLEAR
+		if to - from > 0.3:
+			_lean(body, str(i), from, to, front, solid.y)
+		from = maxf(from, spans[i].y + BANK_CLEAR)
 	return OK if _show(body, lines, material, path, shades) != null else FAILED
 
 
+## What she touches of the leaning bank from u `from` to `to`.
+func _lean(body: StaticBody3D, number: String, from: float, to: float, front: float, high: float) -> void:
+	var foot := BoxShape3D.new() # for the navmesh, which reads only boxes; it lies inside the face
+	foot.size = Vector3(to - from, 0.2, BANK_FOOT - 0.03)
+	var face := ConvexPolygonShape3D.new()
+	var corners := PackedVector3Array()
+	for u: float in [from, to]:
+		corners.append_array([Vector3(u, 0.0, front - 0.1), Vector3(u, 0.0, front + BANK_FOOT), Vector3(u, high, front + 0.05), Vector3(u, high, front - 0.1)])
+	face.points = corners
+	_solid(body, "FootShape" + number, foot, Vector3((from + to) / 2.0, 0.1, front + foot.size.z / 2.0))
+	_solid(body, "FaceShape" + number, face, Vector3.ZERO)
+
+
 func _solid(body: StaticBody3D, label: String, shape_to: Shape3D, at_point: Vector3) -> void:
-	var node := body.get_node_or_null(label) as CollisionShape3D
-	if node == null:
-		node = CollisionShape3D.new()
-		node.name = label
-		body.add_child(node)
-		node.owner = body.owner
+	var node := CollisionShape3D.new()
+	node.name = label
 	node.shape = shape_to
 	node.position = at_point
+	body.add_child(node)
+	node.owner = body.owner
 
 
 func _finish(body: StaticBody3D, lines: Array[PackedVector3Array], material: Material, path: String) -> Error:

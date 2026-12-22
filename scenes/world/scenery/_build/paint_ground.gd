@@ -230,16 +230,18 @@ func _build_floors(level: String, ground: Shape) -> bool:
 		error = ground.build_bed(west.get_node("Floor_RiverBed") as StaticBody3D, west.transform, rows, BED_HALF, flat, mat, out + "river_bed")
 	for label: String in ["East", "West"]:
 		var wedge := gp.get_node("Blockers/Wedge" + label) as Node3D
-		var gates: Array[Vector2] = []
-		for gate: StaticBody3D in wedge.get_children().filter(func(n: Node) -> bool: return (n.name as String).contains("Gate")):
+		var close: Array[Vector2] = [] # gates in the bank, and roofs and landings a step in front of it
+		for thing: Node in wedge.get_children().filter(func(n: Node) -> bool: return (n.name as String).contains("Gate")) \
+				+ gp.get_node("NavSource/Wedge" + label).get_children().filter(func(n: Node) -> bool: return n is StaticBody3D and not (n.name as String).begins_with("Floor_")):
 			var span := Vector2(INF, -INF)
-			for p: Vector2 in NavmeshBuilder.footprint(wedge, gate)["outline"] as PackedVector2Array:
-				if p.y < 92.0: # against the bank, not across the ring
+			for p: Vector2 in NavmeshBuilder.footprint(thing.get_parent(), thing as StaticBody3D).get("outline", PackedVector2Array()) as PackedVector2Array:
+				if p.y < 91.4: # any nearer, and she would jam between it and the bank's foot
 					span = Vector2(minf(span.x, p.x), maxf(span.y, p.x))
 			if span.x < span.y:
-				gates.append(span)
+				close.append(span)
+				print("bank upright behind %s: %s" % [thing.name, span])
 		if error == OK:
-			error = ground.build_bank(wedge.get_node(label[0] + "_InnerBank") as StaticBody3D, wedge.transform, gates, label == "West", mat, out + "inner_bank_" + label.to_lower())
+			error = ground.build_bank(wedge.get_node(label[0] + "_InnerBank") as StaticBody3D, wedge.transform, close, label == "West", mat, out + "inner_bank_" + label.to_lower())
 	for post: StaticBody3D in NavmeshBuilder.find_blocker_bodies(gp.get_node("Blockers")):
 		if post.scene_file_path.ends_with("lantern_post.tscn"):
 			post.position.y = ground.at(_flat(NavmeshBuilder.to_root(gp, post).origin)) - 0.05

@@ -66,6 +66,7 @@ func _run() -> void:
 	_test_navmeshes()
 	_test_scenery(level.get_node("CityCommon_Scenery"), ["WedgeEast/Floor_East", "WedgeWest/Floor_WestBank", "WedgeWest/Floor_MidBank", "WedgeWest/Floor_RiverBed"])
 	_test_ground(level.get_node("CityCommon_Scenery"))
+	_test_bank()
 	for wedge: float in [15.0, -15.0]:
 		_test_edge("inner", wedge, Vector2(-23.9, 89.8), Vector2(23.9, 89.8), 8.6)
 		_test_edge("outer", wedge, Vector2(-42.6, 160.0), Vector2(42.6, 160.0), 5.4)
@@ -170,7 +171,7 @@ func _test_scenery(scenery: Node, floors: Array[String]) -> void:
 
 
 ## The ground she sees, the one she walks on and the painted one are the same (paint_ground.gd ran to its end), buildings and
-## blockers stand on it, and nothing planted or dropped hangs in the air or lies inside a house. A skipped second navmesh step is the one thing it can't notice.
+## blockers stand on it, and nothing planted or dropped hangs in the air or lies inside a house.
 func _test_ground(scenery: Node) -> void:
 	var floors: Array[Node] = _gp.get_node("NavSource").find_children("Floor_*", "StaticBody3D", true, false)
 	var not_floor: Array[RID] = []
@@ -235,6 +236,21 @@ func _test_ground(scenery: Node) -> void:
 				floating.append(piece.name)
 	_expect(pieces > 2000 and floating.is_empty(), "everything on the ground touches it (%d of %d don't: %s)" % [floating.size(), pieces, floating.slice(0, 4)])
 	_expect(indoors.is_empty(), "nothing grows or lies inside a house (%d do: %s)" % [indoors.size(), indoors.slice(0, 4)])
+
+
+## Nothing stands so close to the leaning bank under the middle wall that she would jam between the two: she is 0.7 m wide.
+func _test_bank() -> void:
+	var tight: Array[String] = []
+	for wedge: float in [15.0, -15.0]:
+		for step: int in range(-92, 93):
+			for y: float in [0.35, 1.0]:
+				var turn := Basis(Vector3.UP, deg_to_rad(wedge))
+				var between: Vector3 = turn * Vector3(step * 0.25, y, 90.65)
+				var bank: Dictionary = _ray(between, between - turn.z * 1.5)
+				var thing: Dictionary = _ray(between, between + turn.z * 1.5)
+				if not bank.is_empty() and not thing.is_empty() and (bank["position"] as Vector3).distance_to(thing["position"] as Vector3) < 0.8:
+					tight.append("%s u %.2f" % [(thing["collider"] as Node).name, step * 0.25])
+	_expect(tight.is_empty(), "she fits between the bank and what stands in front of it (%d spots too tight: %s)" % [tight.size(), tight.slice(0, 3)])
 
 
 func _floor_below(from: Vector3, reach: float, not_floor: Array[RID]) -> Dictionary:
