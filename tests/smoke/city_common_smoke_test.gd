@@ -170,7 +170,7 @@ func _test_scenery(scenery: Node, floors: Array[String]) -> void:
 
 
 ## The ground she sees, the one she walks on and the painted one are the same (paint_ground.gd ran to its end), buildings and
-## blockers stand on it, and nothing planted or dropped hangs in the air or lies inside a house: all four steps were run.
+## blockers stand on it, and nothing planted or dropped hangs in the air or lies inside a house. A skipped second navmesh step is the one thing it can't notice.
 func _test_ground(scenery: Node) -> void:
 	var floors: Array[Node] = _gp.get_node("NavSource").find_children("Floor_*", "StaticBody3D", true, false)
 	var not_floor: Array[RID] = []
@@ -210,7 +210,7 @@ func _test_ground(scenery: Node) -> void:
 		if stand.is_empty() or float(stand["bottom"]) > 2.5 or float(stand["bottom"]) < -1.0: # on top of the bank, or in the river
 			continue
 		var centre := Vector3((stand["center"] as Vector2).x, 0.0, (stand["center"] as Vector2).y)
-		if absf(float(stand["bottom"]) - (painted_at.call(centre) as float)) > 0.35:
+		if absf(float(stand["bottom"]) - (painted_at.call(centre) as float)) > 0.1:
 			hanging.append(body.name)
 		var kind: String = body.scene_file_path.get_file()
 		if kind.begins_with("house") or kind == "storehouse.tscn":

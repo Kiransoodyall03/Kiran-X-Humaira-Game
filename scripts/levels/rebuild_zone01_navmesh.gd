@@ -35,6 +35,13 @@ func _run() -> void:
 		printerr("unknown level '%s' (have %s)" % [level, LEVELS.keys()])
 		quit(1)
 		return
+	var errors := SmokeErrorCounter.new()
+	OS.add_logger(errors)
+	var whole: PackedScene = load(LEVELS[level]) as PackedScene
+	if whole == null or errors.errors > 0: # saved like this, the level would lose the pieces whose files can't be read
+		printerr("NAVMESH FAILED, nothing written: ", errors.first_error)
+		quit(1)
+		return
 	var scene: PackedScene = rebuild_footprints(LEVELS[level])
 	var ok: bool = scene != null and await bake(scene, root, level)
 	quit(0 if ok else 1)
@@ -48,11 +55,6 @@ static func rebuild_footprints(gameplay: String) -> PackedScene:
 	var footprints: Node3D = gp.get_node_or_null(FOOTPRINTS) as Node3D
 	if blockers == null or footprints == null:
 		printerr("%s needs %s and %s" % [gameplay, BLOCKERS, FOOTPRINTS])
-		gp.free()
-		return null
-	var nav: ZoneNavigation = gp.get_node(^"Navigation") as ZoneNavigation
-	if nav.human_region.navigation_mesh == null or nav.large_region.navigation_mesh == null: # saved like this, the scene would lose them for good
-		printerr("%s: a navmesh file is missing from data/navigation, restore it first" % gameplay)
 		gp.free()
 		return null
 	for child: Node in footprints.get_children():

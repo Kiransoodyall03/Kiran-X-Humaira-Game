@@ -4,7 +4,7 @@
 
 Writes textures/T_scenery_<sheet>_{albedo,normal}.png. Every pattern is computed, no photos. Each bark wraps round its own
 quarter of the sheet and repeats every 2 m up the trunk; the other tiles repeat both ways every 2 m.
-Ground tiles keep their height in the albedo's alpha, so shaders/ground.gdshader can fill hollows first. Exits 1 if one doesn't.
+Ground tiles keep their height in the albedo's alpha, so shaders/ground.gdshader can fill dips first. Exits 1 if one doesn't.
 """
 import os
 import sys

@@ -137,8 +137,9 @@ void fragment() {
 		a *= mix(0.55, 1.0, smoothstep(0.05, 0.5, deep + mid * 0.2)) * (0.85 + 0.3 * texture(clay_tex, vec2(p.x * 0.1, p.y * 1.3)).a);
 	}
 	ALBEDO = a * COLOR.rgb; // shade painted on the raised bank by shape_ground.gd, white elsewhere
-	ROUGHNESS = mix(mix(0.95, mix(0.55, 0.75, relief), wet), 0.08, pool); // any shinier and mud turns white against a low sun
-	SPECULAR = mix(mix(0.3, 0.2, relief), mix(0.5, 0.85, relief), pool);
+	float water = step(0.99, pool); // half-shiny pixels at the rim would smear the sun into a white line round every puddle
+	ROUGHNESS = mix(mix(0.95, mix(0.55, 0.75, relief), wet), 0.08, water); // any shinier and mud turns white against a low sun
+	SPECULAR = mix(mix(0.3, 0.2, relief), mix(0.5, 0.85, relief), water);
 	n *= normal_strength * (1.0 - pool);
 	face = normalize(mix(face, vec3(0.0, 1.0, 0.0), pool * relief)); // water lies level
 	vec3 bump = normalize(face + side * n.x + along * n.y);

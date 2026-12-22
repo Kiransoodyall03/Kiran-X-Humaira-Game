@@ -166,7 +166,7 @@ godot --headless --path . --script res://scenes/world/scenery/_build/place_commo
 
 `place_common.gd` and `place_outer.gd` overwrite `CityCommon_Scenery.tscn` and `CityOuter_Scenery.tscn`, so don't plant by hand in those scenes: change the script, or use a scene of your own. `paint_ground.gd` overwrites the ground's meshes in `scenes/levels/city_common/ground/`.
 
-**If a step fails** it says why and ends with exit code 1. Part of the ground may already be saved by then, so fix the cause and run all four again. `city_common_smoke_test.gd` fails if a step was skipped.
+**If a step fails** it says why and ends with exit code 1. Part of the ground may already be saved by then, so fix the cause and run all four again. `city_common_smoke_test.gd` fails if a step was skipped, except the second navmesh step: it can't notice that one.
 
 ## Not checked
 - Nobody has walked through it yet; it was judged from in-game pictures and tests.
