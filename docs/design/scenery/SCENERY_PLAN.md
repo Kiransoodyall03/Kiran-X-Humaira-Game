@@ -41,7 +41,7 @@ Evidence: **A** = found at Makimuku or elsewhere in the Nara Basin · **B** = fo
 | `fern` | Autumn fern | A for ferns, C for the species | 0.3 m | 140 / – | Shaded hill floor |
 | `cobbles` | River stones | A | 0.13 m | 1,908 / – | River bed |
 | `rock_group`, `boulder_large` | Tan granite, dark Miwa gabbro | A | 0.5 m, 0.8 m | 600, 420 / – | Hill foot; not on the city's own ground |
-| `basin_hills` | The basin's rim: wooded eastern hills, a cone-shaped holy mountain, low ridges to the west | A for the layout; the shapes are ours | 270 m | 16,800 / – | Around the city, looks only |
+| `land_around` | Everything outside the city: mountains, plain, villages, mounds, clouds. Replaces `basin_hills`; see [LAND_AROUND](LAND_AROUND.md) | A for the skyline | – | – | Around the city, looks only |
 
 ## Round 2: built
 ![Round 2 in the Common ring](common_ring_round2.jpg)
@@ -113,17 +113,17 @@ Asked for by Kiran on 2026-12-22: it had to feel real and not flat. It was a lev
 | `litter_twigs` | Fallen twigs and leaves | 1,056 | Under trees, ditches |
 
 ## Planted in the Common ring
-- **`CityCommon_Scenery.tscn`**, written by script: about 2,450 low plants, stones and scraps (1,100 of them at the houses' feet, 107 on and under the raised bank), thirteen trees beyond the fences, and the hills. Nothing in it blocks her. The script keeps clear of doors, the insides of houses, the air over ditches, stalls, crates, gates, ramps, the shrine and the patrol loops, and leaves the middle of the river bed open.
+- **`CityCommon_Scenery.tscn`**, written by script: about 2,450 low plants, stones and scraps (1,100 of them at the houses' feet, 107 on and under the raised bank), thirteen trees beyond the fences, and the [land round the city](LAND_AROUND.md). Nothing in it blocks her. The script keeps clear of doors, the insides of houses, the air over ditches, stalls, crates, gates, ramps, the shrine and the patrol loops, and leaves the middle of the river bed open.
 - **`CityCommon_Gameplay.tscn`, `Blockers/Trees`**: six trees with solid trunks (hackberry behind the shrine, camellia by the market, peach in the yard, two willows and a bamboo stand on the river). The navmeshes are baked around them.
 - **`Blockers/Plots`**: four vegetable plots with solid brushwood fences: two of melons, one of millet, one of hemp. Gourds climb three of the fences.
 - **The ground** (`city_common_ground.res` and `ground/`), painted and shaped by script from the level itself. **Don't delete these files:** the script starts from them. If one is lost, restore it from git.
-- **Cost** at 1080p on the RTX 3050 Laptop, with the painterly filter on and the other characters paused: 5.1–6.8 ms of GPU time per frame at six spots, 798–995 draw calls. Pieces under 0.45 m cast no shadow (`TINY` in `scenery_import.gd`), which saves about 140 draw calls. The budget at 60 fps is 16.7 ms.
+- **Cost** at 1080p on the RTX 3050 Laptop, with the painterly filter on and the other characters paused: 5.1–6.8 ms of GPU time per frame at six spots, 798–995 draw calls. Pieces under 0.45 m cast no shadow (`TINY` in `scenery_import.gd`), which saves about 140 draw calls. The budget at 60 fps is 16.7 ms. Measured before the [land round the city](LAND_AROUND.md) replaced the old hills.
 
 ## Planted in the Outer ring
 - **`CityOuter_Scenery.tscn`**, written by `place_outer.gd`: about 2,600 low plants and eleven trees across the moat. Weeds grow rank on scrap, bones and pig pens, and thin in the lanes. Reeds line the ditch and river, with the middle left open. Silver grass, bracken and patrinia grow only past the ditch. A half-cut rice field lies outside the gap, with the monster's way in kept clear.
 - **`CityOuter_Gameplay.tscn`, `Blockers/Trees`**: ten sprouting stumps, two willows and a wild mulberry, all solid. The navmeshes are baked around them.
 - **The ground**: one painted mask, two materials. The Breach is grey-brown mud; the Killing Ground is red-brown.
-- **Cost**, measured the same way: 3.7–5.6 ms at seven spots, 782–1,409 draw calls. The plants are 0.3–1.2 ms and 177–328 draw calls of that.
+- **Cost**, measured the same way: 3.7–5.6 ms at seven spots, 782–1,409 draw calls. The plants are 0.3–1.2 ms and 177–328 draw calls of that. Also from before the new land.
 
 Choices made without asking, all **(recommended)** and easy to change:
 - **Almost no living trees in the Outer ring:** people here burn whatever they can cut, so stumps tell the story.
@@ -136,7 +136,7 @@ Choices made without asking, all **(recommended)** and easy to change:
 - **Paths:** at Kuroimine the main path was about 0.8 m wide and side paths about 0.3 m. Weeds can take the rest.
 
 ## Left
-Nothing on the list is unbuilt. **Only if a place needs them:** chinquapin, sakaki, red elder, zelkova, red pine, stone-faced tomb mound, red-brown cut bank, leaf litter.
+Nothing on the list is unbuilt. **Only if a place needs them:** chinquapin, sakaki, red elder, zelkova, red pine, red-brown cut bank, leaf litter.
 
 ## Don't use
 Moso or any bamboo thicker than 3 cm, ginkgo, Somei-yoshino cherry, osmanthus, black locust, weeping willow, goldenrod, white clover, cosmos, fleabane, safflower in bloom, spring flowers, cogon grass plumes, planted rows of cedar, hills of red pine, short even modern rice, red and yellow leaf carpets, cobbled lanes, stone-lined ditches (timber planks instead).
@@ -163,6 +163,8 @@ godot --headless --path . --script res://scripts/levels/rebuild_zone01_navmesh.g
 godot --headless --path . --script res://scenes/world/scenery/_build/place_common.gd
 ```
 **In the Outer ring:** rebuild the navmesh with `-- city_outer`, then `place_outer.gd`, then `paint_ground.gd -- city_outer`.
+
+**After changing the hackberry, oak, willow or chestnut**, also run `land.gd`, which keeps copies of them ([LAND_AROUND](LAND_AROUND.md)).
 
 `place_common.gd` and `place_outer.gd` overwrite `CityCommon_Scenery.tscn` and `CityOuter_Scenery.tscn`, so don't plant by hand in those scenes: change the script, or use a scene of your own. `paint_ground.gd` overwrites the ground's meshes in `scenes/levels/city_common/ground/`.
 

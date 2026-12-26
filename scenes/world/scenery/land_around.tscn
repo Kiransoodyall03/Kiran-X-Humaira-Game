@@ -1,0 +1,298 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_land.glb" id="1_tqw10"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_0.res" id="2_fhyhh"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_1.res" id="3_gmb86"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_2.res" id="4_msqe1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_3.res" id="5_pahn6"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_4.res" id="6_0dt8o"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_5.res" id="7_nh5gu"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_6.res" id="8_1tlso"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tree_7.res" id="9_hekt0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_0.res" id="10_qhtlv"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_1.res" id="11_71xoi"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_2.res" id="12_pns4d"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_3.res" id="13_i8dtl"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_4.res" id="14_td5er"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_5.res" id="15_i8xb5"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_6.res" id="16_vlq0a"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/grove_7.res" id="17_87rfn"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_0.res" id="18_2jx0i"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_1.res" id="19_aa46a"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_2.res" id="20_xbxyh"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_3.res" id="21_teufb"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_4.res" id="22_vemib"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_5.res" id="23_tgsbb"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_6.res" id="24_nq1ru"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/cedar_7.res" id="25_tdstr"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_0.res" id="26_vbiit"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_1.res" id="27_co3g5"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_2.res" id="28_yi5mm"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_3.res" id="29_sgfo7"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_4.res" id="30_fy2mk"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_5.res" id="31_2truw"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_6.res" id="32_kkc0d"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/bush_7.res" id="33_gk11o"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/houses.res" id="34_bmdge"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/stores.res" id="35_6yw12"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/ruins.res" id="36_0fywt"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/tufts.res" id="37_2tilj"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/close_hackberry.res" id="38_ww1oo"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/close_oak_large.res" id="39_mmf5a"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/close_willow_bank.res" id="40_35c88"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/close_chestnut.res" id="41_jv7qc"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/smoke.res" id="42_5mgd7"]
+[ext_resource type="Material" path="res://scenes/world/scenery/MAT_scenery_land_fire.tres" id="43_3veqq"]
+[ext_resource type="Material" path="res://scenes/world/scenery/MAT_scenery_land_smoke.tres" id="44_l5ska"]
+[ext_resource type="MultiMesh" path="res://scenes/world/scenery/land/birds.res" id="45_0mmwt"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/scenery/land/cloud_band.res" id="46_11xgn"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_06w84"]
+_surfaces = [{
+"aabb": AABB(-0.5, 0, 0, 1, 1, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAA+AACAPwAAAD4AAAAAAACAPgAAgD8AAIA+AAAAAAAAwD4AAIA/AADAPgAAAAAAAAA/AACAPwAAAD8AAAAAAAAgPwAAgD8AACA/AAAAAAAAQD8AAIA/AABAPwAAAAAAAGA/AACAPwAAYD8AAAAAAACAPwAAgD8AAIA/"),
+"format": 34359742481,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgADAAQAAwAFAAQABAAFAAYABQAHAAYABgAHAAgABwAJAAgACAAJAAoACQALAAoACgALAAwACwANAAwADAANAA4ADQAPAA4ADgAPABAADwARABAA"),
+"material": ExtResource("44_l5ska"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("AAAAvwAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAvwAAAD4AAAAAAAAAPwAAAD4AAAAAAAAAvwAAgD4AAAAAAAAAPwAAgD4AAAAAAAAAvwAAwD4AAAAAAAAAPwAAwD4AAAAAAAAAvwAAAD8AAAAAAAAAPwAAAD8AAAAAAAAAvwAAID8AAAAAAAAAPwAAID8AAAAAAAAAvwAAQD8AAAAAAAAAPwAAQD8AAAAAAAAAvwAAYD8AAAAAAAAAPwAAYD8AAAAAAAAAvwAAgD8AAAAAAAAAPwAAgD8AAAAA")
+}]
+
+[node name="LandAround" type="Node3D" unique_id=713617231]
+
+[node name="Ground" type="Node3D" parent="." unique_id=1282040008 instance=ExtResource("1_tqw10")]
+
+[node name="Trees" type="Node3D" parent="." unique_id=1119616062]
+
+[node name="Tree0" type="MultiMeshInstance3D" parent="Trees" unique_id=972881747]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("2_fhyhh")
+
+[node name="Tree1" type="MultiMeshInstance3D" parent="Trees" unique_id=1991687376]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("3_gmb86")
+
+[node name="Tree2" type="MultiMeshInstance3D" parent="Trees" unique_id=789320767]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("4_msqe1")
+
+[node name="Tree3" type="MultiMeshInstance3D" parent="Trees" unique_id=1795225494]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("5_pahn6")
+
+[node name="Tree4" type="MultiMeshInstance3D" parent="Trees" unique_id=349257513]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("6_0dt8o")
+
+[node name="Tree5" type="MultiMeshInstance3D" parent="Trees" unique_id=696009917]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("7_nh5gu")
+
+[node name="Tree6" type="MultiMeshInstance3D" parent="Trees" unique_id=1374368217]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("8_1tlso")
+
+[node name="Tree7" type="MultiMeshInstance3D" parent="Trees" unique_id=457661030]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("9_hekt0")
+
+[node name="Groves" type="Node3D" parent="." unique_id=1781531762]
+
+[node name="Grove0" type="MultiMeshInstance3D" parent="Groves" unique_id=283171471]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("10_qhtlv")
+
+[node name="Grove1" type="MultiMeshInstance3D" parent="Groves" unique_id=65535795]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("11_71xoi")
+
+[node name="Grove2" type="MultiMeshInstance3D" parent="Groves" unique_id=531287795]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("12_pns4d")
+
+[node name="Grove3" type="MultiMeshInstance3D" parent="Groves" unique_id=14086906]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("13_i8dtl")
+
+[node name="Grove4" type="MultiMeshInstance3D" parent="Groves" unique_id=878725097]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("14_td5er")
+
+[node name="Grove5" type="MultiMeshInstance3D" parent="Groves" unique_id=1835933501]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("15_i8xb5")
+
+[node name="Grove6" type="MultiMeshInstance3D" parent="Groves" unique_id=1018042654]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("16_vlq0a")
+
+[node name="Grove7" type="MultiMeshInstance3D" parent="Groves" unique_id=1484611835]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("17_87rfn")
+
+[node name="Cedars" type="Node3D" parent="." unique_id=1869488123]
+
+[node name="Cedar0" type="MultiMeshInstance3D" parent="Cedars" unique_id=1926545912]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("18_2jx0i")
+
+[node name="Cedar1" type="MultiMeshInstance3D" parent="Cedars" unique_id=722410241]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("19_aa46a")
+
+[node name="Cedar2" type="MultiMeshInstance3D" parent="Cedars" unique_id=57663301]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("20_xbxyh")
+
+[node name="Cedar3" type="MultiMeshInstance3D" parent="Cedars" unique_id=285652835]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("21_teufb")
+
+[node name="Cedar4" type="MultiMeshInstance3D" parent="Cedars" unique_id=228943152]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("22_vemib")
+
+[node name="Cedar5" type="MultiMeshInstance3D" parent="Cedars" unique_id=1284734619]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("23_tgsbb")
+
+[node name="Cedar6" type="MultiMeshInstance3D" parent="Cedars" unique_id=1721623571]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("24_nq1ru")
+
+[node name="Cedar7" type="MultiMeshInstance3D" parent="Cedars" unique_id=2121882838]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("25_tdstr")
+
+[node name="Bushes" type="Node3D" parent="." unique_id=1184428868]
+
+[node name="Bush0" type="MultiMeshInstance3D" parent="Bushes" unique_id=1999668307]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("26_vbiit")
+
+[node name="Bush1" type="MultiMeshInstance3D" parent="Bushes" unique_id=1468314789]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("27_co3g5")
+
+[node name="Bush2" type="MultiMeshInstance3D" parent="Bushes" unique_id=286585648]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("28_yi5mm")
+
+[node name="Bush3" type="MultiMeshInstance3D" parent="Bushes" unique_id=1972576963]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("29_sgfo7")
+
+[node name="Bush4" type="MultiMeshInstance3D" parent="Bushes" unique_id=827722767]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("30_fy2mk")
+
+[node name="Bush5" type="MultiMeshInstance3D" parent="Bushes" unique_id=2028011427]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("31_2truw")
+
+[node name="Bush6" type="MultiMeshInstance3D" parent="Bushes" unique_id=1453859405]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("32_kkc0d")
+
+[node name="Bush7" type="MultiMeshInstance3D" parent="Bushes" unique_id=1233154378]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("33_gk11o")
+
+[node name="Houses" type="MultiMeshInstance3D" parent="." unique_id=346551112]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("34_bmdge")
+
+[node name="Stores" type="MultiMeshInstance3D" parent="." unique_id=23473544]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("35_6yw12")
+
+[node name="Ruins" type="MultiMeshInstance3D" parent="." unique_id=799695242]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("36_0fywt")
+
+[node name="Tufts" type="MultiMeshInstance3D" parent="." unique_id=1918386087]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("37_2tilj")
+
+[node name="CloseHackberry" type="MultiMeshInstance3D" parent="." unique_id=707873818]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("38_ww1oo")
+
+[node name="CloseOakLarge" type="MultiMeshInstance3D" parent="." unique_id=1767061331]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("39_mmf5a")
+
+[node name="CloseWillowBank" type="MultiMeshInstance3D" parent="." unique_id=1948252509]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("40_35c88")
+
+[node name="CloseChestnut" type="MultiMeshInstance3D" parent="." unique_id=1197140921]
+physics_interpolation_mode = 2
+cast_shadow = 0
+multimesh = ExtResource("41_jv7qc")
+
+[node name="Smoke" type="MultiMeshInstance3D" parent="." unique_id=174497329]
+physics_interpolation_mode = 2
+cast_shadow = 0
+custom_aabb = AABB(-900, -10, -900, 1800, 180, 1800)
+multimesh = ExtResource("42_5mgd7")
+
+[node name="FarFire" type="MeshInstance3D" parent="." unique_id=401336236]
+transform = Transform3D(4.2, 0, 0, 0, 2.7, 0, 0, 0, 4.2, 1263.3462, 30, 1137.522)
+material_override = ExtResource("43_3veqq")
+cast_shadow = 0
+custom_aabb = AABB(-60, 0, -60, 120, 100, 120)
+mesh = SubResource("ArrayMesh_06w84")
+
+[node name="Birds" type="MultiMeshInstance3D" parent="." unique_id=1621929646]
+physics_interpolation_mode = 2
+cast_shadow = 0
+custom_aabb = AABB(-600, 0, -600, 1200, 160, 1200)
+multimesh = ExtResource("45_0mmwt")
+
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=1498940355]
+sorting_offset = -5000.0
+cast_shadow = 0
+mesh = ExtResource("46_11xgn")

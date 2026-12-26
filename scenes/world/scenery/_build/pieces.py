@@ -828,51 +828,6 @@ def litter_twigs():
     return g
 
 
-def hills(cols=420, seed=71):
-    """The basin's rim, looks only: the wooded eastern hills with a cone-shaped holy mountain, low blue ridges elsewhere, and the
-    plain up to them. Centre of the city at the origin; east is +X. Dryness carries the haze of distance."""
-    g, rng = Geo(), np.random.default_rng(seed)
-    grid = rng.random((64, 512))
-
-    def noise(cells, v):  # `cells` round the circle: a whole number, so the last joins the first
-        u = turn * cells
-        i, j = np.floor(u).astype(int), np.floor(v).astype(int)
-        f, k = u - i, v - j
-        f, k = f * f * (3 - 2 * f), k * k * (3 - 2 * k)
-        a, b, c, d = grid[j % 64, i % cells], grid[j % 64, (i + 1) % cells], grid[(j + 1) % 64, i % cells], grid[(j + 1) % 64, (i + 1) % cells]
-        return (a + (b - a) * f) * (1 - k) + (c + (d - c) * f) * k
-    th = np.linspace(0, math.tau, cols + 1)[None, :]
-    rad = np.concatenate([[258, 420, 640, 880], np.linspace(960, 1500, 17)])[:, None]
-    x, y = rad * np.cos(th), rad * np.sin(th)
-    turn = th / math.tau
-    east = np.exp(-(np.angle(np.exp(1j * th)) / 1.05) ** 4)
-    rise = np.clip((rad - 900) / 420, 0, 1)
-    rise = rise * rise * (3 - 2 * rise)
-    ridge = (0.66 + 0.34 * noise(23, rad / 420)) * (0.90 + 0.16 * noise(73, rad / 200))  # old, rounded hills
-    z = rise * ridge * (48 + 150 * east)
-    peak = np.hypot(x - 1085, y + 330)
-    z = np.maximum(z, 262 * np.exp(-(peak / 250) ** 1.5))
-    wood = np.clip(z / 14, 0, 1)
-    bump = noise(159, rad / 62 + 7)  # clumps of crowns, about 40 m
-    z = z + wood * bump * 11 - 4.6 * (rad < 900)
-    z[-1] -= 60
-    assert np.allclose(z[:, 0], z[:, -1], atol=0.01), "the hills have a step where the circle closes"
-    n, m = z.shape
-    p = np.stack([np.broadcast_to(x, z.shape), np.broadcast_to(y, z.shape), z], -1)
-    du, dv = np.roll(p[:, :-1], -1, 1) - np.roll(p[:, :-1], 1, 1), np.gradient(p, axis=0)
-    nor = np.cross(dv[:, :-1], du)
-    nor /= np.linalg.norm(nor, axis=-1, keepdims=True)
-    nor = nor * np.sign(nor[..., 2:] + 1e-9) + np.array([0, 0, 0.9])  # treetops catch light from every side, so slopes shade softly
-    nor /= np.linalg.norm(nor, axis=-1, keepdims=True)
-    nor = np.concatenate([nor, nor[:, :1]], 1)
-    haze = np.clip(0.18 + (rad - 300) / 2300 + 0.25 * (1 - east) * (rad > 900), 0, 0.85) * np.ones_like(z)
-    shade = np.where(wood > 0.3, 0.60 + 0.34 * bump + 0.18 * noise(410, rad / 30), 1.45 + 0.35 * noise(341, rad / 40))
-    cols4 = np.stack([np.zeros_like(z), shade / 2, noise(171, rad / 90), haze], -1)  # shade is halved to fit 0-1; the material doubles it
-    faces = [(i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j) for i in range(n - 1) for j in range(m - 1)]
-    g.add(p.reshape(-1, 3), [f[::-1] for f in faces], [(0, 0)] * (n * m), cols4.reshape(-1, 4), nor.reshape(-1, 3), 0)
-    return g
-
-
 def pair(near, far):
     return near, far
 
@@ -939,7 +894,6 @@ PIECES = {
     "hop_fence": (lambda: (blanket("hop", 260, 3.6, 2.5, 0.35, 0.75, 61, wall=True), None), 61, (1.8, 3.0), 1200, 0),
     "hop_mound": (lambda: (blanket("hop", 230, 2.6, 0.62, 1.9, 0.75, 62), None), 62, (0.4, 1.1), 1100, 0),
     "kudzu_mound": (lambda: (blanket("kudzu", 260, 3.4, 1.10, 2.6, 0.95, 63), None), 63, (0.8, 1.7), 1200, 0),
-    "basin_hills": (lambda: (hills(), None), 71, (200, 340), 18000, 0, ["scenery_hills"]),
     # stone
     "boulder_large": (lambda: (boulders([((0, 0, -0.42), (1.9, 1.45, 1.6), 420, 0.3)]), None), 31, (0.7, 1.4), 500, 0, [ROCK]),
     "rock_group": (lambda: (boulders([((0, 0, -0.12), (0.95, 0.75, 0.75), 260, 0.4), ((0.72, -0.22, -0.05), (0.55, 0.48, 0.36), 140, 1.9), ((-0.42, -0.50, -0.04), (0.42, 0.34, 0.24), 110, 0.9),
@@ -1023,7 +977,7 @@ def main():
         mats = mats[0] if mats else [WOOD, LEAF]
         obs = [near.build("SM_" + name, mats)]
         low = min(q[2] for q in near.v)
-        for what, good in (("triangles %d of %d" % (near.tris(), most), near.tris() <= most), ("height %.2f m" % near.top(), lo <= near.top() <= hi), ("foot at %.2f m" % low, -0.75 <= low <= 0.06 or name == "basin_hills")):
+        for what, good in (("triangles %d of %d" % (near.tris(), most), near.tris() <= most), ("height %.2f m" % near.top(), lo <= near.top() <= hi), ("foot at %.2f m" % low, -0.75 <= low <= 0.06)):
             print("SCENERY check %s %s: %s" % ("ok  " if good else "FAIL", name, what))
             fails += [] if good else [name + " " + what]
         if far:

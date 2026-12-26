@@ -54,7 +54,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_sherds.tscn" id="52_8spax"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_stones.tscn" id="53_f6e7p"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/litter_twigs.tscn" id="54_xcm7v"]
-[ext_resource type="PackedScene" path="res://scenes/world/scenery/basin_hills.tscn" id="55_grael"]
 [ext_resource type="PackedScene" path="res://scenes/world/city/house_small.tscn" id="56_e7xme"]
 [ext_resource type="PackedScene" path="res://scenes/actors/heroine.tscn" id="57_b17rp"]
 [ext_resource type="Script" path="res://scripts/actors/player_controller.gd" id="58_k404t"]
@@ -589,14 +588,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.15, 22.9)
 pixel_size = 0.003
 billboard = 1
 text = "litter twigs"
-
-[node name="BasinHills" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("55_grael")]
-
-[node name="Label_basin_hills" type="Label3D" parent="." unique_id=1365249541]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.9)
-pixel_size = 0.003
-billboard = 1
-text = "basin hills"
 
 [node name="HouseSmall" type="StaticBody3D" parent="." unique_id=855348570 instance=ExtResource("56_e7xme")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22, 0, 2)

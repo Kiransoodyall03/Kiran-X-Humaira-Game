@@ -23,9 +23,8 @@ const PIECES := {
 	"hemp_bundles": ["plot", 0.0, 0.0], "bracken": ["plot", 0.0, 0.0], "patrinia": ["plot", 0.0, 0.0], "fountain_grass": ["plot", 0.0, 0.0],
 	"stubble": ["plot", 0.0, 0.0], "driftwood": ["plot", 0.0, 0.0], "stump_sprouting": ["plot", 0.26, 0.55],
 	"litter_straw": ["litter", 0.0, 0.0], "litter_wood": ["litter", 0.0, 0.0], "litter_sherds": ["litter", 0.0, 0.0], "litter_stones": ["litter", 0.0, 0.0], "litter_twigs": ["litter", 0.0, 0.0],
-	"basin_hills": ["far", 0.0, 0.0],
 }
-const ROWS := {"tree": [-20.0, 11.0], "small": [-9.0, 4.6], "plant": [-2.0, 3.6], "low": [3.5, 2.8], "rock": [8.0, 3.4], "fence": [10.5, 3.2], "plot": [18.0, 3.6], "litter": [22.0, 3.0], "far": [0.0, 0.0]} ## z, spacing
+const ROWS := {"tree": [-20.0, 11.0], "small": [-9.0, 4.6], "plant": [-2.0, 3.6], "low": [3.5, 2.8], "rock": [8.0, 3.4], "fence": [10.5, 3.2], "plot": [18.0, 3.6], "litter": [22.0, 3.0]} ## z, spacing
 
 
 func _initialize() -> void:

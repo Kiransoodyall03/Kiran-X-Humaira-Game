@@ -153,6 +153,8 @@ func _test_navmeshes() -> void:
 ## Plants are looks only: what she can bump into has to be under Blockers, where the navmesh is cut around it.
 func _test_scenery(scenery: Node, floors: Array[String]) -> void:
 	_expect(scenery.find_children("*", "MeshInstance3D", true, false).size() > 500, "the district is planted")
+	var land: Node = scenery.get_node_or_null("land_around_0")
+	_expect(land != null and land.find_children("*", "MultiMeshInstance3D", true, false).size() > 20 and land.find_children("*", "CollisionObject3D", true, false).is_empty(), "the land round the city is there, looks only")
 	var in_reach: Array[String] = []
 	for body: Node3D in scenery.find_children("*", "StaticBody3D", true, false):
 		var at: Vector3 = Vector3(body.global_position.x, 0.0, body.global_position.z)

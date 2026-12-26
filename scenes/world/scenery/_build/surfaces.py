@@ -1,6 +1,6 @@
 """Draws the bark sheet (four barks side by side, 512 px/m), the rock tile and the three ground tiles.
 
-    python -I source_art/characters/guardian/scripts/blender_run.py scenes/world/scenery/_build/surfaces.py [bark|rock|clay|gravel|sand|mud]
+    python -I source_art/characters/guardian/scripts/blender_run.py scenes/world/scenery/_build/surfaces.py [bark|rock|clay|gravel|sand|mud|crowns|clouds]
 
 Writes textures/T_scenery_<sheet>_{albedo,normal}.png. Every pattern is computed, no photos. Each bark wraps round its own
 quarter of the sheet and repeats every 2 m up the trunk; the other tiles repeat both ways every 2 m.
@@ -199,8 +199,80 @@ def mud():
     write("mud", c, h + 0.04 * fine, 0.022, 512, height=True)
 
 
+def crowns():
+    """A wood seen from above, for far slopes: domed tree crowns of three sizes, dark between them. Alpha = each crown's own number. Covers 120 m."""
+    s = (1024, 1024)
+    h, own = np.zeros(s, np.float32), np.zeros(s, np.float32)
+    for n, high in ((13, 1.0), (19, 0.80), (27, 0.62)):  # big crowns stand over small ones
+        w = (noise(s, 40, 40) * 0.5, noise(s, 40, 40) * 0.5)
+        _, v, d = cells(s, n, n, 0.9, w)
+        dome = np.sqrt(np.clip(1 - (d / 0.62) ** 2, 0, 1)) * high * (0.75 + 0.35 * v)
+        own, h = np.where(dome > h, v, own), np.maximum(h, dome)
+    leaf = 0.55 * noise(s, 110, 110) + 0.45 * noise(s, 230, 230)
+    h = h + 0.16 * leaf * (h > 0.05)
+    lit = np.clip(0.10 + 0.62 * h + 0.16 * (leaf - 0.5) + 0.16 * (own - 0.5), 0, 1)
+    write("crowns", np.repeat(lit[..., None], 3, -1), h, 3.2, 1024 / 120, height=own)
+
+
+def clouds():
+    """Broken fair-weather cloud over the whole land, painted by looking up through a real layer of it: 360 degrees round, 60 up
+    (the first row is the horizon). Bases 1.2 km up, just over the western mountains. Red = how lit, alpha = cover."""
+    h, w = 640, 2560
+    a, up = np.arange(w) * 2 * np.pi / w, np.radians((np.arange(h) + 0.5) * 60 / h)
+    dx, dy = np.sin(a)[None] / np.tan(up)[:, None], np.cos(a)[None] / np.tan(up)[:, None]  # metres outward for each metre up
+    tables = [rng.random((64, 64)).astype(np.float32) for _ in range(6)]
+
+    def lattice(k, x, y, cell):
+        g, u, v = tables[k], x / cell, y / cell
+        i, j = np.floor(u).astype(np.int32), np.floor(v).astype(np.int32)
+        fu, fv = (u - i).astype(np.float32), (v - j).astype(np.float32)
+        fu, fv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
+        p, q = g[j & 63, i & 63], g[j & 63, (i + 1) & 63]
+        r, s_ = g[(j + 1) & 63, i & 63], g[(j + 1) & 63, (i + 1) & 63]
+        return (p + (q - p) * fu) * (1 - fv) + (r + (s_ - r) * fu) * fv
+
+    base, deep, steps = 1200.0, 800.0, 22
+    dither = rng.random((h, w)).astype(np.float32)  # each ray steps at its own heights, or the steps show as stripes
+
+    def thick(x, y, z, fine=True):
+        t = (z - base) / deep
+        bx, by = x + 900 * (lattice(5, x, y, 1700) - 0.5), y + 900 * (lattice(5, y + 7000, x, 1700) - 0.5)  # bent, or the noise's square grid shows as straight edges
+        heap = 0.55 * lattice(0, bx, by, 2600) + 0.45 * lattice(1, bx * 0.8 + by * 0.6, by * 0.8 - bx * 0.6, 1050)
+        d = heap - 0.690 - 0.16 * np.clip(2.6 - np.hypot(x, y) / 1500, 0, 1) - 0.30 * t ** 1.6 - 0.25 * np.clip(0.10 - t, 0, 1)
+        if fine:  # billows: the same noise folded, sliding with height so no two levels match
+            d = d + 0.20 * (0.5 - np.abs(lattice(2, x + z * 0.6, y - z * 0.5, 520) * 2 - 1)) + 0.15 * (0.5 - np.abs(lattice(3, x - z * 0.7, y + z * 0.4, 230) * 2 - 1)) + 0.09 * (0.5 - np.abs(lattice(4, x + z, y + z, 95) * 2 - 1))
+        return d
+    through, light = np.ones((h, w), np.float32), np.zeros((h, w), np.float32)
+    for i in range(steps):
+        z = base + deep * (i + dither) / steps
+        x, y = dx * z, dy * z
+        d = np.clip(thick(x, y, z) * 7, 0, 1)
+        shade = np.clip(thick(x + 420, y + 300, z + 260, False) * 4.5, 0, 1)  # cloud between here and the sun
+        glow = np.clip(0.04 + 0.62 * (z - base) / deep + 0.46 * (1 - shade), 0, 1)
+        stop = 1 - np.exp(-d * 1.15)
+        light += through * stop * glow
+        through *= 1 - stop
+    for a in (through, light):  # smooths the grain the uneven steps leave
+        a[1:-1] = (a[:-2] + 2 * a[1:-1] + a[2:]) / 4
+        a[:] = (np.roll(a, 1, 1) + 2 * a + np.roll(a, -1, 1)) / 4
+    cover = 1 - through
+    lit = np.where(cover > 0.01, light / np.maximum(cover, 0.01), 0.8)
+    x, y = dx * 7000 + 5000, dy * 7000  # and thin rippled cloud far above it
+    ripple = np.clip((0.6 * lattice(2, x + y * 0.35, y * 2.6, 900) + 0.4 * lattice(3, x, y * 1.8, 380) - 0.42) * 2.4, 0, 1) * np.clip((lattice(5, x, y, 9000) - 0.45) * 3.5, 0, 1) * 0.42
+    lit = (lit * cover + 0.95 * ripple * (1 - cover)) / np.maximum(cover + ripple * (1 - cover), 1e-3)
+    cover = cover + ripple * (1 - cover)
+    lit = np.where(cover > 0.02, lit, 0.95)  # empty sky counts as lit, or its black bleeds into the clouds' edges
+    img = bpy.data.images.new("clouds", w, h, alpha=True)
+    img.alpha_mode = "CHANNEL_PACKED"
+    img.colorspace_settings.name = "Non-Color"
+    img.pixels.foreach_set(np.stack([lit, lit, lit, cover], -1).astype(np.float32).clip(0, 1).ravel())
+    img.filepath_raw, img.file_format = os.path.join(OUT, "T_scenery_clouds.png"), "PNG"
+    img.save()
+    print("SCENERY clouds: %d%% of the band is covered" % (100 * cover.mean()))
+
+
 def write(name, c, h, depth, px, bands=1, height=False):
-    alpha = ((h - h.min()) / (h.max() - h.min()))[..., None] if height else np.ones((*h.shape, 1))
+    alpha = height[..., None] if isinstance(height, np.ndarray) else ((h - h.min()) / (h.max() - h.min()))[..., None] if height else np.ones((*h.shape, 1))
     h = h * depth
     w = h.shape[1] // bands
     du = np.concatenate([np.roll(q, -1, 1) - np.roll(q, 1, 1) for q in np.split(h, bands, 1)], 1) * px / 2
@@ -224,8 +296,10 @@ def write(name, c, h, depth, px, bands=1, height=False):
         img.save()
 
 
-for sheet in (bark, rock, clay, gravel, sand, mud):
+for sheet in (bark, rock, clay, gravel, sand, mud, crowns, clouds):
     if not ARGS or sheet.__name__ in ARGS:
+        if sheet in (crowns, clouds):
+            rng = np.random.default_rng(21)  # the same picture whether it is made alone or after the others
         sheet()
 if fails:
     sys.exit("SCENERY sheets don't repeat: %s" % fails)

@@ -21,7 +21,7 @@ func _post_import(scene: Node) -> Object:
 				push_error("Scenery: no material %s for %s" % [path, get_source_file()])
 				continue
 			part.mesh.surface_set_material(i, load(path) as Material)
-		if part.name == &"SM_basin_hills":
+		if String(part.name).begins_with("SM_land"):
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif has_far:
 			var switch: float = FAR_SWITCH["tree" if part.mesh.get_aabb().size.y > 3.5 else "plant"]

@@ -72,7 +72,7 @@ func _run() -> void:
 	_root = Node3D.new()
 	_root.name = _scene + "_Scenery"
 	_layout()
-	_put(_root, "basin_hills", Transform3D.IDENTITY)
+	_put(_root, "land_around", Transform3D.IDENTITY)
 	if _errors.errors > 0: # a piece is missing: keep the last good scene
 		return
 	var scene := PackedScene.new()

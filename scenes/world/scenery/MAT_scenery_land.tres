@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/land.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_land_map.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_crowns_albedo.png" id="3"]
+[ext_resource type="Texture2D" path="res://scenes/world/scenery/textures/T_scenery_crowns_normal.png" id="4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/map_tex = ExtResource("2")
+shader_parameter/crowns_tex = ExtResource("3")
+shader_parameter/crowns_normal = ExtResource("4")

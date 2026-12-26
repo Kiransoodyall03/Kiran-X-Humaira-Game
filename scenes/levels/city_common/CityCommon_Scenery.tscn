@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/peach.tscn" id="37_6bveb"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/wild_mulberry.tscn" id="38_j58fs"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/chestnut.tscn" id="39_4qtjl"]
-[ext_resource type="PackedScene" path="res://scenes/world/scenery/basin_hills.tscn" id="40_gl1pl"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/land_around.tscn" id="40_gl1pl"]
 
 [node name="CityCommon_Scenery" type="Node3D" unique_id=368819268]
 
@@ -7490,4 +7490,4 @@ transform = Transform3D(0.5996058, 0, -0.05694019, 0, 0.6207576, 0, 0.16066389, 
 [node name="short_grass_764" type="Node3D" parent="Bank" unique_id=845248830 instance=ExtResource("8_iv10a")]
 transform = Transform3D(0.6111909, 0, -0.05694019, 0, 0.6327514, 0, 0.16376811, 0, 0.21250367, -0.9106407, 3, 92.992966)
 
-[node name="basin_hills_0" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("40_gl1pl")]
+[node name="land_around_0" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("40_gl1pl")]

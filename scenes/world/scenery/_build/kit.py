@@ -234,7 +234,7 @@ def reset(seed):
     R.seed(seed)
 
 
-def export(obs, name):
+def export(obs, name, tangents=True):
     os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
     path = os.path.join(OUT, "models", name + ".glb")
     bpy.ops.object.select_all(action="DESELECT")
@@ -242,5 +242,5 @@ def export(obs, name):
         o.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True, export_animations=False,
-                              export_yup=True, export_tangents=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False)
+                              export_yup=True, export_tangents=tangents, export_vertex_color="ACTIVE", export_all_vertex_colors=False)
     print("SCENERY wrote", path)

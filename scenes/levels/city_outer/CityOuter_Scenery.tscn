@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/hackberry.tscn" id="30_sf70t"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/willow_many.tscn" id="31_fd1r0"]
 [ext_resource type="PackedScene" path="res://scenes/world/scenery/cedar_tall.tscn" id="32_f3bv5"]
-[ext_resource type="PackedScene" path="res://scenes/world/scenery/basin_hills.tscn" id="33_asyif"]
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/land_around.tscn" id="33_asyif"]
 
 [node name="CityOuter_Scenery" type="Node3D" unique_id=1472169893]
 
@@ -7913,4 +7913,4 @@ collision_mask = 0
 transform = Transform3D(0.89780056, 0, 0.20634876, 0, 0.9212088, 0, -0.20634876, 0, 0.89780056, -152.73506, -2.4, 214.96046)
 collision_mask = 0
 
-[node name="basin_hills_0" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("33_asyif")]
+[node name="land_around_0" type="Node3D" parent="." unique_id=1184226937 instance=ExtResource("33_asyif")]
