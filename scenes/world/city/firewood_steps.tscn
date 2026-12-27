@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_firewood_steps.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="sr1"]
+size = Vector3(0.9, 0.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="sr2"]
+size = Vector3(0.9, 1.6, 0.9)
+
+[node name="FirewoodSteps" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="LowShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.45)
+shape = SubResource("sr1")
+
+[node name="HighShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.45)
+shape = SubResource("sr2")

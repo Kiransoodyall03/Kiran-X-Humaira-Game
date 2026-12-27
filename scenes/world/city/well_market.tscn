@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_well_market.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="kerb"]
+size = Vector3(1.4, 0.85, 1.4)
+
+[sub_resource type="BoxShape3D" id="fork"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="weight"]
+size = Vector3(0.75, 1.4, 0.75)
+
+[node name="WellMarket" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="KerbShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("kerb")
+
+[node name="Fork" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -0.6)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Fork"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("fork")
+
+[node name="Weight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0, -0.6)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Weight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("weight")

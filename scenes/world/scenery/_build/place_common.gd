@@ -9,17 +9,21 @@ extends SceneTree
 const Shape := preload("res://scenes/world/scenery/_build/shape_ground.gd")
 const Paint := preload("res://scenes/world/scenery/_build/paint_ground.gd")
 const DIR := "res://scenes/world/scenery/"
+const Layout := preload("res://scenes/world/city/_build/layout_common.gd")
+const TOWN := "res://scenes/world/city/models/SM_%s.glb"
 const WEDGES := {"East": 15.0, "West": -15.0}
 const DOOR := 1.25 ## half width kept clear in front of doors (metres)
 const PATROL_CLEAR := 1.5
 
 ## What the fences and crops get.
 const FENCE_WEEDS := {"short_grass": 0.21, "cogon_grass": 0.18, "mugwort": 0.05, "goosefoot": 0.05, "cocklebur": 0.04, "wild_lettuce": 0.05, "dwarf_bamboo": 0.05, "deutzia_hedge": 0.02, "paper_mulberry": 0.04, "susuki": 0.05, "knotweed": 0.05, "fountain_grass": 0.05}
-const CROPS := {"Plot_E_South_15": "hemp_plants", "Plot_W_SouthMid_08": "millet_plot"} ## the other plots grow melons
+const CROPS := {"Plot_Hemp": "hemp_plants", "Plot_Millet": "millet_plot"} ## the other plots grow melons
 ## Each kind of house: half its size, then what stays clear: [wall, middle along it, half width].
 const HOUSES := {
 	"house_small": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_grass": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_old": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]],
-	"house_small_side": [Vector2(3.0, 2.5), [Vector2(1, 0), 0.0, DOOR + 0.9]], "house_long": [Vector2(2.5, 5.0), [Vector2(1, 0), 2.0, DOOR], [Vector2(-1, 0), 2.0, DOOR]], "storehouse": [Vector2(2.5, 2.0)],
+	"house_small_side": [Vector2(3.0, 2.5), [Vector2(1, 0), 0.0, DOOR + 0.9]], "house_long": [Vector2(2.5, 5.0), [Vector2(1, 0), -0.5, DOOR], [Vector2(-1, 0), -0.5, DOOR]], "storehouse": [Vector2(2.5, 2.0)],
+	"house_small_low": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_tall": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_side_tall": [Vector2(3.0, 2.5), [Vector2(1, 0), 0.0, DOOR + 0.9]],
+	"lean_to_4x3": [Vector2(2.0, 1.5), [Vector2(0, 1), -0.5, DOOR]], "lean_to_3x4": [Vector2(1.5, 2.0), [Vector2(0, 1), -0.5, DOOR]], "shed_low_3x2": [Vector2(1.5, 1.0), [Vector2(0, 1), -0.5, DOOR]],
 	"house_mid_corner": [Vector2(3.5, 2.75), [Vector2(0, 1), 2.2, 1.9], [Vector2(1, 0), 1.65, 1.6]], "house_mid_lean": [Vector2(3.25, 3.0), [Vector2(0, 1), -1.2, DOOR], [Vector2(1, 0), 0.0, 9.0]],
 	"house_mid_hood": [Vector2(3.5, 3.0), [Vector2(0, 1), 1.25, DOOR + 0.6]],
 }
@@ -95,6 +99,50 @@ func _layout() -> void:
 	_outside(_group("Outside"))
 	_open(_group("Open"))
 	_bank(_group("Bank"))
+	_hang(_group("Overhead"))
+	_smoke(_group("Smoke"))
+	_roofs(_group("Roofs"))
+	var mess: Node3D = _group("Mess")
+	for heap: Array in Layout.MESS:
+		_put_town(mess, "mess_" + heap[0], _wedge(heap[1], heap[2], 0.0, heap[3]), WEDGES[heap[1]] + heap[4])
+
+
+## Cloth, ropes and mats between the roofs, from the layout's table.
+func _hang(parent: Node3D) -> void:
+	for piece: Array in Layout.OVERHEAD:
+		_put_town(parent, piece[0], _wedge(piece[1], piece[2], piece[3], piece[4]), WEDGES[piece[1]] + piece[5], piece[6])
+
+
+func _smoke(parent: Node3D) -> void:
+	for hearth: Array in Layout.SMOKE:
+		_put_town(parent, "hearth_smoke", _wedge(hearth[0], hearth[1], hearth[2], hearth[3]), 0.0, hearth[4])
+
+
+## Grass and weeds that took root in old thatch, thickest low on the slope and along the ridge. [half width, eave, ridge, half length].
+const THATCH := {"house_long": [3.0, 2.9, 5.1, 5.2], "storehouse": [3.2, 3.95, 6.5, 2.4]}
+const ROOF_WEEDS := {"short_grass": 0.55, "cogon_grass": 0.25, "lane_weeds": 0.12, "fountain_grass": 0.08}
+
+func _roofs(parent: Node3D) -> void:
+	for body: Node3D in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
+		var kind: String = body.scene_file_path.get_file().get_basename()
+		if not THATCH.has(kind) or _rng.randf() < 0.35: # a third kept clean
+			continue
+		var roof: Array = THATCH[kind]
+		for i: int in _rng.randi_range(7, 16):
+			var up: float = 0.99 if _rng.randf() < 0.35 else _rng.randf_range(0.04, 0.6)
+			var side: float = -1.0 if _rng.randf() < 0.65 else 1.0
+			var at := Vector3(side * roof[0] * (1.0 - up), lerpf(roof[1], roof[2], up) - 0.06, _rng.randf_range(-roof[3], roof[3]))
+			_put(parent, _pick(ROOF_WEEDS), body.global_transform * Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.6, 1.05)), at), true)
+
+
+## One of the city's own models, exactly there.
+func _put_town(parent: Node3D, piece: String, at: Vector3, degrees: float, size: float = 1.0) -> void:
+	var node := (load(TOWN % piece) as PackedScene).instantiate() as Node3D
+	node.name = "%s_%d" % [piece, _counts.get(piece, 0)]
+	node.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(degrees)).scaled(Vector3.ONE * size), at)
+	parent.add_child(node)
+	node.owner = _root
+	_counts[piece] = _counts.get(piece, 0) + 1
 
 
 func _group(label: String) -> Node3D:
@@ -134,7 +182,7 @@ func _read_level() -> void:
 			_keep_clear.append(Vector3(step.x, step.z, 0.9))
 		if label.contains("Gate"):
 			_clear(part as Node3D, 3.6)
-		elif label.contains("Stall"):
+		elif label.contains("Stall") or label.contains("Well"):
 			_clear(part as Node3D, 2.4)
 		elif label.contains("Crate") or label.contains("Lantern"):
 			_clear(part as Node3D, 1.0)
@@ -211,7 +259,7 @@ func _put(parent: Node3D, piece: String, xf: Transform3D, as_is: bool = false) -
 
 
 func _plant(parent: Node3D, piece: String, p: Vector3, yaw: float, size: float, on_floor: bool = true) -> void:
-	if _free(p, on_floor):
+	if _free(p, on_floor) and not _floor_at(p).is_empty(): # not where the river bank has crumbled away
 		_put(parent, piece, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), p))
 
 
@@ -311,7 +359,7 @@ func _litter(parent: Node3D) -> void:
 				["litter_wood", 0.30, Vector2(_rng.randf_range(-half.x, half.x), -half.y - 1.2)], ["litter_sherds", 0.25, Vector2(_rng.randf_range(-half.x, half.x), -half.y - 1.5)]]
 			if file == "house_mid_lean": # the woodworker's own
 				drops += [["litter_wood", 1.0, Vector2(4.6, 1.9)], ["litter_wood", 1.0, Vector2(6.6, 0.4)], ["litter_wood", 1.0, Vector2(4.4, -0.6)]]
-		elif file == "market_stall":
+		elif file.begins_with("market_stall"):
 			drops = [["litter_straw", 0.5, Vector2(_rng.randf_range(-1.2, 1.2), 1.5)]]
 		elif file in ["brush_fence", "brush_fence_fallen"]:
 			drops = [["litter_twigs", 0.5, Vector2(_rng.randf_range(-0.6, 0.6), 0.7)]]

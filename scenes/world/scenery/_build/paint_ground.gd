@@ -19,15 +19,16 @@ const LEVELS := {
 		"MAT_city_outer_ground_killing": {"soil": Color(0.82, 0.75, 0.71), "puddles": 0.7}}, 0.32, false],
 }
 ## Where people step out, from the middle of each kind of house (x, z). The first one gets a path.
-const DOORS := {"house_small": [Vector2(0, 3.1)], "house_small_grass": [Vector2(0, 3.1)], "house_small_old": [Vector2(0, 3.1)], "house_small_side": [Vector2(3.6, 0)],
+const DOORS := {"house_small": [Vector2(0, 3.1)], "house_small_grass": [Vector2(0, 3.1)], "house_small_old": [Vector2(0, 3.1)], "house_small_side": [Vector2(3.6, 0)], "house_small_side_tall": [Vector2(3.6, 0)], "house_small_low": [Vector2(0, 3.1)], "house_small_tall": [Vector2(0, 3.1)],
+	"lean_to_4x3": [Vector2(-0.5, 2.1)], "lean_to_3x4": [Vector2(-0.5, 2.6)], "shed_low_3x2": [Vector2(-0.5, 1.6)], "river_house": [Vector2(0, 2.6)],
 	"house_mid_corner": [Vector2(2.2, 3.6), Vector2(4.3, 1.65)], "house_mid_lean": [Vector2(-1.2, 3.6), Vector2(6.5, -0.6), Vector2(4.5, 2.0)], "house_mid_hood": [Vector2(1.25, 5.1)],
-	"house_long": [Vector2(3.1, 2), Vector2(-3.1, 2)], "storehouse": [Vector2(0, 2.8)], "workshop_flat_roof": [Vector2(0, 3.6)],
+	"house_long": [Vector2(3.1, -0.5), Vector2(-3.1, -0.5)], "storehouse": [Vector2(0, 2.8)], "workshop_flat_roof": [Vector2(0, 3.6)],
 	"shack_lean": [Vector2(-0.5, 1.9)], "shack_tent": [Vector2(0, 2.4)], "shack_boards": [Vector2(0.6, 2.1)], "pit_house": [Vector2(0, 4.2)], "pit_house_patched": [Vector2(0, 3.9)],
 	"smokehouse": [Vector2(0, 2.7)], "butcher_shed": [Vector2(0, 3.2)]}
 ## Open porches whose model brings its own earth floor, 2 cm up: the ground covers it, so the two don't break through each other.
 const PORCHES := {"house_mid_corner": Rect2(0.85, 0.51, 2.61, 2.2), "house_mid_hood": Rect2(0.53, 2.98, 1.44, 1.14)}
 const BED_HALF := 3.0 ## the Common ring's river bed, metres to either side
-const WORN := {"Stall": 3.0, "Shrine": 2.8, "Gate": 3.2, "Ramp": 2.2, "Landing": 1.4, "Bridge": 3.4, "Crate": 1.1, "FirePit": 2.4, "PigPen": 5.0, "HookPost": 2.6, "RopeTree": 2.6} ## bare round these, metres
+const WORN := {"Stall": 3.0, "Shrine": 2.8, "Gate": 3.2, "Ramp": 2.2, "Landing": 1.4, "Bridge": 3.4, "Crate": 1.1, "Well": 3.2, "FiringMound": 2.0, "FirePit": 2.4, "PigPen": 5.0, "HookPost": 2.6, "RopeTree": 2.6} ## bare round these, metres
 
 var _pixel := 0.25
 var _rect: Rect2
@@ -86,12 +87,14 @@ func _run() -> void:
 		walks += gp.get_node("People").get_children().filter(func(n: Node) -> bool: return String(n.name).begins_with("Walk_"))
 	for loop: Node in walks:
 		var line := PackedVector2Array()
+		var out := PackedVector2Array() # the way back wears no trough: two side by side look like wheel ruts
 		for point: Node3D in loop.get_children():
 			line.append(_flat(point.global_position))
+			if not (point.name as String).begins_with("Return_"):
+				out.append(line[-1])
 		line.append(line[0])
 		loops.append(line)
 		if LEVELS[level][5]: # a wide worn street with the track most feet take wandering down it
-			var out: PackedVector2Array = line.slice(0, -1) # the way back wears no trough: two side by side look like wheel ruts
 			_path(line, 1.3, 2.2, 0.62, 0.0)
 			_stamp(3, out, 1.3, 2.2, 0.25)
 			_path(_wander(out), 0.35, 0.45, 1.0, 0.30)
@@ -115,7 +118,7 @@ func _run() -> void:
 			_path([_flat(door), _flat(door)], 0.7, 0.9, 0.9, 0.0)
 			if i == 0:
 				paths += _way(map, door, loops, 0.25, 0.7, 0.8, 0.12)
-		if (body.name as String).contains("Gate") or body.scene_file_path.ends_with("market_stall.tscn"): # where the crowd goes
+		if (body.name as String).contains("Gate") or body.scene_file_path.contains("market_stall"): # where the crowd goes
 			paths += _way(map, at.global_transform * Vector3(0, 0, 3.0), loops, 1.1, 1.8, 1.0, 0.24)
 	for body: Node in bodies:
 		if (body.name as String).begins_with("Floor_RiverBed") or (body.name as String).begins_with("Floor_DitchBed"):
@@ -158,7 +161,7 @@ func _shape(gp: Node3D) -> Shape:
 		elif kind == "storehouse":
 			ground.building(stand["outline"] as PackedVector2Array, 0.0)
 		elif kind != "lantern_post": # those go down onto the ground instead: _build_floors
-			ground.keep_level(stand["outline"] as PackedVector2Array, 0.15, 2.2 if kind in ["crate_1m", "market_stall"] else 1.1)
+			ground.keep_level(stand["outline"] as PackedVector2Array, 0.15, 2.2 if kind == "crate_1m" or kind.begins_with("market_stall") else 1.1)
 	for body: StaticBody3D in gp.get_node("NavSource").find_children("*", "StaticBody3D", true, false):
 		var stand: Dictionary = {} if (body.name as String).begins_with("Floor_") else NavmeshBuilder.footprint(gp, body)
 		if not stand.is_empty() and float(stand["bottom"]) < 0.4 and float(stand["top"]) > -0.4:

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_market_tower.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="sr1"]
+size = Vector3(3, 3.88, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="sr8"]
+points = PackedVector3Array(-2.55, -0.95, -2.1, -2.55, -0.95, 2.1, -2.55, 0.95, 0, 2.55, -0.95, -2.1, 2.55, -0.95, 2.1, 2.55, 0.95, 0)
+
+[node name="MarketTower" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="ShaftShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+shape = SubResource("sr1")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.85, 0)
+shape = SubResource("sr8")

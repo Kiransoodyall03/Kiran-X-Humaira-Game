@@ -142,6 +142,12 @@ heal={
 ])
 }
 
+next_light={
+"deadzone": 0.5,
+"events": Array[InputEvent]([Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":76,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+])
+}
+
 [layer_names]
 
 3d_physics/layer_1="world"
@@ -158,3 +164,42 @@ heal={
 
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
+
+[shader_globals]
+
+sky_top={
+"type": "vec3",
+"value": Vector3(0.1229, 0.1739, 0.2633)
+}
+sky_horizon={
+"type": "vec3",
+"value": Vector3(0.3753, 0.3881, 0.4064)
+}
+sun_side={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
+sun_glow={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+near_haze={
+"type": "float",
+"value": 0.0
+}
+far_haze={
+"type": "float",
+"value": 1.0
+}
+cloud_light={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+cloud_shade={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+wetness={
+"type": "float",
+"value": 0.0
+}

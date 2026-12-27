@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/city_light.gd" id="1"]
+[ext_resource type="Resource" path="res://data/world/mood_evening.tres" id="2"]
+[ext_resource type="Resource" path="res://data/world/mood_rain.tres" id="3"]
+[ext_resource type="Resource" path="res://data/world/mood_mist.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/world/light_mood.gd" id="5"]
+[ext_resource type="Shader" path="res://shaders/city_sky.gdshader" id="6"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("6")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+reflected_light_source = 2
+tonemap_mode = 2
+fog_mode = 0
+fog_sky_affect = 0.0
+adjustment_enabled = true
+
+[node name="CityLight" type="Node3D"]
+script = ExtResource("1")
+moods = Array[ExtResource("5")]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+directional_shadow_max_distance = 100.0

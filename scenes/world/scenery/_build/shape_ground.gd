@@ -13,8 +13,9 @@ const PUDDLE := 0.05 ## deepest puddle
 const BANK_FOOT := 0.36 ## how far the bank under the middle wall leans out at its foot
 const BANK_CLEAR := 0.6 ## it stays upright this far to either side of anything close in front of it, so she fits through
 ## Ditches of the Common ring, leading to the river or the street: the wedge, then its corners (u, r).
-const DITCHES := [["West", Vector2(38, 133.5), Vector2(2.6, 133.5)], ["West", Vector2(40, 149), Vector2(2.6, 149)], ["West", Vector2(-40, 141), Vector2(-2.6, 141)],
-	["East", Vector2(-36, 141), Vector2(-1.5, 141), Vector2(-1.5, 124.5)], ["East", Vector2(30.5, 156), Vector2(30.5, 148.5), Vector2(32.2, 145), Vector2(32.2, 126)]]
+const DITCHES := [["East", Vector2(-36, 141), Vector2(-1.5, 141), Vector2(-1.5, 124.5)], ["East", Vector2(30.5, 157.5), Vector2(30.5, 148.5), Vector2(32.2, 145), Vector2(32.2, 124.5)],
+	["West", Vector2(-40, 144.3), Vector2(-20.5, 144.3), Vector2(-15.5, 141), Vector2(-2.6, 141)], ["West", Vector2(37, 137.4), Vector2(25.5, 137.4), Vector2(21.5, 134.2), Vector2(2.6, 134.3)],
+	["West", Vector2(40, 148.3), Vector2(26, 148), Vector2(22, 151.1), Vector2(2.6, 151.1)]]
 
 var rect: Rect2
 var pixel: float

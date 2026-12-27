@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LightMood" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/light_mood.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sun_rotation = Vector3(-15, -78, 0)
+sun_color = Color(1, 0.753, 0.549, 1)
+sun_energy = 2.6
+sky_top = Color(0.39, 0.46, 0.56, 1)
+sky_horizon = Color(0.80, 0.70, 0.62, 1)
+sun_glow = Color(1, 0.6, 0.28, 1)
+sun_glow_energy = 0.8
+cloud_light = Color(1, 0.86, 0.72, 1)
+cloud_shade = Color(0.92, 0.84, 0.86, 1)
+ambient_color = Color(0.7, 0.78, 1, 1)
+ambient_energy = 0.42
+near_haze = 0.004
+far_haze = 1.0
+sun_scatter = 0.25
+contrast = 1.05
+saturation = 1.1
+lamp_energy = 2.5

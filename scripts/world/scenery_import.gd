@@ -7,21 +7,25 @@ const FAR_SWITCH := {"tree": 34.0, "plant": 20.0}
 const LOW := 1.2 ## Pieces this short (metres) with no far mesh are not drawn beyond LOW_GONE.
 const LOW_GONE := 45.0
 const TINY := 0.45 ## Grass and litter below this cast no shadow: over a thousand of them stand in one district.
-const MATERIALS := "res://scenes/world/scenery/MAT_%s.tres"
 
 
 func _post_import(scene: Node) -> Object:
 	var meshes: Array[Node] = scene.find_children("*", "MeshInstance3D", true, false)
+	var folder: String = get_source_file().get_base_dir().get_base_dir() # models/ lies next to its materials
+	var in_town: bool = folder.ends_with("/city")
 	var has_far: bool = meshes.any(func(m: Node) -> bool: return String(m.name).ends_with("_far"))
 	for node: Node in meshes:
 		var part := node as MeshInstance3D
 		for i: int in part.mesh.get_surface_count():
-			var path: String = MATERIALS % part.mesh.surface_get_material(i).resource_name
+			var path: String = "%s/MAT_%s.tres" % [folder, part.mesh.surface_get_material(i).resource_name]
 			if not ResourceLoader.exists(path):
 				push_error("Scenery: no material %s for %s" % [path, get_source_file()])
 				continue
 			part.mesh.surface_set_material(i, load(path) as Material)
-		if String(part.name).begins_with("SM_land"):
+		if String(part.name) == "SM_hearth_smoke":
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			part.extra_cull_margin = 15.0 # the shader moves it far outside its own box
+		elif String(part.name).begins_with("SM_land"):
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif has_far:
 			var switch: float = FAR_SWITCH["tree" if part.mesh.get_aabb().size.y > 3.5 else "plant"]
@@ -29,7 +33,10 @@ func _post_import(scene: Node) -> Object:
 				part.visibility_range_begin = switch
 			else:
 				part.visibility_range_end = switch
-		elif part.mesh.get_aabb().size.y < LOW:
+		elif in_town and String(part.name).ends_with("_goods"): # small wares: too small to miss far off or in the shadows
+			part.visibility_range_end = 40.0
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif part.mesh.get_aabb().size.y < LOW and not in_town: # planks and firewood stay
 			part.visibility_range_end = LOW_GONE
 			if part.mesh.get_aabb().size.y < TINY:
 				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

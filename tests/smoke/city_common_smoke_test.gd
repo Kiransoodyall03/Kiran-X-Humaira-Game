@@ -21,9 +21,12 @@ const HOUSES: Array[String] = [
 	"res://scenes/world/city/house_small_grass.tscn",
 	"res://scenes/world/city/house_small_side.tscn",
 	"res://scenes/world/city/house_small_old.tscn",
+	"res://scenes/world/city/house_small_low.tscn",
+	"res://scenes/world/city/house_small_tall.tscn",
+	"res://scenes/world/city/house_small_side_tall.tscn",
 ]
-const HOUSE_COPIES: int = 33
-const HOUSE_WALLS: Vector3 = Vector3(6.0, 2.6, 5.0)
+const HOUSE_COPIES: int = 41
+const HOUSE_WALLS: Vector3 = Vector3(6.0, 2.6, 5.0) ## low and tall copies: 0.9 and 1.1 times the height
 ## The better-off houses and their main wall box.
 const MID_HOUSES: Dictionary[String, Vector3] = {
 	"res://scenes/world/city/house_mid_corner.tscn": Vector3(4.4, 2.6, 5.5),
@@ -36,6 +39,8 @@ const NavmeshBuilder: GDScript = preload("res://scripts/levels/rebuild_zone01_na
 var _title: String = "CITY COMMON"
 var _max_run_frames: int = 12000
 var _failures: int = 0
+var _camera_far: int = 0 ## frames walked with the camera 2.5 m or more from her, of _camera_seen
+var _camera_seen: int = 0
 var _errors: SmokeErrorCounter = SmokeErrorCounter.new()
 var _frames_run: int = 0
 var _finished: bool = false
@@ -76,10 +81,14 @@ func _run() -> void:
 	_test_edge("yard", -15.0, Vector2(3.2, 114.0), Vector2(30.4, 114.0), 9.0)
 	_test_landmark(["Arrival", "Market", "HighRoof"])
 	_test_loops("Patrols")
+	_test_wells()
+	_test_overhead(level.get_node("CityCommon_Scenery/Overhead"))
+	_test_pockets()
 	_test_closed_shortcut()
 	await _walk_route("street", ["Arrival", "Market", "RingStreet", "StreetVia", "Yard", "MiddleGate"])
 	await _walk_route("rooftop", ["Arrival", "HighStart", "HighRoof", "HighRiver", "HighEnd", "MiddleGate"])
 	await _walk_route("river", ["Arrival", "LowStart", "LowBed", "LowEnd", "MiddleGate"])
+	_expect(_camera_far >= 0.9 * _camera_seen, "the camera has room on the walked routes (2.5 m or more on %.0f%%)" % (100.0 * _camera_far / _camera_seen))
 	await _test_open_shortcut()
 	_finish()
 
@@ -87,7 +96,7 @@ func _run() -> void:
 func _test_houses() -> void:
 	var total: int = 0
 	for path: String in HOUSES:
-		total += _test_copies(path, HOUSE_WALLS)
+		total += _test_copies(path, HOUSE_WALLS * Vector3(1.0, 0.9 if path.contains("_low") else 1.1 if path.contains("_tall") else 1.0, 1.0))
 	_expect(total == HOUSE_COPIES, "every small-house spot is filled (%d)" % total)
 	total = 0
 	for path: String in MID_HOUSES:
@@ -117,7 +126,7 @@ func _test_house(kind: String, house: Node, walls: Vector3) -> void:
 	var roof_shape: CollisionShape3D = house.get_node("RoofShape") as CollisionShape3D
 	for p: Vector3 in (roof_shape.shape as ConvexPolygonShape3D).points:
 		roof = maxf(roof, (roof_shape.transform * p).y)
-	var over: float = (house.get_node("Model") as Node3D).position.y + mesh.get_aabb().end.y - roof
+	var over: float = ((house.get_node("Model") as Node3D).transform * mesh.get_aabb()).end.y - roof
 	_expect(over > 0.04 and over < 0.15, "%s's ridge sits on its collision roof (%.2f m above)" % [kind, over])
 	for i: int in mesh.get_surface_count():
 		var mat: ShaderMaterial = mesh.surface_get_material(i) as ShaderMaterial
@@ -258,7 +267,12 @@ func _test_bank() -> void:
 func _floor_below(from: Vector3, reach: float, not_floor: Array[RID]) -> Dictionary:
 	var ray := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * reach)
 	ray.exclude = not_floor
-	return root.world_3d.direct_space_state.intersect_ray(ray)
+	var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+	if hit.is_empty(): # a ray can slip through the seam between two triangles
+		ray.from += Vector3(0.01, 0.0, 0.013)
+		ray.to += Vector3(0.01, 0.0, 0.013)
+		hit = root.world_3d.direct_space_state.intersect_ray(ray)
+	return hit
 
 
 ## Blockers whose saved footprint doesn't match where they stand now.
@@ -388,6 +402,86 @@ func _test_loops(parent: String, prefix: String = "") -> void:
 		_expect(ok, "%s is a walkable loop (%d points)" % [patrol.name, count])
 
 
+## Cloth over the streets hangs clear of the camera.
+func _test_overhead(overhead: Node) -> void:
+	var low: Array[String] = []
+	var cloths: Array[Node] = overhead.find_children("*", "MeshInstance3D", true, false).filter(func(m: Node) -> bool: return "timber" not in m.name)
+	for cloth: MeshInstance3D in cloths:
+		if (cloth.global_transform * cloth.get_aabb()).position.y < 3.3:
+			low.append(String(cloth.get_parent().name))
+	_expect(cloths.size() > 3 and low.is_empty(), "nothing over the streets hangs below 3.3 m (%d, not: %s)" % [cloths.size(), low])
+
+
+## Every part of the ring has its own well (Kiran's decision), and she can walk up to it.
+func _test_wells() -> void:
+	var parts: Dictionary[String, Vector2] = {"market": Vector2(7.2, 111.9), "shrine square": Vector2(-14.3, 102.2), "rows": Vector2(-16.9, 146.5),
+		"river row": Vector2(6.6, 141.0), "west bank": Vector2(-17.0, 119.0), "workshop yard": Vector2(23.5, 97.5)}
+	var wells: Array[Node] = _gp.get_node("Blockers").find_children("*Well*", "StaticBody3D", true, false)
+	_expect(wells.size() == parts.size(), "there is one well for each part of the ring (%d)" % wells.size())
+	for part: String in parts:
+		var spot: Vector2 = parts[part]
+		var at: Vector3 = Vector3(spot.x, 0.0, spot.y).rotated(Vector3.UP, deg_to_rad(-15.0 if part in ["river row", "west bank", "workshop yard"] else 15.0))
+		var there: bool = wells.any(func(w: Node) -> bool: return _flat((w as Node3D).global_position - at).length() < 1.0)
+		var path: PackedVector3Array = _path(_marker("Arrival"), at)
+		_expect(there and path.size() > 1 and _flat(path[-1] - at).length() < 2.0, "the %s's well is there and she can reach it" % part)
+
+
+## From a roof she can drop into gaps between houses that no path leads to. Each one she fits in needs something to climb out by.
+func _test_pockets() -> void:
+	var step: float = 0.15
+	var space: PhysicsDirectSpaceState3D = root.world_3d.direct_space_state
+	var her := PhysicsShapeQueryParameters3D.new()
+	var body := CapsuleShape3D.new()
+	body.radius = 0.35
+	body.height = 1.7
+	her.shape = body
+	var floors: Array[RID] = []
+	for ground: Node in _gp.get_node("NavSource").find_children("Floor_*", "StaticBody3D", true, false):
+		floors.append((ground as StaticBody3D).get_rid())
+	her.exclude = floors + [_player.get_rid()] as Array[RID]
+	var steps: Array[Node] = _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false).filter(func(b: Node) -> bool:
+		return b.name.contains("Firewood") or b.name.contains("Crate") or b.name.contains("Stack"))
+	var trapped: Array[String] = []
+	var pockets: int = 0
+	for wedge: float in [15.0, -15.0]:
+		var free: Dictionary[Vector2i, bool] = {}
+		for j: int in range(ceili(90.6 / step), floori(159.4 / step)):
+			var wide: int = floori((tan(deg_to_rad(15.0)) * j * step - 0.6) / step)
+			for i: int in range(-wide, wide + 1):
+				if wedge < 0.0 and absf(i * step) < 4.2: # the river has its own ways out
+					continue
+				her.transform = Transform3D(Basis.IDENTITY, Vector3(i * step, 1.25, j * step).rotated(Vector3.UP, deg_to_rad(wedge)))
+				if space.intersect_shape(her, 1).is_empty():
+					free[Vector2i(i, j)] = true
+		while not free.is_empty():
+			var pocket: Array[Vector2i] = [free.keys()[0]]
+			free.erase(pocket[0])
+			var k: int = 0
+			while k < pocket.size():
+				for by: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i.ONE, -Vector2i.ONE, Vector2i(1, -1), Vector2i(-1, 1)]:
+					if free.erase(pocket[k] + by):
+						pocket.append(pocket[k] + by)
+				k += 1
+			var middle: Vector2 = Vector2.ZERO
+			for cell: Vector2i in pocket:
+				middle += Vector2(cell) * step / pocket.size()
+			var at: Vector3 = Vector3(middle.x, 0.0, middle.y).rotated(Vector3.UP, deg_to_rad(wedge))
+			if pocket.size() < 8 or pocket.size() > 6000 or _roofed(at):
+				continue
+			pockets += 1
+			var way_out: bool = steps.any(func(b: Node) -> bool:
+				return pocket.any(func(cell: Vector2i) -> bool:
+					return _flat((b as Node3D).global_position - Vector3(cell.x * step, 0.0, cell.y * step).rotated(Vector3.UP, deg_to_rad(wedge))).length() < 1.6))
+			if not way_out:
+				trapped.append("wedge %d u %.1f r %.1f (%d cells)" % [wedge, middle.x, middle.y, pocket.size()])
+	_expect(trapped.is_empty(), "she can climb out of every closed gap between houses (%d gaps, not: %s)" % [pockets, trapped])
+
+
+## Whether something solid covers this spot: then she can't fall into it.
+func _roofed(at: Vector3) -> bool:
+	return not _ray(at + Vector3.UP * 12.0, at + Vector3.UP * 1.9).is_empty()
+
+
 func _test_closed_shortcut() -> void:
 	var path: PackedVector3Array = _path(_marker("Yard"), _shrine.spawn_transform().origin)
 	_expect(_reaches(path, _shrine.spawn_transform().origin) and _length(path) > 50.0,
@@ -425,6 +519,10 @@ func _walk_route(route: String, markers: Array[String], goal_name: String = "the
 	_expect(absf(_player.global_position.y - _marker(markers[-1]).y) < 0.5, "%s route: she walks it to %s (%.0f m)" % [route, goal_name, walked])
 
 
+func _camera() -> Camera3D:
+	return _player.get_viewport().get_camera_3d()
+
+
 func _follow(path: PackedVector3Array) -> bool:
 	var budget: int = int(_length(path) / _player.config.walk_speed * 60.0 * 1.5) + 120
 	var at: int = 1
@@ -437,6 +535,8 @@ func _follow(path: PackedVector3Array) -> bool:
 		_player.camera_rig.set_view_yaw(atan2(-to.x, -to.z))
 		await physics_frame
 		budget -= 1
+		_camera_far += 1 if _player.camera_rig.global_position.distance_to(_camera().global_position) >= 2.5 else 0
+		_camera_seen += 1
 	Input.action_release(&"move_forward")
 	return at >= path.size()
 

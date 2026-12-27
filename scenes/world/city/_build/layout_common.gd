@@ -1,0 +1,100 @@
+extends SceneTree
+## Puts the Common ring's buildings, sheds, wells and loose things where this table says (docs/design/city/COMMON_RING_DRESSING.md).
+## It replaces everything under Blockers/Wedge*/Buildings except KEEP, moves the fenced plots and adds the guards' way back.
+## Gates, fences, markers, roofs of the high route, bridges and stealth spots are not its business. Run build_common.sh, not only this.
+## godot --headless --path . --script res://scenes/world/city/_build/layout_common.gd
+
+const LEVEL := "res://scenes/levels/city_common/CityCommon_Gameplay.tscn"
+const KEEP: Array[String] = ["E_Lantern_0", "E_Lantern_1", "W_Lantern_2", "W_Lantern_3", "W_Lantern_4", "Stack_4"]
+## piece -> wedge -> [u, r, turn in degrees]: across and out from the city's middle. Turn 0 faces outward (+r); side doors face +u.
+const PIECES := {
+	"crate_1m": {"East": [[-18.75, 100.75, 0], [14.5, 122.75, 0], [-5, 116.75, 0], [-27.6, 154.3, 0]], "West": [[-23.2, 115.5, 25], [30.4, 155.9, 0], [9, 104, 0], [6.25, 97.75, 0], [20.25, 105, 0], [25.75, 110.75, 0], [-13.8, 113.6, 0], [-24.5, 119.75, 0], [-4, 106, 0]]},
+	"firewood_steps": {"East": [[-19.1, 157.9, 90], [-12.1, 157.5, 15], [-5.7, 146.5, 0]], "West": [[33.4, 127.2, 0], [24.7, 158.4, 165], [-14.2, 155.1, 120]]},
+	"firing_mound": {"West": [[7.5, 104.5, 0]]},
+	"house_long": {"East": [[3.4, 133.6, 0], [3.4, 149, 0], [16.6, 131.1, 0], [16.9, 142.7, 0], [16.7, 152.9, 0]]},
+	"house_mid_corner": {"East": [[14.8, 111, 0], [-11, 95.75, 0], [26.5, 136.75, 0]]},
+	"house_mid_hood": {"East": [[-6, 128.5, 180], [26.9, 128.5, 180]], "West": [[19.5, 129.5, 180]]},
+	"house_mid_lean": {"East": [[-24, 128.5, 180]]},
+	"house_small": {"East": [[-28.4, 122.2, 165], [12.1, 95, 3]], "West": [[10.5, 130, 5]]},
+	"house_small_grass": {"East": [[27, 145.7, 63], [13.1, 103.7, -178], [18.5, 95, -3], [-24.7, 110.6, 125]], "West": [[-28.3, 139.6, 176], [-20.3, 96, 87]]},
+	"house_small_low": {"East": [[25.1, 152.6, 94], [23.8, 105.5, -78]], "West": [[-17, 153.5, -130]]},
+	"house_small_old": {"East": [[-8.3, 157, -180], [34.8, 151.2, -90], [23.8, 113.3, -88]], "West": [[-29.1, 155.8, -177], [-35.5, 155.7, 180], [15.5, 109.6, -172]]},
+	"house_small_side": {"East": [[-9.3, 147.7, 176], [-16.4, 128.3, -86], [-30.7, 153, 93]], "West": [[29.4, 130.5, 42], [33.5, 141.9, 8], [24.4, 142, 88], [10.7, 156.5, 89], [21.3, 156.4, 95], [27.3, 153.8, 127], [-22.9, 129.1, -73], [-22.3, 138.8, 101], [-11.8, 127.8, 169], [-10.5, 153.9, 94]]},
+	"house_small_side_tall": {"East": [[-20, 153.6, 63], [-15, 155.7, 59]], "West": [[19.3, 139.9, 90], [16.1, 156.5, 91], [33.6, 153.3, 91], [-14.2, 135.9, -92], [-23.3, 156.6, 94]]},
+	"house_small_tall": {"East": [[5.3, 95.3, -24]], "West": [[28.9, 123.5, 91], [-23, 108.4, -177]]},
+	"lean_to_3x4": {"East": [[-9.6, 137.1, 3], [-3, 145.7, 178], [-3.7, 155.8, -176], [28.6, 123.8, 87], [34.2, 156, -93], [17.2, 124.3, 89], [3.1, 103.3, 177], [22.4, 101.1, -78], [6, 124.8, 178]], "West": [[33.4, 132.6, 130], [18.5, 147.4, -5], [21.1, 124.8, 92], [11.6, 124.2, 94], [-30.9, 132.2, -1], [-35.5, 148.5, 176], [-32.3, 148, -177], [-24.5, 148.3, 175], [-9.8, 144.9, 178], [-10.2, 137.5, 0], [-19, 100.8, 86], [-22.6, 101.1, -2], [-18.4, 108.3, 180], [20.1, 107.9, -169], [30.8, 158, 93], [23.7, 109.9, -5]]},
+	"lean_to_4x3": {"East": [[-16.5, 136.6, -177], [-4.1, 149.2, -2], [27.2, 157.6, 89], [6, 105.1, 86], [-4.4, 114.5, -2], [-17.5, 123.5, 173], [-21.6, 122.5, 169], [-24.1, 99.7, -28], [-23.2, 96.6, 153], [-37.7, 156.2, -94], [-25.6, 156, -26], [37.8, 157.5, 88], [3, 155.7, -1]], "West": [[11.5, 115.75, 1], [21, 115.8, -2], [-16.1, 145.3, -147], [-10, 133.1, 97], [7.3, 115.8, 3], [-24.1, 117.4, -12], [6.1, 110.7, -172], [10.3, 110, -163], [25.6, 106.4, 176], [-8.3, 115.1, 92], [-25.2, 113.2, -85], [41.6, 156.1, -64]]},
+	"market_stall_salt": {"East": [[7, 130.4, 0]]}, "market_stall_cloth": {"East": [[13, 128.2, 180], [7, 135.2, 0]]}, "market_stall_pots": {"East": [[13, 132.9, 180]]},
+	"market_stall_meat": {"East": [[7.1, 146.4, 0]]}, "market_stall_food": {"East": [[13.3, 139.4, 180]]}, "market_stall_baskets": {"East": [[13.3, 144.4, 180]]}, "market_stall_tools": {"East": [[7, 151.2, 0]]},
+	"market_tower": {"East": [[0.5, 116, 0]]},
+	"pot_tree": {"West": [[24.9, 98, 0]]},
+	"river_house": {"West": [[-3.5, 127.8, -90], [-3.5, 134, -90], [-3.6, 145.8, -90], [3.5, 155.2, 90]]},
+	"shed_low_3x2": {"East": [[23.2, 144, 155], [-0.5, 107.8, -180], [17.4, 106.6, 90], [13.1, 147.7, -89], [24.1, 156.8, 3], [-21.6, 158, -117], [35.6, 146.5, -90], [-4.7, 93.2, -90], [-16.1, 93, 178], [12.2, 114.9, 2], [-6.1, 144.1, 179], [-21.5, 114.1, 126], [-4.7, 124.3, 179], [22.5, 97.8, 89], [23.3, 124.4, 178], [-9.3, 144, 174], [-32.8, 137.8, -89], [-8, 113.9, 0], [-33.2, 157.3, 5], [6.1, 155.6, 91]], "West": [[15.3, 115.3, -3], [24.6, 115.3, 2], [-21.4, 148.9, 176], [-15.2, 93.6, -90], [21.3, 146.5, 90], [35.9, 157.4, 3], [34, 145.5, 6], [-14.4, 157.2, 2], [20.4, 111.1, 7], [-27.6, 116.2, -13], [-25.5, 125.6, -163], [-25.9, 131.8, -75], [-19.7, 127, 109], [-30.6, 128.6, 89], [27.1, 134.1, -47], [-29.6, 149, 92]]},
+	"storehouse": {"East": [[-1, 95, 0], [-1, 103, 0], [-1, 111, 0], [-17.7, 97.2, 29], [-5.6, 135.8, -177], [-29.1, 137, 180], [-21.2, 137.3, -3], [2.2, 125.8, -86], [-23.6, 144.7, 176], [-28.8, 144.8, 179], [-34, 144.8, -179], [-25.4, 151.7, 177], [-35.9, 152, 179]], "West": [[11.1, 146.3, -146], [-20.6, 113.4, 28], [40.5, 152, -152]]},
+	"well_market": {"East": [[7.2, 111.9, 180]]},
+	"well_plain": {"East": [[-14.3, 102.2, 0], [-16.9, 146.5, 0]], "West": [[6.6, 141, 0], [-17, 119, 0], [23.5, 97.5, 0]]},
+}
+## Over the streets, looks only (place_common.gd hangs them): [model, wedge, u, height, r, turn, size]. Nothing lower than 3.3 m where people walk.
+const OVERHEAD := [
+	["cloth_line_red", "East", 10.0, 4.95, 130.6, 0.0, 1.0], ["cloth_line_red", "East", 10.0, 4.95, 135.6, 2.0, 1.0], ["cloth_line_red", "East", 10.1, 4.95, 146.3, -3.0, 1.0],
+	["awning_cloth", "East", 10.0, 4.7, 150.2, 0.0, 1.0], ["cloth_line_plain", "East", 1.8, 5.4, 107.2, 78.0, 1.0],
+]
+## What gathers against walls, looks only: [kind, wedge, u, r, turn], its back to the wall at turn 0 = -r.
+const MESS := [
+	["jars", "East", 6.0, 137.6, 90], ["poles", "East", 5.95, 144.35, 90], ["baskets", "East", 14.0, 135.2, -90], ["jars", "East", 14.3, 149.6, -90], ["poles", "East", 14.2, 155.6, -90],
+	["baskets", "East", 2.0, 116.4, 90], ["jars", "East", -0.4, 117.6, 0], ["baskets", "East", 4.4, 127.6, 0], ["jars", "East", 1.9, 110.2, 90], ["poles", "East", 1.7, 104.2, 90],
+]
+## Hearths that burn: [wedge, u, height, r, size]; size 0.1 = 9 m of smoke.
+const SMOKE := [["East", 3.4, 4.6, 129.5, 0.10], ["East", 16.7, 4.6, 156.6, 0.12], ["East", 14.8, 5.3, 111.0, 0.13], ["East", 26.9, 5.3, 128.5, 0.12]]
+const PLOTS := {"Plot_Hemp": ["East", 27.8, 112.4, 2.0], "Plot_East": ["East", 17.6, 102.7, 2.0], "Plot_Millet": ["West", -32.8, 140.1, 176.0], "Plot_West": ["West", 28.9, 141.7, -172.0]}
+## The ring street's last leg used to be a straight line back across ground that has houses now. paint_ground.gd skips these.
+const WAY_BACK := [["West", 20.0, 120.0], ["East", -14.0, 120.0], ["East", 10.0, 121.0]]
+
+
+func _initialize() -> void:
+	var errors := SmokeErrorCounter.new()
+	OS.add_logger(errors)
+	var gp := (load(LEVEL) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_MAIN) as Node3D
+	for side: String in ["East", "West"]:
+		for old: Node in gp.get_node("Blockers/Wedge%s/Buildings" % side).get_children():
+			if not KEEP.has(String(old.name)):
+				old.get_parent().remove_child(old)
+				old.free()
+	var count := 0
+	for piece: String in PIECES:
+		var scene := load("res://scenes/world/city/%s.tscn" % piece) as PackedScene
+		for side: String in PIECES[piece]:
+			var into: Node = gp.get_node("Blockers/Wedge%s/Buildings" % side)
+			for i: int in (PIECES[piece][side] as Array).size():
+				var at: Array = PIECES[piece][side][i]
+				var body := scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+				body.name = "%s_%s_%02d" % [side[0], piece.to_pascal_case(), i]
+				body.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(at[2] as float)), Vector3(at[0], 0.0, at[1]))
+				into.add_child(body)
+				body.owner = gp
+				count += 1
+	var plots: Array[Node] = gp.get_node("Blockers/Plots").get_children()
+	for i: int in plots.size():
+		var label: String = PLOTS.keys()[i]
+		plots[i].name = label
+		(plots[i] as Node3D).transform = _wedge(PLOTS[label][0]) * Transform3D(Basis(Vector3.UP, deg_to_rad(PLOTS[label][3] as float)), Vector3(PLOTS[label][1], 0.0, PLOTS[label][2]))
+	var street: Node = gp.get_node("Patrols/RingStreet")
+	for old: Node in street.get_children():
+		if String(old.name).begins_with("Return_"):
+			street.remove_child(old)
+			old.free()
+	for i: int in WAY_BACK.size():
+		var point := Marker3D.new()
+		point.name = "Return_%d" % i
+		point.position = _wedge(WAY_BACK[i][0]) * Vector3(WAY_BACK[i][1], 0.0, WAY_BACK[i][2])
+		street.add_child(point)
+		point.owner = gp
+	var packed := PackedScene.new()
+	var ok: bool = errors.errors == 0 and packed.pack(gp) == OK and ResourceSaver.save(packed, LEVEL) == OK
+	print("LAYOUT %s: %d pieces" % ["wrote" if ok else "FAILED, nothing written: " + errors.first_error, count])
+	gp.free()
+	quit(0 if ok else 1)
+
+
+func _wedge(side: String) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(15.0 if side == "East" else -15.0)), Vector3.ZERO)

@@ -5,6 +5,8 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabl
 
 #include "res://shaders/land_haze.gdshaderinc"
 
+global uniform vec3 cloud_light; // colours the two below, 1 = plain day
+global uniform vec3 cloud_shade;
 uniform sampler2D clouds_tex : filter_linear_mipmap, repeat_enable;
 uniform vec3 lit : source_color = vec3(0.87, 0.87, 0.87);
 uniform vec3 shaded : source_color = vec3(0.52, 0.57, 0.65);
@@ -20,6 +22,6 @@ void vertex() {
 void fragment() {
 	vec4 c = textureLod(clouds_tex, vec2(UV.x + TIME * turns_an_hour / 3600.0, UV.y), 0.0);
 	vec3 view = normalize(at - CAMERA_POSITION_WORLD);
-	ALBEDO = mix(mix(shaded, lit, c.r), SKY_HORIZON, clamp(0.75 - view.y * 3.0, 0.0, 0.75)); // low clouds are far off
+	ALBEDO = mix(mix(shaded * cloud_shade, lit * cloud_light, c.r), sky_behind(normalize(vec3(view.x, 0.0, view.z))), clamp(0.75 - view.y * 3.0, 0.0, 0.75)); // low clouds are far off
 	ALPHA = c.a * cover * smoothstep(0.02, 0.09, view.y) * smoothstep(0.0, 0.3, UV.y); // thins out before the band's open top
 }

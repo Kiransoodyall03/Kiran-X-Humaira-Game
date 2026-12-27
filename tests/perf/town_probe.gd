@@ -1,0 +1,87 @@
+extends SceneTree
+## Windowed look and cost probe for the Common ring: frame time, draw calls and pictures from fixed spots, so two versions
+## can be compared. Not a headless test: it needs a real Forward+ window. Run from the project folder:
+##   godot --path . --position 1940,40 --script res://tests/perf/town_probe.gd -- shots=<absolute folder> mood=<0-2> only=<view,view>
+## (add `fast` to take the pictures and skip the measuring)
+## Every argument is optional. Without `shots` it only measures. The spots are wedge (E or W), u, eye height, r, bearing.
+
+const LEVEL: String = "res://scenes/levels/city_common/CityCommon.tscn"
+const VIEWS: Dictionary[String, Array] = {
+	"gate": ["E", 10.0, 2.2, 153.0, 345.0], "ring": ["E", 20.0, 2.2, 121.0, 258.0],
+	"shrine": ["E", -9.5, 2.2, 105.0, 256.0], "rows": ["E", -14.0, 2.2, 148.0, 350.0],
+	"bridge": ["W", -7.0, 2.2, 120.0, 105.0], "crossings": ["W", 8.0, 4.3, 95.5, 232.0],
+	"river": ["W", 0.0, -0.6, 140.0, 15.0], "yard": ["W", 3.0, 2.2, 100.0, 108.0],
+	"ridge": ["E", 0.0, 7.0, 123.0, 252.0],
+	"well_market": ["E", 9.0, 2.2, 117.5, 350.0], "well_shrine": ["E", -11.0, 2.2, 106.0, 320.0],
+	"well_rows": ["E", -13.0, 2.2, 149.5, 325.0], "well_river": ["W", 6.0, 2.2, 135.0, 170.0],
+	"well_west": ["W", -13.0, 2.2, 121.5, 285.0], "well_yard": ["W", 18.5, 2.2, 100.0, 80.0],
+}
+const SAMPLE_FRAMES: int = 40
+
+var _args: Dictionary[String, String] = {}
+
+
+func _initialize() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		_args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
+	_run.call_deferred()
+
+
+func _run() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	root.size = Vector2i(960, 540)
+	var level: Node = (load(LEVEL) as PackedScene).instantiate()
+	root.add_child(level)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var light: Node = level.get_node("TEMP_PlaceholderLighting")
+	if _args.has("mood") and light.has_method("show_mood"):
+		light.call("show_mood", _args["mood"].to_int())
+	var she: Node3D = level.find_child("Heroine", true, false) as Node3D
+	she.hide()
+	for body: Node in level.find_children("*", "CharacterBody3D", true, false):
+		body.process_mode = Node.PROCESS_MODE_DISABLED
+	for layer: Node in level.find_children("*", "CanvasLayer", true, false):
+		(layer as CanvasLayer).hide()
+	for volume: Node in level.find_children("DebugVolume", "VisualInstance3D", true, false):
+		(volume as VisualInstance3D).hide()
+	var cam := Camera3D.new()
+	cam.fov = 70.0
+	cam.far = 4000.0
+	cam.compositor = (she.find_children("*", "Camera3D", true, false)[0] as Camera3D).compositor
+	root.add_child(cam)
+	cam.make_current()
+	var vp: RID = root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	print("TOWN PROBE on %s, window at %s" % [RenderingServer.get_video_adapter_name(), DisplayServer.window_get_position()])
+	for i: int in 40:
+		await process_frame
+	var worst: Array[float] = [0.0, 0.0]
+	for view: String in VIEWS:
+		if _args.has("only") and not view in _args["only"].split(","):
+			continue
+		var v: Array = VIEWS[view]
+		var eye: Vector3 = Vector3(v[1], v[2], v[3]).rotated(Vector3.UP, deg_to_rad(15.0 if v[0] == "E" else -15.0))
+		var bearing: float = deg_to_rad(v[4] as float)
+		cam.look_at_from_position(eye, eye + Vector3(sin(bearing), 0.02, -cos(bearing)))
+		if _args.has("shots"):
+			root.scaling_3d_scale = 1.0
+			for i: int in 6:
+				await process_frame
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("%s/%s.png" % [_args["shots"], view])
+			if _args.has("fast"):
+				continue
+		root.scaling_3d_scale = 2.0 # draws at 1920 x 1080 on any screen
+		for i: int in 10:
+			await process_frame
+		var times: Array[float] = []
+		for i: int in SAMPLE_FRAMES:
+			await process_frame
+			times.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+		times.sort()
+		var calls: int = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		var tris: int = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
+		worst = [maxf(worst[0], times[SAMPLE_FRAMES / 2]), maxf(worst[1], calls)]
+		print("  %-12s %5.2f ms  %4d draw calls  %5dk triangles" % [view, times[SAMPLE_FRAMES / 2], calls, tris / 1000])
+	print("  worst        %5.2f ms  %4d draw calls (1080p)" % worst)
+	quit()

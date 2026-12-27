@@ -3,6 +3,7 @@ render_mode cull_back;
 // City buildings (docs/design/city/HOUSE_SMALL_SPEC.md section 7). Every copy of a building gets its own brightness,
 // greyness, moss and texture position from where it stands, so copies batch into one draw and need no edits.
 
+global uniform float wetness; // 1 = just after rain
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -60,9 +61,9 @@ void fragment() {
 	float under_eave = smoothstep(eave_height - 0.55, eave_height, model_pos.y) * (1.0 - step(0.3, facing.x));
 	a *= mix(1.0, 1.0 - eave_shade, under_eave * step(model_pos.y, eave_height + 0.05));
 	a *= mix(1.0, 0.5, smoothstep(0.6, 0.8, -facing.x)); // undersides
-	ALBEDO = a;
+	ALBEDO = a * (1.0 - 0.35 * wetness);
 	AO = orm.r;
-	ROUGHNESS = orm.g;
+	ROUGHNESS = orm.g * (1.0 - 0.45 * wetness * step(0.3, facing.x));
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_strength;
 }

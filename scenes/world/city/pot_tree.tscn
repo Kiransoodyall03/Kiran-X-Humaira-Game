@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="r1"]
+material = SubResource("mat0")
+size = Vector3(0.7, 5, 0.7)
+
+[sub_resource type="BoxShape3D" id="sr1"]
+size = Vector3(0.7, 5, 0.7)
+
+[node name="PotTree" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="GreyboxMesh" type="Node3D" parent="."]
+
+[node name="Trunk" type="MeshInstance3D" parent="GreyboxMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("r1")
+
+[node name="TrunkShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("sr1")
