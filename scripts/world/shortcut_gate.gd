@@ -1,7 +1,7 @@
 class_name ShortcutGate
 extends Node3D
 ## A one-way shortcut gate (docs/ZONE01.md: "one-way shortcut ... opened from the far
-## side"). Greybox scene: scenes/world/shortcut_gate.tscn. The far side is the gate's local
+## side"). Scene: scenes/world/shortcut_gate.tscn. The far side is the gate's local
 ## +Z. Standing in the InteractArea on the far side shows "Open" and interact opens it; on
 ## the near side (local -Z) the prompt says it opens from the other side and interact does
 ## nothing. Opening takes ShortcutGateConfig.open_frames: the panel's mesh rises while its
@@ -9,8 +9,8 @@ extends Node3D
 ## closed into the navmesh) turns on, so agents can path through. Once open it stays open.
 ## She can't open it while dead, staggered, attacking, dodging or healing.
 ##
-## Expected children: Panel (StaticBody3D with a CollisionShape3D "Shape" and a MeshInstance3D
-## "Mesh"), InteractArea
+## Expected children: Panel (StaticBody3D with a CollisionShape3D "Shape" and a Node3D "Mesh"
+## that holds the model), InteractArea
 ## (Area3D, mask = player layer), NavLink (NavigationLink3D), Prompt/Label (on-screen).
 
 signal opened
@@ -115,7 +115,6 @@ func _finish_open(emit: bool) -> void:
 	state = State.OPEN
 	_panel_mesh.position.y = _mesh_base_y + config.open_lift
 	_panel_shape.set_deferred(&"disabled", true)
-	_panel.visible = false
 	_link.enabled = true
 	_refresh_prompt()
 	if emit:

@@ -8,7 +8,7 @@ const LEVEL := "res://scenes/levels/city_common/CityCommon_Gameplay.tscn"
 const KEEP: Array[String] = ["E_Lantern_0", "E_Lantern_1", "W_Lantern_2", "W_Lantern_3", "W_Lantern_4", "Stack_4"]
 ## piece -> wedge -> [u, r, turn in degrees]: across and out from the city's middle. Turn 0 faces outward (+r); side doors face +u.
 const PIECES := {
-	"crate_1m": {"East": [[-18.75, 100.75, 0], [14.5, 122.75, 0], [-5, 116.75, 0], [-27.6, 154.3, 0]], "West": [[-23.2, 115.5, 25], [30.4, 155.9, 0], [9, 104, 0], [6.25, 97.75, 0], [20.25, 105, 0], [25.75, 110.75, 0], [-13.8, 113.6, 0], [-24.5, 119.75, 0], [-4, 106, 0]]},
+	"crate_1m": {"East": [[-18.75, 100.75, 0], [14.5, 122.75, 0], [-5, 116.75, 0], [-27.6, 154.3, 0]], "West": [[-23.2, 115.5, 25], [30.4, 155.9, 0], [11.5, 104.5, 0], [6.25, 97.75, 0], [20.25, 105, 0], [25.75, 110.75, 0], [-13.8, 113.6, 0], [-24.5, 119.75, 0], [-4, 106, 0]]},
 	"firewood_steps": {"East": [[-19.1, 157.9, 90], [-12.1, 157.5, 15], [-5.7, 146.5, 0]], "West": [[33.4, 127.2, 0], [24.7, 158.4, 165], [-14.2, 155.1, 120]]},
 	"firing_mound": {"West": [[7.5, 104.5, 0]]},
 	"house_long": {"East": [[3.4, 133.6, 0], [3.4, 149, 0], [16.6, 131.1, 0], [16.9, 142.7, 0], [16.7, 152.9, 0]]},
@@ -32,7 +32,8 @@ const PIECES := {
 	"shed_low_3x2": {"East": [[23.2, 144, 155], [-0.5, 107.8, -180], [17.4, 106.6, 90], [13.1, 147.7, -89], [24.1, 156.8, 3], [-21.6, 158, -117], [35.6, 146.5, -90], [-4.7, 93.2, -90], [-16.1, 93, 178], [12.2, 114.9, 2], [-6.1, 144.1, 179], [-21.5, 114.1, 126], [-4.7, 124.3, 179], [22.5, 97.8, 89], [23.3, 124.4, 178], [-9.3, 144, 174], [-32.8, 137.8, -89], [-8, 113.9, 0], [-33.2, 157.3, 5], [6.1, 155.6, 91]], "West": [[15.3, 115.3, -3], [24.6, 115.3, 2], [-21.4, 148.9, 176], [-15.2, 93.6, -90], [21.3, 146.5, 90], [35.9, 157.4, 3], [34, 145.5, 6], [-14.4, 157.2, 2], [20.4, 111.1, 7], [-27.6, 116.2, -13], [-25.5, 125.6, -163], [-25.9, 131.8, -75], [-19.7, 127, 109], [-30.6, 128.6, 89], [27.1, 134.1, -47], [-29.6, 149, 92]]},
 	"storehouse": {"East": [[-1, 95, 0], [-1, 103, 0], [-1, 111, 0], [-17.7, 97.2, 29], [-5.6, 135.8, -177], [-29.1, 137, 180], [-21.2, 137.3, -3], [2.2, 125.8, -86], [-23.6, 144.7, 176], [-28.8, 144.8, 179], [-34, 144.8, -179], [-25.4, 151.7, 177], [-35.9, 152, 179]], "West": [[11.1, 146.3, -146], [-20.6, 113.4, 28], [40.5, 152, -152]]},
 	"well_market": {"East": [[7.2, 111.9, 180]]},
-	"well_plain": {"East": [[-14.3, 102.2, 0], [-16.9, 146.5, 0]], "West": [[23.5, 97.5, 0]]},
+	"well_giant": {"East": [[-14.3, 102.2, 0]]},
+	"well_plain": {"East": [[-16.9, 146.5, 0]], "West": [[23.5, 97.5, 0]]},
 	"well_boat": {"West": [[6.6, 141, 50]]}, "well_dyers": {"West": [[-17, 119, 0]]},
 }
 ## Which of the eight looks of wood_looks.py each building of PIECES wears, in the same order: 0 brown, 1 silver, 2 pitch,
@@ -70,9 +71,11 @@ const MESS := [
 ## Hearths that burn: [wedge, u, height, r, size]; size 0.1 = 9 m of smoke.
 const SMOKE := [["East", 3.4, 4.6, 129.5, 0.10], ["East", 16.7, 4.6, 156.6, 0.12], ["East", 14.8, 5.3, 111.0, 0.13], ["East", 26.9, 5.3, 128.5, 0.12],
 	["East", 16.6, 5.25, 134.7, 0.10], ["East", -7.5, 5.9, 128.5, 0.10], ["East", -9.2, 5.25, 146.2, 0.10], ["West", 18.0, 5.9, 129.5, 0.10], ["West", 10.4, 5.25, 128.5, 0.10], ["West", -24.8, 5.73, 156.7, 0.10], ["West", -11.5, 5.25, 126.3, 0.10]]
-## Everything that crosses the river or closes it, under NavSource/WedgeWest (walked on) or Blockers/WedgeWest:
+## The workshops with their walkable roofs, and everything that crosses the river or closes it, under NavSource/WedgeWest (walked on) or Blockers/WedgeWest:
 ## name -> [scene, u, height, r, turn]. The names stay: markers, ground and tests know them.
 const CROSSINGS := {
+	"Roof_A": ["workshop_flat_roof_weaver", -11.0, 0.0, 110.0, 0.0], "Roof_B": ["workshop_flat_roof_basket", -11.0, 0.0, 102.0, 0.0],
+	"Roof_C": ["workshop_flat_roof_wood", -11.0, 0.0, 94.0, 0.0], "Roof_Yard": ["workshop_flat_roof_potter", 9.0, 0.0, 94.0, 0.0],
 	"Bridge_RingStreet": ["bridge_willow", 0.0, 0.0, 120.0, 0.0], "Bridge_Yard": ["bridge_turf", 0.0, 0.0, 100.0, 0.0],
 	"Crossing_Roofs": ["vine_bridge", -1.0, 2.2, 94.0, 0.0], "Plank_AB": ["plank_pale", -11.0, 2.2, 106.0, 90.0], "Plank_BC": ["plank_hurdle", -11.0, 2.2, 98.0, 90.0],
 	"RiverLanding_South": ["river_landing", 2.0, -0.1, 132.75, 0.0], "RiverLanding_Yard": ["river_landing", 2.0, -0.1, 91.75, 180.0],

@@ -2,68 +2,26 @@
 
 [ext_resource type="Script" path="res://scripts/world/shrine.gd" id="1_nin2s"]
 [ext_resource type="Resource" path="res://data/world/shrine.tres" id="2_m4ngi"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2w1ye"]
-albedo_color = Color(0.55, 0.53, 0.5, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_7mx01"]
-material = SubResource("StandardMaterial3D_2w1ye")
-size = Vector3(3.4, 0.3, 2.6)
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_shrine_gate.glb" id="shrine_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_shrine_base.glb" id="shrine_base"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jncjk"]
 size = Vector3(3.4, 0.3, 2.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eb11v"]
-albedo_color = Color(0.62, 0.22, 0.16, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_ag4o0"]
-material = SubResource("StandardMaterial3D_eb11v")
-size = Vector3(0.3, 2.8, 0.3)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_klu32"]
-size = Vector3(0.3, 2.8, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ha3la"]
-material = SubResource("StandardMaterial3D_eb11v")
 size = Vector3(0.3, 2.8, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_axgat"]
 size = Vector3(0.3, 2.8, 0.3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_l0lyi"]
-material = SubResource("StandardMaterial3D_eb11v")
-size = Vector3(4, 0.25, 0.4)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_6lqtx"]
 size = Vector3(4, 0.25, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bmwme"]
-material = SubResource("StandardMaterial3D_eb11v")
-size = Vector3(3.2, 0.18, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nyrqx"]
 size = Vector3(3.2, 0.18, 0.25)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8k1av"]
-material = SubResource("StandardMaterial3D_2w1ye")
-size = Vector3(0.9, 0.9, 0.7)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_prpqi"]
 size = Vector3(0.9, 0.9, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iov7a"]
-albedo_color = Color(1, 0.82, 0.45, 1)
-roughness = 0.9
-emission_enabled = true
-emission = Color(1, 0.82, 0.45, 1)
-emission_energy_multiplier = 2.5
-
-[sub_resource type="SphereMesh" id="SphereMesh_knk5t"]
-material = SubResource("StandardMaterial3D_iov7a")
-radius = 0.18
-height = 0.36
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_r6c2q"]
 height = 2.6
@@ -75,12 +33,13 @@ config = ExtResource("2_m4ngi")
 
 [node name="Greybox" type="Node3D" parent="." unique_id=643092685]
 
+[node name="Gate" parent="Greybox" instance=ExtResource("shrine_gate")]
+
+[node name="Base" parent="Greybox" instance=ExtResource("shrine_base")]
+
 [node name="Platform" type="StaticBody3D" parent="Greybox" unique_id=913843617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -1)
 collision_mask = 0
-
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/Platform" unique_id=1299909627]
-mesh = SubResource("BoxMesh_7mx01")
 
 [node name="Shape" type="CollisionShape3D" parent="Greybox/Platform" unique_id=1073072089]
 shape = SubResource("BoxShape3D_jncjk")
@@ -89,18 +48,12 @@ shape = SubResource("BoxShape3D_jncjk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.4, 0)
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/PostLeft" unique_id=1940177590]
-mesh = SubResource("BoxMesh_ag4o0")
-
 [node name="Shape" type="CollisionShape3D" parent="Greybox/PostLeft" unique_id=653290300]
 shape = SubResource("BoxShape3D_klu32")
 
 [node name="PostRight" type="StaticBody3D" parent="Greybox" unique_id=1122947720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.4, 0)
 collision_mask = 0
-
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/PostRight" unique_id=228054908]
-mesh = SubResource("BoxMesh_ha3la")
 
 [node name="Shape" type="CollisionShape3D" parent="Greybox/PostRight" unique_id=1602725950]
 shape = SubResource("BoxShape3D_axgat")
@@ -109,18 +62,12 @@ shape = SubResource("BoxShape3D_axgat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/TopBeam" unique_id=37607953]
-mesh = SubResource("BoxMesh_l0lyi")
-
 [node name="Shape" type="CollisionShape3D" parent="Greybox/TopBeam" unique_id=441404659]
 shape = SubResource("BoxShape3D_6lqtx")
 
 [node name="TieBeam" type="StaticBody3D" parent="Greybox" unique_id=262639150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 collision_mask = 0
-
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/TieBeam" unique_id=995446319]
-mesh = SubResource("BoxMesh_bmwme")
 
 [node name="Shape" type="CollisionShape3D" parent="Greybox/TieBeam" unique_id=285065289]
 shape = SubResource("BoxShape3D_nyrqx")
@@ -129,15 +76,14 @@ shape = SubResource("BoxShape3D_nyrqx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1.6)
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Greybox/Altar" unique_id=1424978547]
-mesh = SubResource("BoxMesh_8k1av")
-
 [node name="Shape" type="CollisionShape3D" parent="Greybox/Altar" unique_id=472809755]
 shape = SubResource("BoxShape3D_prpqi")
 
-[node name="Ember" type="MeshInstance3D" parent="Greybox" unique_id=456327175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.6)
-mesh = SubResource("SphereMesh_knk5t")
+[node name="Ember" type="OmniLight3D" parent="Greybox" unique_id=456327175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -1.35)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 1.4
+omni_range = 4.5
 
 [node name="InteractArea" type="Area3D" parent="." unique_id=836761367]
 collision_layer = 0

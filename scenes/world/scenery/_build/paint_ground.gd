@@ -22,7 +22,7 @@ const LEVELS := {
 const DOORS := {"house_small": [Vector2(0, 3.1)], "house_small_grass": [Vector2(0, 3.1)], "house_small_old": [Vector2(0, 3.1)], "house_small_side": [Vector2(3.6, 0)], "house_small_side_tall": [Vector2(3.6, 0)], "house_small_low": [Vector2(0, 3.1)], "house_small_tall": [Vector2(0, 3.1)],
 	"lean_to_4x3": [Vector2(-0.5, 2.1)], "lean_to_3x4": [Vector2(-0.5, 2.6)], "shed_low_3x2": [Vector2(-0.5, 1.6)], "river_house": [Vector2(0, 2.6)], "river_house_net": [Vector2(0, 2.6)], "river_house_reed": [Vector2(0, 2.6)],
 	"house_mid_corner": [Vector2(2.2, 3.6), Vector2(4.3, 1.65)], "house_mid_lean": [Vector2(-1.2, 3.6), Vector2(6.5, -0.6), Vector2(4.5, 2.0)], "house_mid_hood": [Vector2(1.25, 5.1)],
-	"house_long": [Vector2(3.1, -0.5), Vector2(-3.1, -0.5)], "storehouse": [Vector2(0, 2.8)], "workshop_flat_roof": [Vector2(0, 3.6)],
+	"house_long": [Vector2(3.1, -0.5), Vector2(-3.1, -0.5)], "storehouse": [Vector2(0, 2.8)], "workshop_flat_roof": [Vector2(3.6, 0)], "workshop_flat_roof_weaver": [Vector2(3.6, 0)], "workshop_flat_roof_basket": [Vector2(3.6, 0)], "workshop_flat_roof_wood": [Vector2(3.6, 0)], "workshop_flat_roof_potter": [Vector2(3.6, 0)],
 	"shack_lean": [Vector2(-0.5, 1.9)], "shack_tent": [Vector2(0, 2.4)], "shack_boards": [Vector2(0.6, 2.1)], "pit_house": [Vector2(0, 4.2)], "pit_house_patched": [Vector2(0, 3.9)],
 	"smokehouse": [Vector2(0, 2.7)], "butcher_shed": [Vector2(0, 3.2)]}
 ## Open porches whose model brings its own earth floor, 2 cm up: the ground covers it, so the two don't break through each other.

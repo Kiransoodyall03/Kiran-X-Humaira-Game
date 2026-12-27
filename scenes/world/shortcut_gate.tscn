@@ -2,28 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/world/shortcut_gate.gd" id="1_gd4eo"]
 [ext_resource type="Resource" path="res://data/world/shortcut_gate.tres" id="2_h4sto"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n86y6"]
-albedo_color = Color(0.55, 0.2, 0.15, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_dh5nv"]
-material = SubResource("StandardMaterial3D_n86y6")
-size = Vector3(6, 3, 0.5)
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_shortcut_panel.glb" id="shortcut_panel"]
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_shortcut_frame.glb" id="shortcut_frame"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1litq"]
 size = Vector3(6, 3, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5isaw"]
-albedo_color = Color(0.32, 0.33, 0.36, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_c4uea"]
-material = SubResource("StandardMaterial3D_5isaw")
-size = Vector3(7, 0.4, 0.8)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_iitwi"]
 size = Vector3(7, 0.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="post"]
+size = Vector3(0.5, 3, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_es8ig"]
 size = Vector3(6, 2.6, 7)
@@ -36,8 +25,10 @@ config = ExtResource("2_h4sto")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Panel" unique_id=1938317139]
-mesh = SubResource("BoxMesh_dh5nv")
+[node name="Mesh" type="Node3D" parent="Panel" unique_id=1938317139]
+
+[node name="Model" parent="Panel/Mesh" instance=ExtResource("shortcut_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Panel" unique_id=519206770]
 shape = SubResource("BoxShape3D_1litq")
@@ -46,11 +37,27 @@ shape = SubResource("BoxShape3D_1litq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="FrameTop" unique_id=339726675]
-mesh = SubResource("BoxMesh_c4uea")
+[node name="Mesh" type="Node3D" parent="FrameTop" unique_id=339726675]
+
+[node name="Model" parent="FrameTop/Mesh" instance=ExtResource("shortcut_frame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="FrameTop" unique_id=1774522183]
 shape = SubResource("BoxShape3D_iitwi")
+
+[node name="PostLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 1.5, 0.2)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostLeft"]
+shape = SubResource("post")
+
+[node name="PostRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.5, 0.2)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostRight"]
+shape = SubResource("post")
 
 [node name="InteractArea" type="Area3D" parent="." unique_id=1185822456]
 collision_layer = 0

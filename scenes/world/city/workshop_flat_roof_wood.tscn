@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_workshop_wood.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hqud"]
+size = Vector3(6, 1.1, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dg5hl"]
+size = Vector3(6, 1.1, 6)
+
+[node name="WorkshopFlatRoofWood" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="LowerShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_3hqud")
+
+[node name="UpperShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+shape = SubResource("BoxShape3D_dg5hl")

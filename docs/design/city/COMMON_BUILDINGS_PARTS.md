@@ -1,6 +1,6 @@
 # Common ring buildings: part measurements
 
-Build reference for [COMMON_BUILDINGS_DESIGN](COMMON_BUILDINGS_DESIGN.md), which explains the choices. **Not built.** The fixes from the review are already in these tables.
+Build reference for [COMMON_BUILDINGS_DESIGN](COMMON_BUILDINGS_DESIGN.md), which explains the choices. **Built** in changed form (27 December 2026): the scripts in `scenes/world/city/_build/` are the truth now, see [COMMON_RING_DRESSING](COMMON_RING_DRESSING.md). The fixes from the review are already in these tables.
 
 - Metres, Godot axes: x right, y up, **z towards the front**. Origin bottom centre. "r" values are radius.
 - **Timber** and **thatch** are the finished house's two sheets in `assets/env/city_house_small/`; the band names are theirs. **Goods** is one new small sheet for cloth, clay, basketwork, grain, meat, salt and iron.

@@ -23,7 +23,8 @@ void vertex() {
 }
 
 void fragment() {
-	float weave = 0.94 + 0.06 * sin(rest.y * 90.0) * sin((rest.x + rest.z) * 90.0) * (1.0 - smoothstep(2.0, 8.0, -VERTEX.z));
+	// Clay, moss, stone and wood use this material too, to be drawn at any distance: they never swing, so they get no weave.
+	float weave = 0.94 + 0.06 * sin(rest.y * 90.0) * sin((rest.x + rest.z) * 90.0) * smoothstep(0.0, 0.05, COLOR.a) * (1.0 - smoothstep(2.0, 8.0, -VERTEX.z));
 	ALBEDO = COLOR.rgb * weave * (1.0 - 0.4 * wetness);
 	ROUGHNESS = 0.9 - 0.25 * wetness;
 	SPECULAR = 0.2;

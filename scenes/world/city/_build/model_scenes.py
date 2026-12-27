@@ -35,7 +35,7 @@ def put(scene, model, out=None, name=None):
 def main():
     models = [os.path.basename(p)[3:-4] for p in glob.glob(CITY + "models/SM_*.glb")]
     for model in sorted(models):
-        base = next((b for b, start in VARIANTS.items() if model.startswith(start)), None)
+        base = next((b for b, start in VARIANTS.items() if model != b and model.startswith(start)), None)
         if base:
             kind = model[len(VARIANTS[base]):]
             put(base, model, "%s_%s" % (base, kind), "".join(w.title() for w in (base + "_" + kind).split("_")))

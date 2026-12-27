@@ -15,7 +15,7 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 | 2 Tighter streets | done; both city tests pass on it |
 | 3 Market corner | built, waiting for Kiran's look. Worst view 11.25 ms and 1,082 draw calls at 1080p on the RTX 3050 laptop (before this work: 11.91 ms, 880). Over the 8.5 ms planned, which was set from lower, older readings |
 | 4 The river | built, waiting for Kiran's look. Both bridges, the vine bridge, roof planks, ramps, landings, water gates and fence, four houses on posts, the boat well and the dyers' well, moving water. Worst view 11.8 ms and 1,306 draw calls (street bridge), over the 1,150 planned. Cutting shadow distance to 55 m saved 260 draw calls but no time, so draw calls are not what costs the time |
-| 5 The other boxes | |
+| 5 The other boxes | built, waiting for Kiran's look. Four trade workshops and the shared one, firing mound, closed gate, one-way gate, save shrine, old-giant well, stronghold and far rings. Worst view 12.0 ms and 1,663 draw calls (street bridge); 11.9 ms before the step |
 | 6 Overgrown and falling apart | |
 | 7 Movement | |
 | 8 People | |
@@ -38,6 +38,12 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 - Far-away plants cast no shadow. The river's leaves are duller than first built.
 - The market well's model still has the old mud ring: committed models are locked, so `pieces.py well_market` must be rerun after taking the lock.
 - She walks through the thin legs of the river ramps and most props beside the wells; the landings' legs are solid.
+- Step 5: the weathered shrine and the new one-way gate show in every level; the closed gate, the plain workshop and the new skyline also show in the Outer ring.
+- The gourd-tent and pot-tree wells stay plain until step 6: they are mostly vines and plants.
+- Goods on the workshop decks have no collision, so they never block the rooftop route. The firing mound glows faintly in three cracks. No drying rail: a bar on two posts reads as a shrine gate.
+- The distant city has 70 triangles left under its limit of 60,000. Its tree positions are copied by hand into `backdrop.py`: change them there when `place_common.gd` moves the "Outside" trees.
+- At her own height only the cloth on the weaver's loom is red. The shrine has a modelled fire and a small warm light. The one-way gate's door stays hanging once lifted, and its posts are solid.
+- Also invented: the jars on poles, the red sail, the tray post, the mask under the water, the goose on its pole, the gate's stone weights, and the exact shape of the stronghold and its banners.
 - Invented, not dug up: a well pole this early, yellow cloth, a bridge made of a living tree, straw caps over smoke holes, propped window flaps, pitch on house walls.
 
 The four studies below are the source for sizes. Where they differ from the street plan or the table above, the plan wins.

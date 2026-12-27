@@ -1,25 +1,19 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.3, 0.25, 0.2, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="r1"]
-material = SubResource("mat0")
-size = Vector3(1.6, 0.55, 1.6)
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_firing_mound.glb" id="model"]
 
 [sub_resource type="BoxShape3D" id="sr1"]
-size = Vector3(1.6, 0.55, 1.6)
+size = Vector3(1.2, 0.52, 1.2)
 
 [node name="FiringMound" type="StaticBody3D"]
 collision_mask = 0
 
-[node name="GreyboxMesh" type="Node3D" parent="."]
-
-[node name="Mound" type="MeshInstance3D" parent="GreyboxMesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
-mesh = SubResource("r1")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="MoundShape" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+shape = SubResource("sr1")
+
+[node name="MoundShapeTurned" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.26, 0)
 shape = SubResource("sr1")
