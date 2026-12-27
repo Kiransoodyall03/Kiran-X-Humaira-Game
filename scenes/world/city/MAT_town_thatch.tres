@@ -11,7 +11,6 @@ shader = ExtResource("1_441nh")
 shader_parameter/albedo_tex = ExtResource("2_xjghn")
 shader_parameter/normal_tex = ExtResource("3_jfcw6")
 shader_parameter/orm_tex = ExtResource("4_thu5m")
-shader_parameter/eave_shade = 0.0
 shader_parameter/wall_tint = 0.6
 shader_parameter/wall_box = Vector3(0, 0, 0)
 shader_parameter/moss_amount = 1.0

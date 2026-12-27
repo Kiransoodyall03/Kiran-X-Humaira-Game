@@ -1,4 +1,4 @@
-"""What pieces.py builds with: the houses' own parts (poles, boards, rope, thatch) and small wares with plain colours.
+"""What pieces.py and the river_*.py scripts build with: the houses' own parts (poles, boards, rope, thatch) and small wares with plain colours.
 Blender metres, Z up, front = -Y = Godot +Z, origin at the bottom centre. at(x, y, z) takes Godot axes (y up, z to the front)."""
 import math
 import os
@@ -36,6 +36,11 @@ def at(x, y, z):
 def tint(c, by=0.08):
     k = 1 + rng.uniform(-by, by)
     return tuple(min(1.0, q * k) for q in c)
+
+
+def mix(a, b, t):
+    t = min(1.0, max(0.0, t))
+    return tuple(p + (q - p) * t for p, q in zip(a, b))
 
 
 def lathe(name, base, rows, col, sides=12, lean=0.0):
@@ -298,3 +303,63 @@ def finish(name, out):
     print("PIECE %-26s %6d triangles  x %.2f..%.2f  y %.2f..%.2f  z %.2f..%.2f  %s" % (name, tris, lo[0], hi[0], lo[2], hi[2], -hi[1], -lo[1], bad[:3] or ""))
     parts.clear()
     return tris, bad
+
+
+def post(x, z, r, y0, y1, taper=.12, crook=.02):
+    """An upright pole at Godot x, z."""
+    pole("post", [at(x, y0, z), at(x + jit(crook), (y0 + y1) / 2, z + jit(crook)), at(x, y1, z)], r, 8, taper)
+
+
+def rail(a, b, r=.03, n=4, w=.012, sides=5):
+    pole("batten", wobble(at(*a), at(*b), n, w), r, sides)
+
+
+def lash_at(ropes, x, y, z, side):
+    """A rope cross; side = "x" on a wall facing the front or back, "z" on one facing left or right."""
+    lash(ropes, x if side == "x" else -z, y, "x" if side == "x" else "y", -z if side == "x" else x)
+
+
+def slab_board(x, z, wx, wz, y):
+    board("guard", x - wx / 2, x + wx / 2, -z - wz / 2, -z + wz / 2, y, y + .06, "x")
+
+
+def vine_wrapped_pole(a, b, r, taper=.3, n=6, w=.05):
+    pole("sweep", wobble(at(*a), at(*b), n, w), r, 9, taper)
+
+
+def kerb(half, top):
+    """A square well rim of split boards with corner posts, dark water inside."""
+    for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        post(sx * half, sz * half, .075, -.45, top + .18, .1, .01)
+    for k in range(3):
+        y0, y1 = -.1 + k * (top + .1) / 3, -.1 + (k + 1) * (top + .1) / 3 - .01
+        band = small.DOOR_BAND if k == 2 else None
+        y0 -= .35 if k == 0 else 0  # the ground is worn down round a well
+        for s in (1, -1):
+            f0, f1 = sorted((s * (half + .02), s * (half - .03)))
+            board("kerb", -half - .12, half + .12, f0, f1, y0, y1, "x", band=band if s < 0 else None)
+            shift(lambda: board("kerb", -half - .12, half + .12, -.025, .025, y0 + .02, y1 + .01, "x"), s * half, 0, 0, 1)
+    slab("water", -half + .04, half - .04, .30, .34, -half + .04, half - .04, WATER)
+
+
+def run(pieces, seed):
+    """Builds the pieces named on the command line, or all of `pieces`, into models/ (or the folder after "out=")."""
+    args = [a for a in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) if a != "lean"]
+    out = next((a[4:] for a in args if a.startswith("out=")), os.path.join(CITY, "models"))
+    wanted = [a for a in args if "=" not in a]
+    unknown = [w for w in wanted if w not in pieces]
+    if unknown:
+        sys.exit("no such piece: %s (have %s)" % (unknown, sorted(pieces)))
+    os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    broken = []
+    for i, name in enumerate(pieces):
+        if wanted and name not in wanted:
+            continue
+        parts.clear()
+        rng.seed(seed + i)
+        pieces[name]()
+        if finish(name, out)[1]:
+            broken.append(name)
+    if broken:
+        sys.exit("PIECES with open parts: %s" % broken)

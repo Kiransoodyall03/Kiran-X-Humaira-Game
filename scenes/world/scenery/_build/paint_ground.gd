@@ -20,7 +20,7 @@ const LEVELS := {
 }
 ## Where people step out, from the middle of each kind of house (x, z). The first one gets a path.
 const DOORS := {"house_small": [Vector2(0, 3.1)], "house_small_grass": [Vector2(0, 3.1)], "house_small_old": [Vector2(0, 3.1)], "house_small_side": [Vector2(3.6, 0)], "house_small_side_tall": [Vector2(3.6, 0)], "house_small_low": [Vector2(0, 3.1)], "house_small_tall": [Vector2(0, 3.1)],
-	"lean_to_4x3": [Vector2(-0.5, 2.1)], "lean_to_3x4": [Vector2(-0.5, 2.6)], "shed_low_3x2": [Vector2(-0.5, 1.6)], "river_house": [Vector2(0, 2.6)],
+	"lean_to_4x3": [Vector2(-0.5, 2.1)], "lean_to_3x4": [Vector2(-0.5, 2.6)], "shed_low_3x2": [Vector2(-0.5, 1.6)], "river_house": [Vector2(0, 2.6)], "river_house_net": [Vector2(0, 2.6)], "river_house_reed": [Vector2(0, 2.6)],
 	"house_mid_corner": [Vector2(2.2, 3.6), Vector2(4.3, 1.65)], "house_mid_lean": [Vector2(-1.2, 3.6), Vector2(6.5, -0.6), Vector2(4.5, 2.0)], "house_mid_hood": [Vector2(1.25, 5.1)],
 	"house_long": [Vector2(3.1, -0.5), Vector2(-3.1, -0.5)], "storehouse": [Vector2(0, 2.8)], "workshop_flat_roof": [Vector2(0, 3.6)],
 	"shack_lean": [Vector2(-0.5, 1.9)], "shack_tent": [Vector2(0, 2.4)], "shack_boards": [Vector2(0.6, 2.1)], "pit_house": [Vector2(0, 4.2)], "pit_house_patched": [Vector2(0, 3.9)],
@@ -118,7 +118,7 @@ func _run() -> void:
 			_path([_flat(door), _flat(door)], 0.7, 0.9, 0.9, 0.0)
 			if i == 0:
 				paths += _way(map, door, loops, 0.25, 0.7, 0.8, 0.12)
-		if (body.name as String).contains("Gate") or body.scene_file_path.contains("market_stall"): # where the crowd goes
+		if ((body.name as String).contains("Gate") and not (body.name as String).contains("WaterGate")) or body.scene_file_path.contains("market_stall"): # where the crowd goes
 			paths += _way(map, at.global_transform * Vector3(0, 0, 3.0), loops, 1.1, 1.8, 1.0, 0.24)
 	for body: Node in bodies:
 		if (body.name as String).begins_with("Floor_RiverBed") or (body.name as String).begins_with("Floor_DitchBed"):
@@ -229,6 +229,7 @@ func _build_floors(level: String, ground: Shape) -> bool:
 		var foot: Vector2 = _flat(ramp.position)
 		flat.append(Rect2(foot, Vector2.ZERO).expand(_flat(ramp.transform * Vector3(0, 0, -6))).grow_individual(1, 0, 1, 0))
 	flat.append(Rect2(_flat(west.transform.affine_inverse() * (gp.get_node("Markers/LowBed") as Node3D).position), Vector2.ZERO))
+	flat.append(Rect2(-3.0, 97.8, 6.0, 4.4)) # headroom under the earth bridge
 	if error == OK:
 		error = ground.build_bed(west.get_node("Floor_RiverBed") as StaticBody3D, west.transform, rows, BED_HALF, flat, mat, out + "river_bed")
 	for label: String in ["East", "West"]:

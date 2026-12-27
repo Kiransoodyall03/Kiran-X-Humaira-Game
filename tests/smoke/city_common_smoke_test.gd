@@ -34,6 +34,9 @@ const MID_HOUSES: Dictionary[String, Vector3] = {
 	"res://scenes/world/city/house_mid_hood.tscn": Vector3(7.0, 2.6, 6.0),
 }
 const MID_HOUSE_COPIES: int = 7
+const Roots: GDScript = preload("res://scripts/world/roots.gd")
+const Homes: GDScript = preload("res://scenes/world/scenery/_build/homes.gd")
+const Layout: GDScript = preload("res://scenes/world/city/_build/layout_common.gd")
 const NavmeshBuilder: GDScript = preload("res://scripts/levels/rebuild_zone01_navmesh.gd")
 
 var _title: String = "CITY COMMON"
@@ -90,6 +93,8 @@ func _run() -> void:
 	await _walk_route("river", ["Arrival", "LowStart", "LowBed", "LowEnd", "MiddleGate"])
 	_expect(_camera_far >= 0.9 * _camera_seen, "the camera has room on the walked routes (2.5 m or more on %.0f%%)" % (100.0 * _camera_far / _camera_seen))
 	await _test_open_shortcut()
+	await _test_roots(level.get_node("CityCommon_Scenery"))
+	_test_homes(level.get_node("CityCommon_Scenery/Homes"))
 	_finish()
 
 
@@ -132,7 +137,7 @@ func _test_house(kind: String, house: Node, walls: Vector3) -> void:
 		var mat: ShaderMaterial = mesh.surface_get_material(i) as ShaderMaterial
 		var textured: bool = mat != null
 		for t: String in ["albedo_tex", "normal_tex", "orm_tex"]:
-			textured = textured and mat.get_shader_parameter(t) is Texture2D
+			textured = textured and mat.get_shader_parameter(t) is Texture
 		var lods: int = (RenderingServer.mesh_get_surface(mesh.get_rid(), i).get("lods", []) as Array).size()
 		_expect(textured and lods >= 1, "%s surface %d uses a textured shared material and has LODs (%d)" % [kind, i, lods])
 
@@ -247,6 +252,69 @@ func _test_ground(scenery: Node) -> void:
 				floating.append(piece.name)
 	_expect(pieces > 2000 and floating.is_empty(), "everything on the ground touches it (%d of %d don't: %s)" % [floating.size(), pieces, floating.slice(0, 4)])
 	_expect(indoors.is_empty(), "nothing grows or lies inside a house (%d do: %s)" % [indoors.size(), indoors.slice(0, 4)])
+
+
+## No plant hangs in the air: every root of it, not just its middle, reaches a surface you can see.
+func _test_roots(scenery: Node3D) -> void:
+	Roots.call("add_surfaces", _gp, root)
+	Roots.call("add_surfaces", scenery.get_node("land_around_0"), root)
+	await physics_frame
+	await physics_frame
+	var hanging: Array[String] = []
+	var plants: int = 0
+	for plant: Node3D in scenery.find_children("*", "Node3D", true, false):
+		if plant.scene_file_path.get_base_dir() != "res://scenes/world/scenery" or plant.name == "land_around_0":
+			continue
+		plants += 1
+		for gap: float in Roots.call("gaps", plant, plant.global_transform, root.world_3d.direct_space_state) as PackedFloat32Array:
+			if gap > Roots.HANGS:
+				hanging.append("%s/%s %.2f m" % [plant.get_parent().name, plant.name, gap])
+				break
+	_expect(plants > 1000 and hanging.is_empty(), "no plant hangs in the air (%d of %d do: %s)" % [hanging.size(), plants, hanging.slice(0, 5)])
+
+
+## Every building wears its wood look, and what households hung on or laid on it touches it. After _test_roots: it needs its surfaces.
+func _test_homes(homes: Node3D) -> void:
+	for path: String in ["res://assets/env/city_house_small/MAT_city_timber.tres", "res://assets/env/city_house_mid/MAT_city_mid_timber.tres", "res://scenes/world/city/MAT_town_timber.tres"]:
+		var timber := load(path) as ShaderMaterial
+		var its_map := timber.get_shader_parameter("look_map") as Texture2D
+		var sheets := timber.get_shader_parameter("albedo_tex") as TextureLayered
+		_expect(its_map != null and its_map.resource_path == "res://scenes/world/city/look_map.res" and sheets != null and sheets.get_layers() == 8, "%s has the look map and eight sheets" % path.get_file())
+	var looks: Image = (load("res://scenes/world/city/look_map.res") as Texture2D).get_image()
+	var wrong: Array[String] = []
+	for kind: String in Layout.LOOKS:
+		for side: String in Layout.LOOKS[kind]:
+			var digits: String = Layout.LOOKS[kind][side]
+			for i: int in digits.length():
+				var label: String = "%s_%s_%02d" % [side[0], kind.to_pascal_case(), i]
+				var body := _gp.get_node_or_null("Blockers/Wedge%s/Buildings/%s" % [side, label]) as Node3D
+				if body == null or roundi(looks.get_pixel(roundi((body.global_position.x + 90.0) * 2.0), roundi((body.global_position.z - 70.0) * 2.0)).r * 255.0) != int(digits[i]) + 1:
+					wrong.append(label)
+	_expect(wrong.is_empty(), "every building has the wood look its table gives it (not: %s)" % [wrong])
+	var wanted: int = 0
+	for home: Array in Homes.HOMES.values():
+		wanted += (home[1] as Array).size() + (home[2] as Array).size() + (home[3] as Array).size()
+	var loose: Array[String] = []
+	for piece: Node3D in homes.get_children():
+		var on_roof: bool = String(piece.name).begins_with("dress_roof")
+		var spots: Array[Vector3] = [Vector3(0.0, 0.0, 0.3)] # beside a wall: its foot is on the ground
+		if String(piece.name).begins_with("dress_ridge"):
+			spots = [Vector3(-0.5, 1, 0), Vector3(0.5, 1, 0)]
+		elif on_roof:
+			spots = [Vector3(-0.8, 1, -0.5), Vector3(0.8, 1, -0.5), Vector3(-0.8, 1, 0.5), Vector3(0.8, 1, 0.5)]
+			var box: AABB = (piece.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh.get_aabb()
+			for x: float in [box.position.x + 0.1, box.end.x - 0.1]: # and its corners in no other roof
+				spots.append(Vector3(x, 1, box.position.z + 0.1))
+				spots.append(Vector3(x, 1, box.end.z - 0.1))
+		for i: int in spots.size():
+			var p: Vector3 = piece.global_transform * spots[i]
+			var ray := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 0.9, p + Vector3.DOWN * 3.0, Roots.LAYER)
+			var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+			var over: float = 9.0 if hit.is_empty() else p.y - (hit["position"] as Vector3).y
+			if over < -0.15 or (over > 0.15 and i < 4): # a corner may stick out over the eave
+				loose.append("%s %.2f m" % [piece.name, over])
+				break
+	_expect(homes.get_child_count() == wanted and loose.is_empty(), "what households added to their houses touches them (%d of %d pieces; not: %d %s)" % [homes.get_child_count(), wanted, loose.size(), loose.slice(0, 8)])
 
 
 ## Nothing stands so close to the leaning bank under the middle wall that she would jam between the two: she is 0.7 m wide.

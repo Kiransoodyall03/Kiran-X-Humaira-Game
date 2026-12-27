@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_bridge_willow.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="deck"]
+size = Vector3(6, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="trunk"]
+size = Vector3(11, 1.1, 0.7)
+
+[sub_resource type="BoxShape3D" id="railwest"]
+size = Vector3(2.25, 1.25, 0.12)
+
+[sub_resource type="BoxShape3D" id="raileast"]
+size = Vector3(2.15, 1.25, 0.12)
+
+[sub_resource type="BoxShape3D" id="roots"]
+size = Vector3(0.7, 1.4, 1.7)
+
+[node name="BridgeWillow" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="DeckShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("deck")
+
+[node name="Trunk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.22, 2.65)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Trunk"]
+shape = SubResource("trunk")
+
+[node name="RailWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.875, 0.325, -2.06)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RailWest"]
+shape = SubResource("railwest")
+
+[node name="RailEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.925, 0.325, -2.06)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RailEast"]
+shape = SubResource("raileast")
+
+[node name="Roots" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.6, 2.85)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Roots"]
+shape = SubResource("roots")

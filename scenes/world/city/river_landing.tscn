@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_river_landing.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="deck"]
+size = Vector3(2, 0.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="leg"]
+size = Vector3(0.2, 2.5, 0.2)
+
+[node name="RiverLanding" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="DeckShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("deck")
+
+[node name="LegA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, -1.35, -0.67)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LegA"]
+shape = SubResource("leg")
+
+[node name="LegB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, -1.35, -0.67)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LegB"]
+shape = SubResource("leg")
+
+[node name="LegC" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, -1.35, 0.67)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LegC"]
+shape = SubResource("leg")
+
+[node name="LegD" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, -1.35, 0.67)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LegD"]
+shape = SubResource("leg")
+
+[node name="Mooring" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, -1.35, 0.87)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Mooring"]
+shape = SubResource("leg")

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Puts the Common ring's buildings, sheds, wells and loose things where this table says (docs/design/city/COMMON_RING_DRESSING.md).
 ## It replaces everything under Blockers/Wedge*/Buildings except KEEP, moves the fenced plots and adds the guards' way back.
-## Gates, fences, markers, roofs of the high route, bridges and stealth spots are not its business. Run build_common.sh, not only this.
+## It also puts in the river crossings and water gates (same names). Other gates, fences, markers, workshops and stealth spots are not its business. Run build_common.sh, not only this.
 ## godot --headless --path . --script res://scenes/world/city/_build/layout_common.gd
 
 const LEVEL := "res://scenes/levels/city_common/CityCommon_Gameplay.tscn"
@@ -28,11 +28,34 @@ const PIECES := {
 	"market_stall_meat": {"East": [[7.1, 146.4, 0]]}, "market_stall_food": {"East": [[13.3, 139.4, 180]]}, "market_stall_baskets": {"East": [[13.3, 144.4, 180]]}, "market_stall_tools": {"East": [[7, 151.2, 0]]},
 	"market_tower": {"East": [[0.5, 116, 0]]},
 	"pot_tree": {"West": [[24.9, 98, 0]]},
-	"river_house": {"West": [[-3.5, 127.8, -90], [-3.5, 134, -90], [-3.6, 145.8, -90], [3.5, 155.2, 90]]},
+	"river_house": {"West": [[-3.5, 127.8, -90]]}, "river_house_net": {"West": [[-3.5, 134, -90], [3.5, 155.2, 90]]}, "river_house_reed": {"West": [[-3.6, 145.8, -90]]},
 	"shed_low_3x2": {"East": [[23.2, 144, 155], [-0.5, 107.8, -180], [17.4, 106.6, 90], [13.1, 147.7, -89], [24.1, 156.8, 3], [-21.6, 158, -117], [35.6, 146.5, -90], [-4.7, 93.2, -90], [-16.1, 93, 178], [12.2, 114.9, 2], [-6.1, 144.1, 179], [-21.5, 114.1, 126], [-4.7, 124.3, 179], [22.5, 97.8, 89], [23.3, 124.4, 178], [-9.3, 144, 174], [-32.8, 137.8, -89], [-8, 113.9, 0], [-33.2, 157.3, 5], [6.1, 155.6, 91]], "West": [[15.3, 115.3, -3], [24.6, 115.3, 2], [-21.4, 148.9, 176], [-15.2, 93.6, -90], [21.3, 146.5, 90], [35.9, 157.4, 3], [34, 145.5, 6], [-14.4, 157.2, 2], [20.4, 111.1, 7], [-27.6, 116.2, -13], [-25.5, 125.6, -163], [-25.9, 131.8, -75], [-19.7, 127, 109], [-30.6, 128.6, 89], [27.1, 134.1, -47], [-29.6, 149, 92]]},
 	"storehouse": {"East": [[-1, 95, 0], [-1, 103, 0], [-1, 111, 0], [-17.7, 97.2, 29], [-5.6, 135.8, -177], [-29.1, 137, 180], [-21.2, 137.3, -3], [2.2, 125.8, -86], [-23.6, 144.7, 176], [-28.8, 144.8, 179], [-34, 144.8, -179], [-25.4, 151.7, 177], [-35.9, 152, 179]], "West": [[11.1, 146.3, -146], [-20.6, 113.4, 28], [40.5, 152, -152]]},
 	"well_market": {"East": [[7.2, 111.9, 180]]},
-	"well_plain": {"East": [[-14.3, 102.2, 0], [-16.9, 146.5, 0]], "West": [[6.6, 141, 0], [-17, 119, 0], [23.5, 97.5, 0]]},
+	"well_plain": {"East": [[-14.3, 102.2, 0], [-16.9, 146.5, 0]], "West": [[23.5, 97.5, 0]]},
+	"well_boat": {"West": [[6.6, 141, 50]]}, "well_dyers": {"West": [[-17, 119, 0]]},
+}
+## Which of the eight looks of wood_looks.py each building of PIECES wears, in the same order: 0 brown, 1 silver, 2 pitch,
+## 3 mended, 4 smoked, 5 mossy, 6 daubed, 7 lichen. No two within 9 m share one.
+const LOOKS := {
+	"house_long": {"East": "23614"},
+	"house_mid_corner": {"East": "303"},
+	"house_mid_hood": {"East": "00", "West": "2"},
+	"house_mid_lean": {"East": "0"},
+	"house_small": {"East": "66", "West": "6"},
+	"house_small_grass": {"East": "4531", "West": "33"},
+	"house_small_low": {"East": "66", "West": "3"},
+	"house_small_old": {"East": "551", "West": "175"},
+	"house_small_side": {"East": "366", "West": "7020262666"},
+	"house_small_side_tall": {"East": "16", "West": "35336"},
+	"house_small_tall": {"East": "4", "West": "36"},
+	"lean_to_3x4": {"East": "217425122", "West": "5151554707750250"},
+	"lean_to_4x3": {"East": "4217147525240", "West": "241545107111"},
+	"river_house": {"West": "2"},
+	"river_house_net": {"West": "11"},
+	"river_house_reed": {"West": "2"},
+	"shed_low_3x2": {"East": "74450405700550254741", "West": "7551074717071412"},
+	"storehouse": {"East": "3201772303170", "West": "232"},
 }
 ## Over the streets, looks only (place_common.gd hangs them): [model, wedge, u, height, r, turn, size]. Nothing lower than 3.3 m where people walk.
 const OVERHEAD := [
@@ -45,7 +68,18 @@ const MESS := [
 	["baskets", "East", 2.0, 116.4, 90], ["jars", "East", -0.4, 117.6, 0], ["baskets", "East", 4.4, 127.6, 0], ["jars", "East", 1.9, 110.2, 90], ["poles", "East", 1.7, 104.2, 90],
 ]
 ## Hearths that burn: [wedge, u, height, r, size]; size 0.1 = 9 m of smoke.
-const SMOKE := [["East", 3.4, 4.6, 129.5, 0.10], ["East", 16.7, 4.6, 156.6, 0.12], ["East", 14.8, 5.3, 111.0, 0.13], ["East", 26.9, 5.3, 128.5, 0.12]]
+const SMOKE := [["East", 3.4, 4.6, 129.5, 0.10], ["East", 16.7, 4.6, 156.6, 0.12], ["East", 14.8, 5.3, 111.0, 0.13], ["East", 26.9, 5.3, 128.5, 0.12],
+	["East", 16.6, 5.25, 134.7, 0.10], ["East", -7.5, 5.9, 128.5, 0.10], ["East", -9.2, 5.25, 146.2, 0.10], ["West", 18.0, 5.9, 129.5, 0.10], ["West", 10.4, 5.25, 128.5, 0.10], ["West", -24.8, 5.73, 156.7, 0.10], ["West", -11.5, 5.25, 126.3, 0.10]]
+## Everything that crosses the river or closes it, under NavSource/WedgeWest (walked on) or Blockers/WedgeWest:
+## name -> [scene, u, height, r, turn]. The names stay: markers, ground and tests know them.
+const CROSSINGS := {
+	"Bridge_RingStreet": ["bridge_willow", 0.0, 0.0, 120.0, 0.0], "Bridge_Yard": ["bridge_turf", 0.0, 0.0, 100.0, 0.0],
+	"Crossing_Roofs": ["vine_bridge", -1.0, 2.2, 94.0, 0.0], "Plank_AB": ["plank_pale", -11.0, 2.2, 106.0, 90.0], "Plank_BC": ["plank_hurdle", -11.0, 2.2, 98.0, 90.0],
+	"RiverLanding_South": ["river_landing", 2.0, -0.1, 132.75, 0.0], "RiverLanding_Yard": ["river_landing", 2.0, -0.1, 91.75, 180.0],
+}
+const RIVER_GATES := {
+	"W_WaterGate_90": ["water_gate", 0.0, 0.0, 90.0, 0.0], "W_WaterGate_160": ["water_gate", 0.0, 0.0, 160.0, 180.0], "W_RiverFence": ["river_fence", 0.0, 0.0, 114.0, 0.0],
+}
 const PLOTS := {"Plot_Hemp": ["East", 27.8, 112.4, 2.0], "Plot_East": ["East", 17.6, 102.7, 2.0], "Plot_Millet": ["West", -32.8, 140.1, 176.0], "Plot_West": ["West", 28.9, 141.7, -172.0]}
 ## The ring street's last leg used to be a straight line back across ground that has houses now. paint_ground.gd skips these.
 const WAY_BACK := [["West", 20.0, 120.0], ["East", -14.0, 120.0], ["East", 10.0, 121.0]]
@@ -60,7 +94,26 @@ func _initialize() -> void:
 			if not KEEP.has(String(old.name)):
 				old.get_parent().remove_child(old)
 				old.free()
+	for i: int in 7: # the old roof crossing, one plank at a time
+		var plank: Node = gp.get_node_or_null("NavSource/WedgeWest/Plank_River_%d" % i)
+		if plank:
+			plank.free()
+	_replace(gp, gp.get_node("NavSource/WedgeWest"), CROSSINGS)
+	_replace(gp, gp.get_node("Blockers/WedgeWest"), RIVER_GATES)
+	var water := PlaneMesh.new()
+	water.size = Vector2(6.8, 70.0) # on into the banks, which have crumbled
+	water.material = load("res://scenes/world/city/MAT_river_water.tres")
+	(gp.get_node("RiverWater") as MeshInstance3D).mesh = water
+	(gp.get_node("RiverWater") as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for piece: String in LOOKS:
+		for side: String in PIECES[piece]:
+			if (LOOKS[piece].get(side, "") as String).length() != (PIECES[piece][side] as Array).size():
+				push_error("LOOKS needs one digit for every %s in %s" % [piece, side])
+				gp.free()
+				quit(1)
+				return
 	var count := 0
+	var looks := Image.create(360, 240, false, Image.FORMAT_R8) # two pixels a metre from world x -90, z 70: 0 = no building, else look + 1
 	for piece: String in PIECES:
 		var scene := load("res://scenes/world/city/%s.tscn" % piece) as PackedScene
 		for side: String in PIECES[piece]:
@@ -73,6 +126,9 @@ func _initialize() -> void:
 				into.add_child(body)
 				body.owner = gp
 				count += 1
+				if LOOKS.has(piece):
+					var spot: Vector3 = _wedge(side) * body.position
+					looks.set_pixel(roundi((spot.x + 90.0) * 2.0), roundi((spot.z - 70.0) * 2.0), Color8(int((LOOKS[piece][side] as String)[i]) + 1, 0, 0))
 	var plots: Array[Node] = gp.get_node("Blockers/Plots").get_children()
 	for i: int in plots.size():
 		var label: String = PLOTS.keys()[i]
@@ -90,7 +146,7 @@ func _initialize() -> void:
 		street.add_child(point)
 		point.owner = gp
 	var packed := PackedScene.new()
-	var ok: bool = errors.errors == 0 and packed.pack(gp) == OK and ResourceSaver.save(packed, LEVEL) == OK
+	var ok: bool = errors.errors == 0 and packed.pack(gp) == OK and ResourceSaver.save(ImageTexture.create_from_image(looks), "res://scenes/world/city/look_map.res") == OK and ResourceSaver.save(packed, LEVEL) == OK
 	print("LAYOUT %s: %d pieces" % ["wrote" if ok else "FAILED, nothing written: " + errors.first_error, count])
 	gp.free()
 	quit(0 if ok else 1)
@@ -98,3 +154,19 @@ func _initialize() -> void:
 
 func _wedge(side: String) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, deg_to_rad(15.0 if side == "East" else -15.0)), Vector3.ZERO)
+
+
+func _replace(gp: Node3D, into: Node, table: Dictionary) -> void:
+	for label: String in table:
+		var old: Node = into.get_node_or_null(label)
+		var place: int = old.get_index() if old else -1
+		if old:
+			into.remove_child(old)
+			old.free()
+		var at: Array = table[label]
+		var piece := (load("res://scenes/world/city/%s.tscn" % at[0]) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+		piece.name = label
+		piece.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(at[4] as float)), Vector3(at[1], at[2], at[3]))
+		into.add_child(piece)
+		into.move_child(piece, place)
+		piece.owner = gp

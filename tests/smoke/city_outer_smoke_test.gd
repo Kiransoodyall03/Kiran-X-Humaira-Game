@@ -53,6 +53,7 @@ func _run() -> void:
 	await _walk_route("hides", HIDES, "the pit-house lane")
 	await _walk_route("river", ["RiverBed", "RiverUp", "MarketWaterGate"], "the market's water gate")
 	await _test_shortcut_opens(long_way)
+	await _test_roots(level.get_node("CityOuter_Scenery"))
 	_finish()
 
 

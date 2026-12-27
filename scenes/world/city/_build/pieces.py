@@ -11,23 +11,6 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *  # noqa: E402,F403
 
-OUT = os.path.join(CITY, "models")
-WANTED = [a for a in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) if a != "lean"]
-
-
-def post(x, z, r, y0, y1, taper=.12, crook=.02):
-    """An upright pole at Godot x, z."""
-    pole("post", [at(x, y0, z), at(x + jit(crook), (y0 + y1) / 2, z + jit(crook)), at(x, y1, z)], r, 8, taper)
-
-
-def rail(a, b, r=.03, n=4, w=.012, sides=5):
-    pole("batten", wobble(at(*a), at(*b), n, w), r, sides)
-
-
-def lash_at(ropes, x, y, z, side):
-    """A rope cross; side = "x" on a wall facing the front or back, "z" on one facing left or right."""
-    lash(ropes, x if side == "x" else -z, y, "x" if side == "x" else "y", -z if side == "x" else x)
-
 
 # --- market
 
@@ -88,10 +71,6 @@ def storehouse():
             pole("verge", wobble(at(sx * 2.90, 3.28, sz * 2.40), at(sx * .04, 5.60, sz * 2.76), 4, .01), .045, 6)
     pad(2.5, 2.0)
     tuft_row([((s * 3.2, rng.uniform(-2.4, 2.4), 3.58), (s, 0)) for s in (1, -1) for _ in range(10)])
-
-
-def slab_board(x, z, wx, wz, y):
-    board("guard", x - wx / 2, x + wx / 2, -z - wz / 2, -z + wz / 2, y, y + .06, "x")
 
 
 def house_long():
@@ -418,10 +397,6 @@ def g_mend(c):
     slab("trough", .72, .90, .5, .58, c - .1, c + .35, (.36, .25, .16))
 
 
-def vine_wrapped_pole(a, b, r, taper=.3, n=6, w=.05):
-    pole("sweep", wobble(at(*a), at(*b), n, w), r, 9, taper)
-
-
 def well_market():
     """The nodding pole: a long pole on a forked post, a boulder on its low end, its tip above the well at the middle."""
     kerb(.62, .72)
@@ -447,30 +422,6 @@ def well_market():
         f = 2.2 + .22 * k
         w = rng.uniform(.24, .40)
         jar(at(math.cos(f) * (1.45 + .05 * k), 0, math.sin(f) * (1.45 + .05 * k)), w, w * 1.25)
-
-
-def kerb(half, top):
-    """A square well rim of split boards with corner posts, dark water inside."""
-    for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-        post(sx * half, sz * half, .075, -.1, top + .18, .1, .01)
-    for k in range(3):
-        y0, y1 = -.1 + k * (top + .1) / 3, -.1 + (k + 1) * (top + .1) / 3 - .01
-        band = small.DOOR_BAND if k == 2 else None
-        for s in (1, -1):
-            f0, f1 = sorted((s * (half + .02), s * (half - .03)))
-            board("kerb", -half - .12, half + .12, f0, f1, y0, y1, "x", band=band if s < 0 else None)
-            shift(lambda: board("kerb", -half - .12, half + .12, -.025, .025, y0 + .02, y1 + .01, "x"), s * half, 0, 0, 1)
-    slab("water", -half + .04, half - .04, .30, .34, -half + .04, half - .04, WATER)
-    p = Part("earth", TI)
-    n = 14
-    inner = [p.v(math.cos(TAU * k / n) * half * 1.35, math.sin(TAU * k / n) * half * 1.35, .06) for k in range(n)]
-    outer = [p.v(math.cos(TAU * k / n) * (half + 1.0 + jit(.12)), math.sin(TAU * k / n) * (half + 1.0 + jit(.12)), -.03) for k in range(n)]
-    low = [p.v(p.verts[i].x, p.verts[i].y, -.12) for i in outer]
-    low2 = [p.v(p.verts[i].x, p.verts[i].y, -.12) for i in inner]
-    for k in range(n):
-        j = (k + 1) % n
-        for a, b, v in ((inner, outer, (0, .33)), (outer, low, (.33, .3)), (low, low2, (.3, 0)), (low2, inner, (0, .05))):
-            p.faces.append(((a[k], a[j], b[j], b[k]), ((k * .5, band_v("earth", v[0])), (k * .5 + .5, band_v("earth", v[0])), (k * .5 + .5, band_v("earth", v[1])), (k * .5, band_v("earth", v[1])))))
 
 
 def lean_to(w, d, back, front, kind):
@@ -730,23 +681,5 @@ PIECES = {
 }
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    unknown = [w for w in WANTED if w not in PIECES]
-    if unknown:
-        sys.exit("no such piece: %s (have %s)" % (unknown, sorted(PIECES)))
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    broken = []
-    for i, name in enumerate(PIECES):
-        if WANTED and name not in WANTED:
-            continue
-        parts.clear()
-        rng.seed(2700 + i)
-        PIECES[name]()
-        if finish(name, OUT)[1]:
-            broken.append(name)
-    if broken:
-        sys.exit("PIECES with open parts: %s" % broken)
-
-
-main()
+if __name__ == "__main__":
+    run(PIECES, 2700)

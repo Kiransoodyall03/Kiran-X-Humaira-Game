@@ -148,9 +148,11 @@ V runs down the course. Darken V 0.00-0.15 m of each field band by 25%: that end
 - Each course, board and pole gets a random U offset. End discs snap to 0.25 m.
 
 ## 7. Shader and variation
-Create `shaders/city_surface.gdshader`. `MAT_city_thatch.tres` and `MAT_city_timber.tres` both use it. This code compiled in 4.7.2, and 40 copies of the prototype drew in 3 draw calls on the RTX 3050. Textures, shadows and frame time were not part of that test.
+**Changed 27 December 2026:** `MAT_city_timber.tres` now uses [city_timber.gdshader](../../../shaders/city_timber.gdshader) with eight wood looks (`T_wood_looks.png`, see [CITY](../../CITY.md)); only the thatch and reed still use `city_surface.gdshader`.
 
-The code is in [city_surface.gdshader](../../../shaders/city_surface.gdshader). Per material: thatch has `eave_shade` 0 and `moss_amount` 0.8; timber has `eave_shade` 0.35, `moss_amount` 0 and `board_bands` 6, which swaps the six wall-board bands per house so the grey boards land in different places.
+The first version: one shader, `shaders/city_surface.gdshader`, for both materials. This code compiled in 4.7.2, and 40 copies of the prototype drew in 3 draw calls on the RTX 3050. Textures, shadows and frame time were not part of that test.
+
+The code is in [city_surface.gdshader](../../../shaders/city_surface.gdshader). Thatch has `moss_amount` 0.8. Timber has `eave_shade` 0.35 and `board_bands` 6, which swaps the six wall-board bands per house so the grey boards land in different places.
 
 - **Each house differs** in brightness, greyness, moss and texture position, all from its world position. No placed copy needs editing. Older (greyer) houses also get more moss.
 - Moss favours world north-west, taking -Z as north. The city's roofs face roughly ±X, so a due-north direction would barely touch them.

@@ -14,12 +14,17 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 | 1 Three lights | done; **L** switches them |
 | 2 Tighter streets | done; both city tests pass on it |
 | 3 Market corner | built, waiting for Kiran's look. Worst view 11.25 ms and 1,082 draw calls at 1080p on the RTX 3050 laptop (before this work: 11.91 ms, 880). Over the 8.5 ms planned, which was set from lower, older readings |
-| 4 The river | |
+| 4 The river | built, waiting for Kiran's look. Both bridges, the vine bridge, roof planks, ramps, landings, water gates and fence, four houses on posts, the boat well and the dyers' well, moving water. Worst view 11.8 ms and 1,306 draw calls (street bridge), over the 1,150 planned. Cutting shadow distance to 55 m saved 260 draw calls but no time, so draw calls are not what costs the time |
 | 5 The other boxes | |
 | 6 Overgrown and falling apart | |
 | 7 Movement | |
 | 8 People | |
 | 9 Finish | |
+
+- **Between steps 4 and 5, asked for by Kiran (27 December 2026): floating plants, wood and homes.**
+  - Every plant is now planted by its roots on the surface you see, not only by its middle (`scripts/world/roots.gd`). Both city tests check every root.
+  - The timber has eight looks: brown, silver, pitch, mended, smoked, mossy, daubed, lichen. `wood_looks.py` paints them; `LOOKS` in `layout_common.gd` says which building wears which. Reed walls have four tints, chosen by where the house stands.
+  - 212 household pieces (`dress_*.py`) make homes of 57 houses and mark the storehouses: `homes.gd` says who lives where. They replace the old roof weeds. Looks only, no collision.
 
 ## Choices made without asking
 - She can run over nearly all the roofs: in a town this tight they join up. The shut gate stays shut.
@@ -29,7 +34,11 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 - The three kinds of shed got their models with the market instead of in step 5: grey boxes spoiled every view.
 - Three tiny gaps she could fall into got a crate that fills them, a fourth got firewood steps (W 33.4, 127.2).
 - Small wares are not drawn beyond 40 m and cast no shadow.
-- Invented, not dug up: a well pole this early, yellow cloth, a bridge made of a living tree.
+- The river wells have no mud ring and the dyers' well no red stain: both looked like stiff slabs, and the painted ground is already worn there.
+- Far-away plants cast no shadow. The river's leaves are duller than first built.
+- The market well's model still has the old mud ring: committed models are locked, so `pieces.py well_market` must be rerun after taking the lock.
+- She walks through the thin legs of the river ramps and most props beside the wells; the landings' legs are solid.
+- Invented, not dug up: a well pole this early, yellow cloth, a bridge made of a living tree, straw caps over smoke holes, propped window flaps, pitch on house walls.
 
 The four studies below are the source for sizes. Where they differ from the street plan or the table above, the plan wins.
 
@@ -272,7 +281,7 @@ All paths are under `D:/Bleach-Inspired Game/`. "Est." marks estimates; the rest
 |---|---|---|
 |Homes, lean-tos, sheds, wells, solid clutter|`scenes/levels/city_common/CityCommon_Gameplay.tscn`, `Blockers/Wedge…`|One body each, its box reaching the ground|
 |Bridges|`NavSource/Wedge…`, as now|Legs leave the middle 3 m of the river bed open|
-|Ropes, cloth, awnings, roof and wall plants, smoke, animals|`CityCommon_Scenery.tscn`, new groups Overhead, Roofs, Walls, Smoke, Animals|No collision. Pieces in the old groups must touch the ground, or the test fails|
+|Ropes, cloth, awnings, roof and wall plants, smoke, animals|`CityCommon_Scenery.tscn`, new groups Overhead, Homes, Walls, Smoke, Animals|No collision. Pieces in the old groups must touch the ground, or the test fails|
 
 **Space:** homes stand on a 9 × 8 m grid, 3 m between walls. No home fits between two others; a lean-to up to 1.4 m deep does. The 25 homes must go in the 11 m ring street (about 10, est.), plaza, yard and edges.
 

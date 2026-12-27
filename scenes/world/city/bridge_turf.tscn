@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_bridge_turf.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="deck"]
+size = Vector3(6, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="rail"]
+size = Vector3(6, 1.25, 0.12)
+
+[node name="BridgeTurf" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="DeckShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("deck")
+
+[node name="Rail" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, -2.06)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Rail"]
+shape = SubResource("rail")

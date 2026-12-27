@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode cull_back;
-// City buildings (docs/design/city/HOUSE_SMALL_SPEC.md section 7). Every copy of a building gets its own brightness,
+// Thatch and reed walls of the city (docs/design/city/HOUSE_SMALL_SPEC.md section 7; the timber has city_timber.gdshader). Every copy of a building gets its own brightness,
 // greyness, moss and texture position from where it stands, so copies batch into one draw and need no edits.
 
 global uniform float wetness; // 1 = just after rain
@@ -8,26 +8,21 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, r
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float normal_strength : hint_range(0.0, 2.0) = 0.6;
-uniform float eave_height = 2.55;
-uniform float eave_shade : hint_range(0.0, 1.0) = 0.35; // dark under the eaves: timber only
-uniform float moss_amount : hint_range(0.0, 1.0) = 0.0; // thatch only
-uniform float wall_tint : hint_range(0.0, 1.0) = 1.0; // thatch only: grass walls are darker than the roof
+uniform float moss_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float wall_tint : hint_range(0.0, 1.0) = 1.0; // grass walls are darker than the roof
 uniform vec3 wall_box = vec3(3.06, 2.56, 2.56); // thatch inside this half-width, height and half-depth is a grass wall
 uniform float age_max : hint_range(0.0, 1.0) = 1.0; // the greyest and mossiest a copy can get: lower for better-kept houses
-uniform float board_bands = 0.0; // timber: the first N board bands (0.07 of the sheet each) trade places per house
 uniform vec3 moss_dir = vec3(-0.707, 0.0, -0.707); // damp side: world north-west
 
+// Reed walls: fresh straw, weathered grey, smoke-brown, greenish.
+const vec3 REED[4] = vec3[](vec3(1.12, 0.96, 0.72), vec3(0.72, 0.68, 0.62), vec3(0.58, 0.45, 0.33), vec3(0.84, 0.82, 0.56));
+
 varying flat vec3 house;
+varying flat vec3 reed;
 varying vec3 model_pos;
 varying vec2 facing; // x = world up, y = faces the damp side
 
-float hash(vec2 p) { // p is whole numbers; integer maths, so every GPU gives the same houses
-	uvec2 q = uvec2(ivec2(p));
-	uint h = q.x * 1597334677u ^ q.y * 3812015801u;
-	h = (h ^ (h >> 16u)) * 2246822519u;
-	h = (h ^ (h >> 13u)) * 3266489917u;
-	return float(h ^ (h >> 16u)) / 4294967295.0;
-}
+#include "res://shaders/copy_hash.gdshaderinc"
 
 float noise(vec2 p) {
 	vec2 i = floor(p);
@@ -39,10 +34,7 @@ void vertex() {
 	vec2 cell = round(NODE_POSITION_WORLD.xz * 2.0);
 	house = vec3(hash(cell), hash(cell + 17.0) * age_max, hash(cell + 41.0));
 	UV.x += floor(house.x * 16.0) / 16.0; // sixteenths keep the end-grain discs whole
-	float v = 1.0 - UV.y; // glTF flips V
-	if (v < board_bands * 0.07) {
-		UV.y = 1.0 - mod(v + 0.07 * floor(fract(house.x * 16.0) * board_bands), board_bands * 0.07);
-	}
+	reed = REED[int(hash(cell + 73.0) * 3.99)];
 	model_pos = VERTEX;
 	vec3 n = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	facing = vec2(n.y, smoothstep(0.0, 0.4, dot(n, moss_dir)) * step(0.3, n.y));
@@ -58,8 +50,7 @@ void fragment() {
 	vec3 outside = step(wall_box, abs(model_pos));
 	a *= mix(wall_tint, 1.0, max(outside.x, max(outside.y, outside.z)));
 	a *= mix(0.6, 1.0, smoothstep(0.0, 0.45, model_pos.y + patches * 0.12)); // damp, muddy foot
-	float under_eave = smoothstep(eave_height - 0.55, eave_height, model_pos.y) * (1.0 - step(0.3, facing.x));
-	a *= mix(1.0, 1.0 - eave_shade, under_eave * step(model_pos.y, eave_height + 0.05));
+	a *= mix(vec3(1.0), reed, step(abs(facing.x), 0.3) * step(model_pos.y, 2.45));
 	a *= mix(1.0, 0.5, smoothstep(0.6, 0.8, -facing.x)); // undersides
 	ALBEDO = a * (1.0 - 0.35 * wetness);
 	AO = orm.r;

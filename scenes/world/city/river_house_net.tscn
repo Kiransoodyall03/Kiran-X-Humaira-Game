@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_river_house_net.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="sr1"]
+size = Vector3(4, 5.1, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="sr4"]
+points = PackedVector3Array(-2.45, -0.85, -2.4, 2.45, -0.85, -2.4, 0, 0.85, -2.4, -2.45, -0.85, 2.4, 2.45, -0.85, 2.4, 0, 0.85, 2.4)
+
+[node name="RiverHouseNet" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("sr1")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+shape = SubResource("sr4")

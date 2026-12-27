@@ -1,31 +1,9 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="mat0"]
-albedo_color = Color(0.52, 0.48, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="r1"]
-material = SubResource("mat0")
-size = Vector3(4, 5.1, 4)
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_river_house.glb" id="model"]
 
 [sub_resource type="BoxShape3D" id="sr1"]
 size = Vector3(4, 5.1, 4)
-
-[sub_resource type="StandardMaterial3D" id="mat1"]
-albedo_color = Color(0.3, 0.25, 0.2, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="r2"]
-material = SubResource("mat1")
-size = Vector3(0.95, 1.7, 0.06)
-
-[sub_resource type="StandardMaterial3D" id="mat2"]
-albedo_color = Color(0.62, 0.55, 0.36, 1)
-roughness = 0.9
-
-[sub_resource type="PrismMesh" id="r3"]
-material = SubResource("mat2")
-size = Vector3(4.9, 1.7, 4.8)
 
 [sub_resource type="ConvexPolygonShape3D" id="sr4"]
 points = PackedVector3Array(-2.45, -0.85, -2.4, 2.45, -0.85, -2.4, 0, 0.85, -2.4, -2.45, -0.85, 2.4, 2.45, -0.85, 2.4, 0, 0.85, 2.4)
@@ -33,23 +11,11 @@ points = PackedVector3Array(-2.45, -0.85, -2.4, 2.45, -0.85, -2.4, 0, 0.85, -2.4
 [node name="RiverHouse" type="StaticBody3D"]
 collision_mask = 0
 
-[node name="GreyboxMesh" type="Node3D" parent="."]
-
-[node name="Walls" type="MeshInstance3D" parent="GreyboxMesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
-mesh = SubResource("r1")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="WallsShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
 shape = SubResource("sr1")
-
-[node name="Door" type="MeshInstance3D" parent="GreyboxMesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 2.01)
-mesh = SubResource("r2")
-
-[node name="Roof" type="MeshInstance3D" parent="GreyboxMesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
-mesh = SubResource("r3")
 
 [node name="RoofShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)

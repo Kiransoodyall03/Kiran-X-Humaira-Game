@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_well_dyers.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="rim"]
+size = Vector3(1.25, 0.8, 1.25)
+
+[sub_resource type="BoxShape3D" id="post"]
+size = Vector3(0.2, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="mark"]
+size = Vector3(0.2, 3, 0.2)
+
+[sub_resource type="ConvexPolygonShape3D" id="roof"]
+points = PackedVector3Array(-1.52, 2.62, -1.13, -1.54, 2.83, -1.4, -1.52, 2.67, 1.13, -1.54, 2.9, 1.42, -1.89, 4.71, 0.07, 1.48, 2.58, -1.13, 1.46, 2.83, -1.42, 1.48, 2.37, 1.13, 1.46, 2.56, 1.4, 1.47, 4.52, -0.07)
+
+[node name="WellDyers" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="RimShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("rim")
+
+[node name="PostFrontLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, 1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostFrontLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("post")
+
+[node name="PostFrontRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostFrontRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("post")
+
+[node name="PostBackLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostBackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("post")
+
+[node name="PostBackRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PostBackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("post")
+
+[node name="Mark" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07, 0, -0.54)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Mark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("mark")
+
+[node name="Roof" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("roof")

@@ -8,12 +8,15 @@ extends SceneTree
 
 const Shape := preload("res://scenes/world/scenery/_build/shape_ground.gd")
 const Paint := preload("res://scenes/world/scenery/_build/paint_ground.gd")
+const Roots := preload("res://scripts/world/roots.gd")
 const DIR := "res://scenes/world/scenery/"
 const Layout := preload("res://scenes/world/city/_build/layout_common.gd")
+const Homes := preload("res://scenes/world/scenery/_build/homes.gd")
 const TOWN := "res://scenes/world/city/models/SM_%s.glb"
 const WEDGES := {"East": 15.0, "West": -15.0}
 const DOOR := 1.25 ## half width kept clear in front of doors (metres)
 const PATROL_CLEAR := 1.5
+const ROOT_SHOWS := 0.04 ## metres of air under a root nobody notices
 
 ## What the fences and crops get.
 const FENCE_WEEDS := {"short_grass": 0.21, "cogon_grass": 0.18, "mugwort": 0.05, "goosefoot": 0.05, "cocklebur": 0.04, "wild_lettuce": 0.05, "dwarf_bamboo": 0.05, "deutzia_hedge": 0.02, "paper_mulberry": 0.04, "susuki": 0.05, "knotweed": 0.05, "fountain_grass": 0.05}
@@ -45,6 +48,7 @@ var _loops: Array[PackedVector2Array] = []
 var _counts: Dictionary[String, int] = {}
 var _not_floor: Array[RID] = []
 var _planted := PackedVector2Array()
+var _household: Dictionary[String, String] = {} ## building -> who lives there
 var _errors := SmokeErrorCounter.new()
 
 
@@ -70,6 +74,10 @@ func _run() -> void:
 	for body: Node in _gp.find_children("*", "CollisionObject3D", true, false):
 		if not (body.name as String).begins_with("Floor_"):
 			_not_floor.append((body as CollisionObject3D).get_rid())
+	Roots.add_surfaces(_gp, root)
+	var land := (load(DIR + "land_around.tscn") as PackedScene).instantiate() as Node3D # the single trees outside stand on it
+	root.add_child(land)
+	Roots.add_surfaces(land, root)
 	await physics_frame
 	await physics_frame
 	_read_level()
@@ -90,6 +98,7 @@ func _run() -> void:
 
 
 func _layout() -> void:
+	_homes(_group("Homes"))
 	_river(_group("River"))
 	_walls(_group("Houses"))
 	_fences(_group("Fences"), FENCE_WEEDS, 0.11)
@@ -101,7 +110,6 @@ func _layout() -> void:
 	_bank(_group("Bank"))
 	_hang(_group("Overhead"))
 	_smoke(_group("Smoke"))
-	_roofs(_group("Roofs"))
 	var mess: Node3D = _group("Mess")
 	for heap: Array in Layout.MESS:
 		_put_town(mess, "mess_" + heap[0], _wedge(heap[1], heap[2], 0.0, heap[3]), WEDGES[heap[1]] + heap[4])
@@ -118,21 +126,30 @@ func _smoke(parent: Node3D) -> void:
 		_put_town(parent, "hearth_smoke", _wedge(hearth[0], hearth[1], hearth[2], hearth[3]), 0.0, hearth[4])
 
 
-## Grass and weeds that took root in old thatch, thickest low on the slope and along the ridge. [half width, eave, ridge, half length].
-const THATCH := {"house_long": [3.0, 2.9, 5.1, 5.2], "storehouse": [3.2, 3.95, 6.5, 2.4]}
-const ROOF_WEEDS := {"short_grass": 0.55, "cogon_grass": 0.25, "lane_weeds": 0.12, "fountain_grass": 0.08}
+## What each household hangs on, leans against and lets grow on its house (homes.gd).
+func _homes(parent: Node3D) -> void:
+	for label: String in Homes.HOMES:
+		var body := _gp.get_node("Blockers").find_child(label, true, false) as Node3D
+		if body == null:
+			push_error("homes.gd: no building called %s" % label)
+			return
+		var f: Array = Homes.frame(body.scene_file_path.get_file().get_basename())
+		var home: Array = Homes.HOMES[label]
+		_household[label] = home[0]
+		for p: Array in home[1]:
+			_put_dressing(parent, p[0], body.global_transform * Homes.on_slope(f, p[1], p[2]))
+		for p: Array in home[2]:
+			_put_dressing(parent, p[0], body.global_transform * Homes.on_ridge(f, p[1]))
+		for p: Array in home[3]:
+			var at: Transform3D = body.global_transform * Homes.on_wall(f, p[1], p[2])
+			_put_dressing(parent, p[0], at)
+			var front: Vector3 = at * Vector3(0.0, 0.0, 0.3)
+			_keep_clear.append(Vector3(front.x, front.z, 1.0))
 
-func _roofs(parent: Node3D) -> void:
-	for body: Node3D in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
-		var kind: String = body.scene_file_path.get_file().get_basename()
-		if not THATCH.has(kind) or _rng.randf() < 0.35: # a third kept clean
-			continue
-		var roof: Array = THATCH[kind]
-		for i: int in _rng.randi_range(7, 16):
-			var up: float = 0.99 if _rng.randf() < 0.35 else _rng.randf_range(0.04, 0.6)
-			var side: float = -1.0 if _rng.randf() < 0.65 else 1.0
-			var at := Vector3(side * roof[0] * (1.0 - up), lerpf(roof[1], roof[2], up) - 0.06, _rng.randf_range(-roof[3], roof[3]))
-			_put(parent, _pick(ROOF_WEEDS), body.global_transform * Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.6, 1.05)), at), true)
+
+func _put_dressing(parent: Node3D, piece: String, at: Transform3D) -> void:
+	_put_town(parent, "dress_" + piece, at.origin, 0.0)
+	(parent.get_child(-1) as Node3D).transform = at
 
 
 ## One of the city's own models, exactly there.
@@ -230,6 +247,7 @@ func _pick(table: Dictionary) -> String:
 func _floor_at(p: Vector3) -> Dictionary:
 	var ray := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 1.2, p + Vector3.DOWN * 1.2)
 	ray.exclude = _not_floor
+	ray.collision_mask = ~Roots.LAYER
 	return root.world_3d.direct_space_state.intersect_ray(ray)
 
 
@@ -242,20 +260,36 @@ func _put(parent: Node3D, piece: String, xf: Transform3D, as_is: bool = false) -
 		if hit.is_empty() or (hit["normal"] as Vector3).y < 0.8: # over the river, or on the face of its bank
 			return
 		xf = Transform3D(Basis(Quaternion(Vector3.UP, hit["normal"] as Vector3)) * xf.basis, hit["position"] as Vector3)
-		if piece == "litter_straw": # a metre wide and it doesn't bend: not across the edge of a ditch
-			for reach: Vector3 in [Vector3(0.45, 0, 0), Vector3(-0.45, 0, 0), Vector3(0, 0, 0.45), Vector3(0, 0, -0.45)]:
-				var under: Dictionary = _floor_at(xf * reach)
-				if under.is_empty() or (xf * reach).y - (under["position"] as Vector3).y > 0.08:
-					return
 	elif not hit.is_empty(): # on the ground as it really lies, a little way in
 		xf.origin = (hit["position"] as Vector3) + Vector3.DOWN * 0.02
 	var node := (load(DIR + piece + ".tscn") as PackedScene).instantiate() as Node3D
+	if piece != "land_around":
+		xf = _rooted(node, xf)
+		if xf.basis.y.is_zero_approx(): # nowhere to stand
+			node.free()
+			return
 	node.name = "%s_%d" % [piece, _counts.get(piece, 0)]
 	node.transform = xf
 	_planted.append(Vector2(xf.origin.x, xf.origin.z))
 	parent.add_child(node)
 	node.owner = _root
 	_counts[piece] = _counts.get(piece, 0) + 1
+
+
+## Down or smaller until no root hangs in the air: a patch is flat, and the ground bends under it. All zero when nothing fits.
+func _rooted(plant: Node3D, xf: Transform3D) -> Transform3D:
+	var top: float = xf.origin.y
+	for i: int in 8:
+		var worst: float = 0.0
+		for gap: float in Roots.gaps(plant, xf, root.world_3d.direct_space_state):
+			worst = maxf(worst, gap)
+		if worst <= ROOT_SHOWS:
+			return xf
+		if xf.origin.y - worst + ROOT_SHOWS > top - 0.05: # its other side goes a little deeper
+			xf.origin.y -= worst - ROOT_SHOWS + 0.005
+		else:
+			xf.basis = xf.basis.scaled_local(Vector3.ONE * 0.75)
+	return Transform3D(Basis.from_scale(Vector3.ZERO), xf.origin)
 
 
 func _plant(parent: Node3D, piece: String, p: Vector3, yaw: float, size: float, on_floor: bool = true) -> void:
@@ -292,6 +326,9 @@ func _walls(parent: Node3D) -> void:
 		if not HOUSES.has(file):
 			continue
 		var house := body as Node3D
+		var who: String = _household.get(String(body.name), "")
+		if who in Homes.SWEPT:
+			continue
 		var half: Vector2 = HOUSES[file][0]
 		for wall: Vector2 in [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0)]:
 			var length: float = half.x if wall.x == 0.0 else half.y
@@ -302,7 +339,7 @@ func _walls(parent: Node3D) -> void:
 					if not _at_door(file, wall, t):
 						var piece: String = "hop_mound" if wall.y < 0.0 and _rng.randf() < 0.04 else _pick(WALL_WEEDS)
 						var local: Vector2 = wall * (half + Vector2.ONE * _rng.randf_range(0.30, 0.62)) + Vector2(wall.y, wall.x).abs() * t
-						_plant(parent, piece, house.global_transform * Vector3(local.x, 0.0, local.y), house.global_rotation.y + (0.0 if wall.x == 0.0 else PI / 2), _rng.randf_range(0.42, 0.55) if piece == "hop_mound" else _rng.randf_range(0.5, 0.9))
+						_plant(parent, piece, house.global_transform * Vector3(local.x, 0.0, local.y), house.global_rotation.y + (0.0 if wall.x == 0.0 else PI / 2), _rng.randf_range(0.42, 0.55) if piece == "hop_mound" else _rng.randf_range(0.5, 0.9) * (1.3 if who in Homes.RUN_DOWN else 1.0))
 					t += _rng.randf_range(0.45, 0.75)
 				t += _rng.randf_range(0.9, 2.6)
 
@@ -353,7 +390,7 @@ func _litter(parent: Node3D) -> void:
 		var file: String = body.scene_file_path.get_file().get_basename()
 		var at := body as Node3D
 		var drops: Array = []
-		if HOUSES.has(file):
+		if HOUSES.has(file) and not _household.get(String(body.name), "") in Homes.SWEPT:
 			var half: Vector2 = HOUSES[file][0]
 			drops = [["litter_straw", 0.55, Vector2(_rng.randf_range(-half.x, half.x), (half.y + 0.95) * (1.0 if _rng.randf() < 0.5 else -1.0))], ["litter_straw", 0.35, Vector2((half.x + 0.9) * (1.0 if _rng.randf() < 0.5 else -1.0), _rng.randf_range(-half.y, half.y))],
 				["litter_wood", 0.30, Vector2(_rng.randf_range(-half.x, half.x), -half.y - 1.2)], ["litter_sherds", 0.25, Vector2(_rng.randf_range(-half.x, half.x), -half.y - 1.5)]]
@@ -384,6 +421,7 @@ func _in_wall(p: Vector3, own: StaticBody3D) -> bool:
 	var at := PhysicsPointQueryParameters3D.new()
 	at.position = p + Vector3.UP * 0.6
 	at.exclude = [own.get_rid()]
+	at.collision_mask = ~Roots.LAYER
 	return not root.world_3d.direct_space_state.intersect_point(at, 1).is_empty()
 
 
