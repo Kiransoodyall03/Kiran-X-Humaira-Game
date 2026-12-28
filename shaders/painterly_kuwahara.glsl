@@ -14,7 +14,8 @@
 //   the kernel reads shared memory, not the image;
 // - the 8 sector weights depend only on the sample offset, so each group builds them
 //   into a shared table once instead of per pixel per sample;
-// - one accumulator set per sector (compressed color + weight, compressed color^2);
+// - one vec4 per sector (compressed color, its squared length: only the summed variance is needed);
+// - the shipped radius 2 has its few weights written out instead of the loop;
 // - only offsets inside the circular kernel are visited.
 // Measure with tests/perf/painterly_gpu_probe.gd (windowed).
 
@@ -42,6 +43,7 @@ layout(push_constant, std430) uniform Params {
 	float pad1;
 } params;
 
+layout(constant_id = 0) const bool RADIUS_2 = false; // set per pipeline, so each compiles without the other's path
 const float ZERO_CROSSING = 0.58; // sector overlap (radians); Kyprianidis' recommended value
 
 shared vec3 tile[TILE * TILE];       // compressed color of the group's tile + apron
@@ -93,7 +95,7 @@ void main() {
 		return; // uniform across the dispatch, so no barrier is skipped unevenly
 	}
 
-	int r = clamp(int(params.radius), 1, MAX_RADIUS);
+	int r = RADIUS_2 ? 2 : clamp(int(params.radius), 1, MAX_RADIUS);
 	int tile_w = GROUP + 2 * r;
 	int kernel_w = 2 * r + 1;
 	int local_index = int(gl_LocalInvocationIndex);
@@ -104,11 +106,11 @@ void main() {
 		ivec2 p = origin + ivec2(i % tile_w, i / tile_w);
 		tile[i] = compress(imageLoad(src_image, clamp(p, ivec2(0), size - 1)).rgb);
 	}
-	// 2. Sector weight table for this radius.
+	// 2. Sector weight table for this radius (2 has its own below).
 	float zeta = 2.0 / float(r);
 	float sin_zc = sin(ZERO_CROSSING);
 	float eta = (zeta + cos(ZERO_CROSSING)) / (sin_zc * sin_zc);
-	for (int i = local_index; i < kernel_w * kernel_w; i += GROUP * GROUP) {
+	for (int i = local_index; !RADIUS_2 && i < kernel_w * kernel_w; i += GROUP * GROUP) {
 		vec2 v = vec2(float(i % kernel_w - r), float(i / kernel_w - r)) / float(r);
 		vec4 wa;
 		vec4 wb;
@@ -122,48 +124,91 @@ void main() {
 		return;
 	}
 
-	// 3. Accumulate every offset inside the circle into the 8 sectors.
-	vec4 m[8]; // xyz = weighted compressed color, w = weight
-	vec3 s[8]; // weighted compressed color squared
+	// 3. Add every offset inside the circle to the 8 sectors: color in rgb, its squared length in a.
+	vec4 m[8];
+	float total[8];
 	for (int k = 0; k < 8; k++) {
 		m[k] = vec4(0.0);
-		s[k] = vec3(0.0);
+		total[k] = (k & 1) == 0 ? 0.527260 : 0.434127; // the sums for radius 2
 	}
 	ivec2 local = ivec2(gl_LocalInvocationID.xy) + ivec2(r);
-	float r2 = float(r * r);
-	for (int y = -r; y <= r; y++) {
-		int x_extent = int(floor(sqrt(max(r2 - float(y * y), 0.0)) + 1e-4));
-		int row = (local.y + y) * tile_w + local.x;
-		int wrow = (y + r) * kernel_w + r;
-		for (int x = -x_extent; x <= x_extent; x++) {
-			vec4 c = vec4(tile[row + x], 1.0);
-			vec3 c2 = c.rgb * c.rgb;
-			vec4 wa = weights_a[wrow + x];
-			vec4 wb = weights_b[wrow + x];
-			m[0] += c * wa.x; s[0] += c2 * wa.x;
-			m[1] += c * wa.y; s[1] += c2 * wa.y;
-			m[2] += c * wa.z; s[2] += c2 * wa.z;
-			m[3] += c * wa.w; s[3] += c2 * wa.w;
-			m[4] += c * wb.x; s[4] += c2 * wb.x;
-			m[5] += c * wb.y; s[5] += c2 * wb.y;
-			m[6] += c * wb.z; s[6] += c2 * wb.z;
-			m[7] += c * wb.w; s[7] += c2 * wb.w;
+	int center = local.y * tile_w + local.x;
+	vec4 c;
+	if (RADIUS_2) { // the shipped radius: sector_weights() written out, as 68 of its 104 weights are 0. Four times as fast
+		c.rgb = tile[center - 2 * tile_w];
+		c.a = dot(c.rgb, c.rgb);
+		m[4] += c * 0.043937;
+		c.rgb = tile[center - tile_w - 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[1] += c * 0.005994; m[5] += c * 0.203617;
+		c.rgb = tile[center - tile_w];
+		c.a = dot(c.rgb, c.rgb);
+		m[0] += c * 0.035832; m[4] += c * 0.322487; m[5] += c * 0.049757; m[7] += c * 0.049757;
+		c.rgb = tile[center - tile_w + 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[3] += c * 0.005994; m[7] += c * 0.203617;
+		c.rgb = tile[center - 2];
+		c.a = dot(c.rgb, c.rgb);
+		m[2] += c * 0.043937;
+		c.rgb = tile[center - 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[2] += c * 0.322487; m[3] += c * 0.049757; m[5] += c * 0.049757; m[6] += c * 0.035832;
+		c.rgb = tile[center];
+		c.a = dot(c.rgb, c.rgb);
+		m[0] += c * 0.125000; m[1] += c * 0.125000; m[2] += c * 0.125000; m[3] += c * 0.125000; m[4] += c * 0.125000; m[5] += c * 0.125000; m[6] += c * 0.125000; m[7] += c * 0.125000;
+		c.rgb = tile[center + 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[1] += c * 0.049757; m[2] += c * 0.035832; m[6] += c * 0.322487; m[7] += c * 0.049757;
+		c.rgb = tile[center + 2];
+		c.a = dot(c.rgb, c.rgb);
+		m[6] += c * 0.043937;
+		c.rgb = tile[center + tile_w - 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[3] += c * 0.203617; m[7] += c * 0.005994;
+		c.rgb = tile[center + tile_w];
+		c.a = dot(c.rgb, c.rgb);
+		m[0] += c * 0.322487; m[1] += c * 0.049757; m[3] += c * 0.049757; m[4] += c * 0.035832;
+		c.rgb = tile[center + tile_w + 1];
+		c.a = dot(c.rgb, c.rgb);
+		m[1] += c * 0.203617; m[5] += c * 0.005994;
+		c.rgb = tile[center + 2 * tile_w];
+		c.a = dot(c.rgb, c.rgb);
+		m[0] += c * 0.043937;
+	} else {
+		for (int k = 0; k < 8; k++) {
+			total[k] = 0.0;
+		}
+		float r2 = float(r * r);
+		for (int y = -r; y <= r; y++) {
+			int x_extent = int(floor(sqrt(max(r2 - float(y * y), 0.0)) + 1e-4));
+			int row = center + y * tile_w;
+			int wrow = (y + r) * kernel_w + r;
+			for (int x = -x_extent; x <= x_extent; x++) {
+				c.rgb = tile[row + x];
+				c.a = dot(c.rgb, c.rgb);
+				vec4 wa = weights_a[wrow + x];
+				vec4 wb = weights_b[wrow + x];
+				for (int k = 0; k < 4; k++) {
+					m[k] += c * wa[k];
+					m[k + 4] += c * wb[k];
+					total[k] += wa[k];
+					total[k + 4] += wb[k];
+				}
+			}
 		}
 	}
 
 	// 4. Blend the sector means, favouring flat (low-variance) sectors.
 	vec4 acc = vec4(0.0);
 	for (int k = 0; k < 8; k++) {
-		if (m[k].w <= 0.0) {
+		if (total[k] <= 0.0) {
 			continue;
 		}
-		vec3 mean = m[k].rgb / m[k].w;
-		vec3 var = abs(s[k] / m[k].w - mean * mean);
-		float sigma2 = var.r + var.g + var.b;
+		vec3 mean = m[k].rgb / total[k];
+		float sigma2 = abs(m[k].a / total[k] - dot(mean, mean)); // the variances of r, g and b together
 		float wk = 1.0 / (1.0 + pow(params.hardness * 1000.0 * sigma2, 0.5 * params.sharpness));
 		acc += vec4(mean * wk, wk);
 	}
-	int center = local.y * tile_w + local.x;
 	vec3 filtered_c = acc.w > 0.0 ? acc.rgb / acc.w : tile[center];
 
 	// 5. Ink-like edge darkening: Sobel on compressed luminance from the tile.

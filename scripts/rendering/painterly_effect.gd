@@ -31,8 +31,8 @@ const SATURATION_MAX: float = 2.0
 
 ## Kernel radius in pixels. Bigger = broader brush strokes, but GPU cost grows with
 ## radius^2 (about 3 r^2 samples per pixel). Measured at 1080p on an RTX 3050 Laptop
-## (Forward+): r1 1.2 ms, r2 1.8 ms, r3 3.1 ms, r5 6.4 ms, r6 8.5 ms. Keep it at 2 (the
-## shipped value) for a 60 fps budget; 3+ is for look tests. Check with the GPU probe.
+## (Forward+): r2 0.9 ms, r3 2.8 ms; before the shader got its fast path for 2: r5 6.4 ms,
+## r6 8.5 ms. Keep it at 2 (the shipped value): 3+ is for look tests. Check with the GPU probe.
 @export_range(RADIUS_MIN, RADIUS_MAX, 1, "suffix:px") var radius: int = 2:
 	set(value):
 		radius = clampi(value, RADIUS_MIN, RADIUS_MAX)
@@ -65,6 +65,7 @@ const SATURATION_MAX: float = 2.0
 var _rd: RenderingDevice
 var _shader: RID
 var _pipeline: RID
+var _pipeline_radius_2: bool = false ## which of the shader's two paths _pipeline was built for
 ## Set after a failed shader setup so the error is reported once, not every frame.
 var _init_failed: bool = false
 ## Set when the scene color buffer turns out not to be a storage image.
@@ -166,10 +167,13 @@ func _is_storage_image(texture: RID) -> bool:
 
 ## Builds the compute pipeline on first use (render thread). False if it can't run here.
 func _ensure_pipeline() -> bool:
-	if _pipeline.is_valid():
+	if _pipeline.is_valid() and _pipeline_radius_2 == (radius == 2):
 		return true
 	if _init_failed:
 		return false
+	if _shader.is_valid():
+		_rd.free_rid(_pipeline)
+		return _build_pipeline()
 	_rd = RenderingServer.get_rendering_device()
 	if _rd == null:
 		_init_failed = true
@@ -184,7 +188,15 @@ func _ensure_pipeline() -> bool:
 	if not _shader.is_valid():
 		_init_failed = true
 		return false
-	_pipeline = _rd.compute_pipeline_create(_shader)
+	return _build_pipeline()
+
+
+func _build_pipeline() -> bool:
+	_pipeline_radius_2 = radius == 2
+	var path: RDPipelineSpecializationConstant = RDPipelineSpecializationConstant.new()
+	path.constant_id = 0
+	path.value = _pipeline_radius_2
+	_pipeline = _rd.compute_pipeline_create(_shader, [path])
 	return _pipeline.is_valid()
 
 

@@ -26,6 +26,12 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
   - The timber has eight looks: brown, silver, pitch, mended, smoked, mossy, daubed, lichen. `wood_looks.py` paints them; `LOOKS` in `layout_common.gd` says which building wears which. Reed walls have four tints, chosen by where the house stands.
   - 212 household pieces (`dress_*.py`) make homes of 57 houses and mark the storehouses: `homes.gd` says who lives where. They replace the old roof weeds. Looks only, no collision.
 
+- **After step 7: what costs the frame time (28 December 2026).** Each part was switched off in turn, and the engine's `--gpu-profile` timed each pass.
+  - The laptop's own heat explains most of the swing between readings: at 87 °C its graphics chip drops from about 1,900 to 1,460 MHz within seconds. `town_probe.gd` now prints clock and heat; compare only lines with about the same clock.
+  - The paint filter was the largest single pass: 2.0 to 2.9 ms. It is now about 0.9 ms with the same picture (largest difference under a thousandth): most of its multiplications were by zero, and radius 2 now has its own path.
+  - Worst view now: 7.7 ms at 1,462 MHz and 87 °C (street bridge; 9.3 ms before at about the same clock). That is inside the 8.5 ms planned, with 3.3 ms left for people up to the 11 ms planned.
+  - What remains there: surfaces 2.2 ms, shadows about 2.5 ms in all, depth 0.7 ms. Untouched, because they would change the look: two shadow steps instead of four (0.5 to 0.7 ms), softer half-size shadows (0.5 to 0.6 ms), no plant shadows (0.5 to 1.0 ms), drawing at 71% of the resolution each way (about 2 ms with the old filter).
+
 ## Choices made without asking
 - She can run over nearly all the roofs: in a town this tight they join up. The shut gate stays shut.
 - The market has five long houses and eight stalls, and its tower stands 2 m further left, to keep the stronghold in view.

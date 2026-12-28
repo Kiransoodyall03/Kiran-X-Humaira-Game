@@ -3,7 +3,8 @@ extends SceneTree
 ## can be compared. Not a headless test: it needs a real Forward+ window. Run from the project folder:
 ##   godot --path . --position 1940,40 --script res://tests/perf/town_probe.gd -- shots=<absolute folder> mood=<0-2> only=<view,view>
 ## (add `fast` to take the pictures and skip the measuring)
-## Every argument is optional. Without `shots` it only measures. The spots are wedge (E or W), u, eye height, r, bearing.
+## On an NVIDIA card each line ends with the clock and heat it was timed at: a laptop slows down by a third or more when hot, so
+## compare only lines with about the same clock. Every argument is optional. Without `shots` it only measures. The spots are wedge (E or W), u, eye height, r, bearing.
 
 const LEVEL: String = "res://scenes/levels/city_common/CityCommon.tscn"
 const VIEWS: Dictionary[String, Array] = {
@@ -54,6 +55,8 @@ func _run() -> void:
 	cam.make_current()
 	var vp: RID = root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(vp, true)
+	var clock: Dictionary = OS.execute_with_pipe("nvidia-smi", ["--query-gpu=clocks.gr,temperature.gpu", "--format=csv,noheader", "-lms", "150"], false)
+	var at: String = ""
 	print("TOWN PROBE on %s, window at %s" % [RenderingServer.get_video_adapter_name(), DisplayServer.window_get_position()])
 	for i: int in 40:
 		await process_frame
@@ -81,9 +84,16 @@ func _run() -> void:
 			await process_frame
 			times.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		times.sort()
+		while not clock.is_empty():
+			var line: String = (clock["stdio"] as FileAccess).get_line()
+			if line.is_empty():
+				break
+			at = line.strip_edges()
 		var calls: int = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 		var tris: int = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 		worst = [maxf(worst[0], times[SAMPLE_FRAMES / 2]), maxf(worst[1], calls)]
-		print("  %-12s %5.2f ms  %4d draw calls  %5dk triangles" % [view, times[SAMPLE_FRAMES / 2], calls, tris / 1000])
+		print("  %-12s %5.2f ms  %4d draw calls  %5dk triangles  %s C" % [view, times[SAMPLE_FRAMES / 2], calls, tris / 1000, at if at else "?"])
 	print("  worst        %5.2f ms  %4d draw calls (1080p)" % worst)
+	if not clock.is_empty():
+		OS.kill(clock["pid"] as int)
 	quit()
