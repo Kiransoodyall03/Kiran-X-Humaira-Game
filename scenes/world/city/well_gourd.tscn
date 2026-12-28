@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_well_gourd.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="rim"]
+size = Vector3(1.2, 0.85, 1.2)
+
+[sub_resource type="BoxShape3D" id="foot"]
+size = Vector3(0.2, 2.4, 0.2)
+
+[node name="WellGourd" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="RimShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("rim")
+
+[node name="FootMark" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21, 0, 0.08)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="FootMark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("foot")
+
+[node name="FootFront" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67, 0, 1.01)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="FootFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("foot")
+
+[node name="FootBack" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, -1.09)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="FootBack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("foot")

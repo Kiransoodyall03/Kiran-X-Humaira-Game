@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_ditch_buckwheat.glb" id="1_wpc4y"]
+
+[node name="DitchBuckwheat" type="Node3D" unique_id=177684021]
+
+[node name="Model" type="Node3D" parent="." unique_id=399209817 instance=ExtResource("1_wpc4y")]

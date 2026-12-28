@@ -25,7 +25,7 @@ const HOUSES: Array[String] = [
 	"res://scenes/world/city/house_small_tall.tscn",
 	"res://scenes/world/city/house_small_side_tall.tscn",
 ]
-const HOUSE_COPIES: int = 41
+const HOUSE_COPIES: int = 40
 const HOUSE_WALLS: Vector3 = Vector3(6.0, 2.6, 5.0) ## low and tall copies: 0.9 and 1.1 times the height
 ## The better-off houses and their main wall box.
 const MID_HOUSES: Dictionary[String, Vector3] = {
@@ -266,11 +266,30 @@ func _test_roots(scenery: Node3D) -> void:
 		if plant.scene_file_path.get_base_dir() != "res://scenes/world/scenery" or plant.name == "land_around_0":
 			continue
 		plants += 1
+		if String(plant.name).begins_with("eave_flowers"): # they hang over the thatch: it lies under their inner side
+			var ray := PhysicsRayQueryParameters3D.create(plant.to_global(Vector3(0.0, 0.8, -0.12)), plant.to_global(Vector3(0.0, -0.25, -0.12)), Roots.LAYER)
+			if root.world_3d.direct_space_state.intersect_ray(ray).is_empty():
+				hanging.append("%s has no eave under it" % plant.name)
+			continue
+		if String(plant.name).begins_with("vine_pole"): # both ends lie on a roof
+			for end: float in [-2.55, 2.55]:
+				var ray := PhysicsRayQueryParameters3D.create(plant.to_global(Vector3(0.0, 3.45, 0.0)), plant.to_global(Vector3(end, 3.45, 0.0)), Roots.LAYER)
+				if root.world_3d.direct_space_state.intersect_ray(ray).is_empty():
+					hanging.append("%s has a free end" % plant.name)
+			continue
 		for gap: float in Roots.call("gaps", plant, plant.global_transform, root.world_3d.direct_space_state) as PackedFloat32Array:
 			if gap > Roots.HANGS:
 				hanging.append("%s/%s %.2f m" % [plant.get_parent().name, plant.name, gap])
 				break
-	_expect(plants > 1000 and hanging.is_empty(), "no plant hangs in the air (%d of %d do: %s)" % [hanging.size(), plants, hanging.slice(0, 5)])
+	var heaps: Array[Node] = []
+	if scenery.has_node("Mess"):
+		heaps = scenery.get_node("Mess").get_children()
+	for heap: Node3D in heaps.slice(Layout.MESS.size()): # the first ones stand between things on purpose
+		for side: float in [-1.5, 1.5]:
+			var ray := PhysicsRayQueryParameters3D.create(heap.to_global(Vector3(0.0, 0.7, 0.3)), heap.to_global(Vector3(side, 0.7, 0.3)), ~Roots.LAYER)
+			if not root.world_3d.direct_space_state.intersect_ray(ray).is_empty():
+				hanging.append("%s runs into a wall" % heap.name)
+	_expect(plants > 1000 and hanging.is_empty(), "no plant hangs in the air, no pole or heap ends wrong (%d of %d do: %s)" % [hanging.size(), plants, hanging.slice(0, 5)])
 
 
 ## Every building wears its wood look, and what households hung on or laid on it touches it. After _test_roots: it needs its surfaces.

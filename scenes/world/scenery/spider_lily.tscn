@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_spider_lily.glb" id="1_m1bvc"]
+
+[node name="SpiderLily" type="Node3D" unique_id=1583828235]
+
+[node name="Model" type="Node3D" parent="." unique_id=509863370 instance=ExtResource("1_m1bvc")]

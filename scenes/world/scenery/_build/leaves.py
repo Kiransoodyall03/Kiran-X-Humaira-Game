@@ -1,6 +1,6 @@
-"""Draws the two shared leaf sheets: up to 16 sprigs each, modelled as real leaves and rendered flat from above.
+"""Draws the three shared leaf sheets: up to 16 sprigs each, modelled as real leaves and rendered flat from above.
 
-    python -I source_art/characters/guardian/scripts/blender_run.py scenes/world/scenery/_build/leaves.py [leaves|leaves2]
+    python -I source_art/characters/guardian/scripts/blender_run.py scenes/world/scenery/_build/leaves.py [leaves|leaves2|leaves3]
 
 Writes textures/T_scenery_<sheet>_{albedo,normal}.png (2048 px, 4 x 4 cells) and _build/leaves.json: where each sprig sits
 on the sheet, its real size and where its stem starts, so pieces.py makes cards that show every leaf at its true size.
@@ -22,7 +22,8 @@ R = random.Random(4)
 SHEETS = {"leaves": ["oak", "hackberry", "willow", "camellia", "cedar_a", "cedar_b", "peach", "mulberry", "deutzia", "hagi", "kudzu", "sasa",
                      "fern", "mugwort", "hop", "knotweed"],  # left to right, bottom row first
           "leaves2": ["dead_oak", "cocklebur", "lettuce_leaf", "lettuce_top", "goosefoot", "melon", "wild_mulberry", "arrowhead", "gourd", "chestnut", "bracken",
-                      "patrinia", "hemp"]}
+                      "patrinia", "hemp"],
+          "leaves3": ["buckwheat", "aster", "liriope", "grass", "straw"]}  # its own sheet: redrawing leaves2 shifts the bracken
 
 
 def lin(h, k=1.0):
@@ -430,6 +431,61 @@ def draw2():
           opposite=True, col="#7C7E4C", r=0.003)
 
 
+def draw3():
+    S.cell = "buckwheat"  # ditch buckwheat: arrow-shaped leaves under tight pink-white pom-poms
+
+    def mizosoba(p, a, z, size):
+        c = lin(R.choice(["#55683A", "#4C5F35", "#606E3E", "#74643E"]))
+        for q, ll, w in ((2.5, 0.030, 0.026), (-2.5, 0.030, 0.026), (0.0, 0.078, 0.046)):  # two barbs behind the stalk, then the blade
+            leaf((p[0] + math.sin(a) * 0.018, p[1] + math.cos(a) * 0.018), a + q, ll * size, w * size, c, z + 0.001 * (q == 0), at=0.3, tip=1.4, veins=4 if q == 0 else 0, vein=0.16)
+        if p[1] > 0.10 and R.random() < 0.85:
+            o = (p[0] + R.gauss(0, 0.012), p[1] + R.uniform(0.0, 0.03))
+            r = R.uniform(0.018, 0.024)
+            stem([p, o], 0.0012, 0.0010, "#94604C", z + 0.02)
+            for j in range(34):  # buds from the rim inward, pinker at the rim
+                k = 1 - j / 34
+                b = j * 2.4
+                q = (o[0] + math.sin(b) * r * 0.75 * k, o[1] + math.cos(b) * r * 0.75 * k)
+                leaf(q, b, 0.0125, 0.0096, lin("#D98CA8") + (lin("#F8E6EA") - lin("#D98CA8")) * min(1, 1.5 * (1 - k) + R.uniform(0, 0.35)), z + 0.03 + 0.0006 * j, at=0.55, veins=0, vein=0, rib=0.05, wear=False)
+    sprig(0.34, 8, 0.036, mizosoba, r=0.0022, col="#8A5A46", side_len=0.72, side_from=0.05, spread=0.85)
+    S.cell = "aster"  # wild aster: a branching leafy stem opening into a flat spray of pale violet daisies
+    heads = []
+
+    def nogiku(p, a, z, size):
+        leaf(p, a, 0.072 * size, 0.022 * size, lin(R.choice(["#5C6C40", "#526238", "#68744A", "#7C7446"])), z, at=0.5, tip=1.2, teeth=0.14, n_teeth=5, teeth_from=0.3, veins=3, vein=0.12)
+        if p[1] > 0.15:
+            for _ in range(8):
+                q = np.array([p[0] + R.gauss(0, 0.022), p[1] + R.uniform(-0.01, 0.045)])
+                if all(np.linalg.norm(q - w) > 0.031 for w in heads):
+                    heads.append(q)
+                    stem([p, q], 0.0011, 0.0009, "#7A7448", z + 0.02)
+                    flower(q, R.uniform(0.019, 0.023), 13, R.choice(["#B7A3DA", "#A690CF", "#C5B5E2"]), "#DDB340", 0.05 + 0.001 * len(heads), R.random())
+                    break
+    sprig(0.36, 8, 0.028, nogiku, r=0.0022, col="#7A6646", side_len=0.66, side_from=0.10, spread=0.72)
+    S.cell = "liriope"  # lilyturf: strap leaves arching both ways, violet flower spikes standing through them
+    for k in range(22):
+        s = 1 if k % 2 else -1
+        ll, b = R.uniform(0.24, 0.36), s * R.uniform(0.05, 0.55)
+        pts = curve((R.gauss(0, 0.010), 0), b, ll, s * R.uniform(0.5, 1.5), 12)
+        c = lin(R.choice(["#4E6236", "#5A6C3C", "#465A32", "#7E7644"])) * R.uniform(0.85, 1.12)
+        w = 0.0062 * np.sin(np.pi * np.linspace(0.12, 0.98, 13)) ** 0.5
+        d = np.gradient(pts, axis=0)
+        n = np.stack([d[:, 1], -d[:, 0]], -1) / np.linalg.norm(d, axis=1, keepdims=True)
+        v = np.stack([np.concatenate([pts + n * (w * q)[:, None], np.full((13, 1), 0.001 * k + 0.002 * abs(q))], 1) for q in (-1, 0, 1)], 1).reshape(-1, 3)
+        S.put(v, [(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(12) for j in range(2)], np.tile(np.stack([c * 0.9, c * 1.25, c * 0.9]), (13, 1)))
+    for k in range(7):
+        b = (k - 3) * 0.13 + R.gauss(0, 0.03)
+        pts = curve((0.004 * (k - 3), 0), b, R.uniform(0.29, 0.37) - 0.012 * abs(k - 3), b * 0.4, 12)
+        stem(pts, 0.0018, 0.0012, "#6E5570", 0.04)
+        for j in range(64):
+            t = 0.42 + 0.58 * j / 64
+            q, a = at(pts, t)
+            r = 0.0105 * (1.15 - 0.75 * (t - 0.42) / 0.58)
+            leaf((q[0] + R.gauss(0, r * 0.5), q[1]), a + R.uniform(-1.5, 1.5), 0.0115, 0.0092, lin(R.choice(["#8F6CBC", "#A585CE", "#7C5AA8", "#B79CDA"])), 0.045 + 0.0004 * R.randrange(20), at=0.55, veins=0, vein=0, rib=0.15, wear=False)
+    for S.cell, foot, tip in (("grass", "#5C6A36", "#8A8450"), ("straw", "#8A774C", "#BCA878")):  # plain strips: blades take their colour from here, so a patch is one material
+        S.put([(-0.1, 0, 0), (0.1, 0, 0), (0.1, 1, 0), (-0.1, 1, 0)], [(0, 1, 2, 3)], [lin(foot)] * 2 + [lin(tip)] * 2)
+
+
 def render(sheet):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -521,5 +577,5 @@ if __name__ == "__main__":
         if sheet in sys.argv or not set(SHEETS) & set(sys.argv):
             S = Sheet(SHEETS[sheet])
             R.seed(4 + number)
-            (draw, draw2)[number]()
+            (draw, draw2, draw3)[number]()
             render(sheet)

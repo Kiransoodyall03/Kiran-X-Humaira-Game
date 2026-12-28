@@ -36,6 +36,10 @@ void vertex() {
 }
 
 void fragment() {
+	// Leaves between the camera and her thin out in fine dots instead of filling the screen.
+	if (!IN_SHADOW_PASS && smoothstep(1.4, 2.6, length(VERTEX)) < fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715))))) {
+		discard;
+	}
 	vec4 t = texture(albedo_tex, UV);
 	vec3 a = t.rgb * mix(green, dry, COLOR.a);
 	a *= 1.0 + (copy.x - 0.5) * variety + (COLOR.b - 0.5) * 0.18;

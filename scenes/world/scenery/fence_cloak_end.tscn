@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/scenery/models/SM_fence_cloak_end.glb" id="1_r8j06"]
+
+[node name="FenceCloakEnd" type="Node3D" unique_id=1188159297]
+
+[node name="Model" type="Node3D" parent="." unique_id=386914108 instance=ExtResource("1_r8j06")]

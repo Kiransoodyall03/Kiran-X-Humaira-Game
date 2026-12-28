@@ -14,6 +14,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, "_cache")
+MODELS = os.path.join(OUT, "models")
 R = random.Random(0)
 UP = Vector((0, 0, 1))
 
@@ -235,8 +236,8 @@ def reset(seed):
 
 
 def export(obs, name, tangents=True):
-    os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
-    path = os.path.join(OUT, "models", name + ".glb")
+    os.makedirs(MODELS, exist_ok=True)
+    path = os.path.join(MODELS, name + ".glb")
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:
         o.select_set(True)

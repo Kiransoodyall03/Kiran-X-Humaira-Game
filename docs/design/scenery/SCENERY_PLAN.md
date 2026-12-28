@@ -84,6 +84,21 @@ Barnyard millet was left out: one kind of millet is enough at this size.
 
 **See them all:** open `scenes/levels/sandbox/SceneryGarden.tscn` and press **F6**.
 
+## Round 4: built (Common ring, step 6)
+Climbers from `climbers.py`, flowers from `flowers.py` (leaf sheet `leaves3`). Why each one, and the evidence: [COMMON_RING_DRESSING](../city/COMMON_RING_DRESSING.md), study 2.
+
+| Piece | What it is | Triangles | Where it goes |
+|---|---|---|---|
+| `eave_vine` | Hop up a wall and onto the thatch | 1,146 / 134 | Back and side walls, 16 |
+| `fence_cloak`, `fence_cloak_end` | Hop over a 3 m fence, and its thin end | 1,086 / 134, 358 / 54 | Runs of three to five, then bare boards |
+| `house_cloak` | Kudzu over a whole small house | 5,954 / 640 | The two empty houses |
+| `gourd_shelf` | Gourds hanging from a pole shelf; solid | 1,804 / 202 | Seven house walls |
+| `vine_pole` | Vines on a pole from roof to roof | 886 / 70 | Five lanes |
+| `ditch_buckwheat` | Pink-white ditch flowers | 700 / 90 | Along the ditches |
+| `wall_asters` | Wild aster and lilyturf | 500 / 60 | Wall feet |
+| `eave_flowers` | The same, trailing from old thatch | 336 / 44 | Eaves of run-down houses |
+| `spider_lily` | Red spider lily | 896 / 94 | Two drifts only: shrine bank, dead houses |
+
 ## The ground of the Common ring
 Asked for by Kiran on 2026-12-22: it had to feel real and not flat. It was a level plane with paint on it. Now the shape, the wear and the wet all come from the same paths.
 

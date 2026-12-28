@@ -16,7 +16,7 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 | 3 Market corner | built, waiting for Kiran's look. Worst view 11.25 ms and 1,082 draw calls at 1080p on the RTX 3050 laptop (before this work: 11.91 ms, 880). Over the 8.5 ms planned, which was set from lower, older readings |
 | 4 The river | built, waiting for Kiran's look. Both bridges, the vine bridge, roof planks, ramps, landings, water gates and fence, four houses on posts, the boat well and the dyers' well, moving water. Worst view 11.8 ms and 1,306 draw calls (street bridge), over the 1,150 planned. Cutting shadow distance to 55 m saved 260 draw calls but no time, so draw calls are not what costs the time |
 | 5 The other boxes | built, waiting for Kiran's look. Four trade workshops and the shared one, firing mound, closed gate, one-way gate, save shrine, old-giant well, stronghold and far rings. Worst view 12.0 ms and 1,663 draw calls (street bridge); 11.9 ms before the step |
-| 6 Overgrown and falling apart | |
+| 6 Overgrown and falling apart | built, waiting for Kiran's look. Gourd-tent and pot-tree wells, ten new plant pieces, five damage pieces, two houses under kudzu and a half-fallen one, 40 heaps. All smoke and unit tests pass. Worst view 12.6 to 13.5 ms on a hot laptop (87 °C), 10.2 ms on a cool one the evening before; 2,106 draw calls. Hiding this step's plants and heaps changes the time by less than the readings vary, so the overrun lies elsewhere: find it before the people go in |
 | 7 Movement | |
 | 8 People | |
 | 9 Finish | |
@@ -39,7 +39,12 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 - The market well's model still has the old mud ring: committed models are locked, so `pieces.py well_market` must be rerun after taking the lock.
 - She walks through the thin legs of the river ramps and most props beside the wells; the landings' legs are solid.
 - Step 5: the weathered shrine and the new one-way gate show in every level; the closed gate, the plain workshop and the new skyline also show in the Outer ring.
-- The gourd-tent and pot-tree wells stay plain until step 6: they are mostly vines and plants.
+- Step 6: roof grass, turf ridges, roof patches and wall props already existed from the homes round and were used again.
+- Step 6: 40 heaps instead of about 60, because each has to leave about 2 m of lane and stay out of its neighbours. Five vine poles instead of nine: only where both ends rest on a roof. Vines, heaps and flowers are placed by rule in `place_common.gd`; wells, houses and gourd shelves in `layout_common.gd`.
+- Step 6: leaves within 2.6 m of the camera thin out in fine dots (`foliage.gdshader`, every level), or vines would hide her. It costs no measurable time.
+- Step 6: the two side houses that stood empty are lived in again, so there are three dead houses, none on the ring street.
+- Step 6, invented: the cloth streamer on the gourd tent, the scarecrow, the stolen door used as a wall patch, how the house fell. The kudzu's flowers use the bush clover picture.
+- **Found, not fixed:** plant models with several materials made before step 6 lose the vertex colours of all but the first (no shade, full sway). The cause is `export()` in `scenery/_build/kit.py`; `climbers.py` works around it. Fixing the old ones means unlocking and rebuilding them, and changes how existing trees look.
 - Goods on the workshop decks have no collision, so they never block the rooftop route. The firing mound glows faintly in three cracks. No drying rail: a bar on two posts reads as a shrine gate.
 - The distant city has 70 triangles left under its limit of 60,000. Its tree positions are copied by hand into `backdrop.py`: change them there when `place_common.gd` moves the "Outside" trees.
 - At her own height only the cloth on the weaver's loom is red. The shrine has a modelled fire and a small warm light. The one-way gate's door stays hanging once lifted, and its posts are solid.

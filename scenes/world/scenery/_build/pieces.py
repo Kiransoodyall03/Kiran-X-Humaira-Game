@@ -967,11 +967,13 @@ def preview(name, obs, height):
     bpy.ops.render.render(write_still=True)
 
 
-def main():
-    names = [a for a in ARGS if a in PIECES] or (list(PIECES) if "all" in ARGS else sys.exit("name a piece: " + ", ".join(PIECES)))
+def main(pieces=PIECES):
+    """climbers.py and flowers.py hand in their own tables. out=<folder> writes the models there instead."""
+    names = [a for a in ARGS if a in pieces] or (list(pieces) if "all" in ARGS else sys.exit("name a piece: " + ", ".join(pieces)))
+    kit.MODELS = next((a[4:] for a in ARGS if a.startswith("out=")), kit.MODELS)
     fails = []
     for name in names:
-        make, seed, (lo, hi), most, most_far, *mats = PIECES[name]
+        make, seed, (lo, hi), most, most_far, *mats = pieces[name]
         kit.reset(seed)
         near, far = make()
         mats = mats[0] if mats else [WOOD, LEAF]
@@ -992,4 +994,5 @@ def main():
         sys.exit("SCENERY checks failed: %s" % fails)
 
 
-main()
+if __name__ == "__main__":
+    main()

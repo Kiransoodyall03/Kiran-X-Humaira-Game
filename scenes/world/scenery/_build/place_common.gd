@@ -28,11 +28,21 @@ const HOUSES := {
 	"house_small_low": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_tall": [Vector2(3.0, 2.5), [Vector2(0, 1), 0.0, DOOR]], "house_small_side_tall": [Vector2(3.0, 2.5), [Vector2(1, 0), 0.0, DOOR + 0.9]],
 	"lean_to_4x3": [Vector2(2.0, 1.5), [Vector2(0, 1), -0.5, DOOR]], "lean_to_3x4": [Vector2(1.5, 2.0), [Vector2(0, 1), -0.5, DOOR]], "shed_low_3x2": [Vector2(1.5, 1.0), [Vector2(0, 1), -0.5, DOOR]],
 	"house_mid_corner": [Vector2(3.5, 2.75), [Vector2(0, 1), 2.2, 1.9], [Vector2(1, 0), 1.65, 1.6]], "house_mid_lean": [Vector2(3.25, 3.0), [Vector2(0, 1), -1.2, DOOR], [Vector2(1, 0), 0.0, 9.0]],
+	"house_fallen": [Vector2(4.0, 3.25)],
 	"house_mid_hood": [Vector2(3.5, 3.0), [Vector2(0, 1), 1.25, DOOR + 0.6]],
 }
 const WALL_WEEDS := {"short_grass": 0.34, "lane_weeds": 0.17, "knotweed": 0.16, "cogon_grass": 0.10, "cocklebur": 0.07, "mugwort": 0.07, "goosefoot": 0.06, "wild_lettuce": 0.03}
 const EDGE_WEEDS := {"short_grass": 0.46, "cogon_grass": 0.16, "lane_weeds": 0.16, "knotweed": 0.14, "fountain_grass": 0.04, "mugwort": 0.04}
 const OPEN_WEEDS := {"short_grass": 0.42, "cogon_grass": 0.20, "lane_weeds": 0.18, "knotweed": 0.08, "fountain_grass": 0.05, "mugwort": 0.03, "litter_twigs": 0.04}
+const TALL_WEEDS := {"mugwort": 0.24, "susuki": 0.16, "goosefoot": 0.16, "cocklebur": 0.14, "wild_lettuce": 0.12, "bush_clover": 0.08, "fern": 0.10}
+## Parts of the ring: how rank the weeds stand, how many heaps gather against walls, and what fits there besides the household's own.
+const LUSH := {"market": 0.9, "shrine": 1.1, "rows": 1.45, "river": 1.3, "west": 1.45, "yard": 1.0}
+const HEAPS := {"market": 14, "shrine": 4, "rows": 14, "river": 10, "west": 12, "yard": 6}
+const LOCAL := {"market": ["kitchen", "baskets", "jars", "loom"], "shrine": ["thatch", "garden", "swept"], "rows": ["garden", "ash", "thatch", "firewood"], "river": ["fish", "boards", "poles", "ash"], "west": ["boards", "firewood", "loom", "poles"], "yard": ["clay", "firewood", "jars", "ash"]}
+const OWN := {"fieldhand": ["garden", "thatch"], "mender": ["thatch", "boards"], "cook": ["kitchen", "ash"], "fisher": ["fish"], "hoarder": ["boards", "loom"], "gourds": ["garden", "baskets"], "carver": ["firewood", "boards"], "widow": ["loom", "firewood"], "drinker": ["jars", "clay"],
+	"bigfamily": ["ash", "baskets"], "leaning": ["boards", "firewood"], "sweeper": ["swept"], "newlyweds": ["swept"], "empty": ["thatch"]}
+const SWALLOWED: Array[String] = ["E_HouseSmallOld_00", "W_HouseSmallOld_00"] ## nobody lives there any more
+const LILIES := [["East", -21.4, 91.8, 0.0], ["East", -20.2, 93.6, 10.0], ["East", -18.6, 91.8, -8.0], ["West", -28.0, 151.6, 5.0], ["West", -31.6, 151.9, -12.0], ["West", -34.0, 151.2, 0.0]]
 const BANK_WEEDS := {"short_grass": 0.36, "cogon_grass": 0.18, "litter_stones": 0.10, "knotweed": 0.12, "mugwort": 0.08, "cocklebur": 0.06, "susuki": 0.05, "litter_twigs": 0.05}
 const FLAT := ["litter_straw", "litter_wood", "litter_sherds", "litter_stones", "litter_twigs", "short_grass", "lane_weeds", "knotweed", "melon_vine", "cobbles"] ## these lie along a slope; the rest stands up
 
@@ -49,6 +59,8 @@ var _counts: Dictionary[String, int] = {}
 var _not_floor: Array[RID] = []
 var _planted := PackedVector2Array()
 var _household: Dictionary[String, String] = {} ## building -> who lives there
+var _taken: Array[Vector3] = [] ## x, z, half width: stretches of wall that already have something on or against them
+var _cloaked: Dictionary[String, float] = {} ## fence runs already under vines -> on which side
 var _errors := SmokeErrorCounter.new()
 
 
@@ -99,9 +111,11 @@ func _run() -> void:
 
 func _layout() -> void:
 	_homes(_group("Homes"))
+	_wild(_group("Wild"))
+	_heaps(_group("Mess"))
 	_river(_group("River"))
 	_walls(_group("Houses"))
-	_fences(_group("Fences"), FENCE_WEEDS, 0.11)
+	_fences(_group("Fences"), FENCE_WEEDS, 0.03)
 	_plots(_group("Plots"))
 	_edges(_group("Edges"))
 	_litter(_group("Litter"))
@@ -110,9 +124,243 @@ func _layout() -> void:
 	_bank(_group("Bank"))
 	_hang(_group("Overhead"))
 	_smoke(_group("Smoke"))
-	var mess: Node3D = _group("Mess")
+
+
+## Which of the ring's six parts a spot lies in.
+func _part(p: Vector3) -> String:
+	var side: String = "East" if p.x > 0.0 else "West"
+	var at: Vector3 = p.rotated(Vector3.UP, -deg_to_rad(WEDGES[side]))
+	if side == "East":
+		return "market" if at.x > (2.0 if at.z < 121.0 else -1.0) else "shrine" if at.z < 121.0 else "rows"
+	return "west" if at.x < -6.5 else "yard" if at.z < 117.0 else "river"
+
+
+## The stretch of wall `t` metres to the right of its middle, seen from outside: z points out of it.
+func _wall(house: Node3D, half: Vector2, wall: Vector2, t: float) -> Transform3D:
+	var turn := Basis(Vector3.UP, atan2(wall.x, wall.y))
+	return house.global_transform * Transform3D(turn, turn * Vector3(t, 0.0, half.x if wall.x != 0.0 else half.y))
+
+
+## Whether a piece `wide` metres long fits against it: no door, nothing there yet, no guard brushing past, and `lane` metres left in front.
+func _wall_free(house: StaticBody3D, file: String, wall: Vector2, at: Transform3D, wide: float, lane: float) -> bool:
+	var here: Vector3 = house.global_transform.affine_inverse() * at.origin
+	for door: Array in (HOUSES[file] as Array).slice(1):
+		if door[0] == wall and absf((here.z if wall.x != 0.0 else here.x) - (door[1] as float)) < (door[2] as float) + wide / 2.0:
+			return false
+	for used: Vector3 in _taken:
+		if Vector2(at.origin.x, at.origin.z).distance_to(Vector2(used.x, used.y)) < used.z + wide / 2.0:
+			return false
+	for x: float in [-wide / 2.0, wide / 2.0]: # no neighbour's corner in it either
+		var sideways := PhysicsRayQueryParameters3D.create(at * Vector3(0.0, 0.7, 0.3), at * Vector3(x, 0.7, 0.3), ~Roots.LAYER)
+		sideways.exclude = [house.get_rid()]
+		if not root.world_3d.direct_space_state.intersect_ray(sideways).is_empty():
+			return false
+	for i: int in 5:
+		var x: float = wide * (i / 4.0 - 0.5)
+		if not _free(at * Vector3(x, 0.0, 0.7)):
+			return false
+		var ray := PhysicsRayQueryParameters3D.create(at * Vector3(x, 1.0, 0.02), at * Vector3(x, 1.0, lane), ~Roots.LAYER)
+		ray.exclude = [house.get_rid()]
+		if not root.world_3d.direct_space_state.intersect_ray(ray).is_empty():
+			return false
+	return true
+
+
+func _take(at: Transform3D, wide: float) -> void:
+	_taken.append(Vector3(at.origin.x, at.origin.z, wide / 2.0))
+
+
+func _houses() -> Array[Node]:
+	return _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false).filter(func(b: Node) -> bool: return HOUSES.has(b.scene_file_path.get_file().get_basename()))
+
+
+## A tall plant that has to fit what it climbs: lowered a little until every root is in the ground, never made smaller. False = no room.
+func _climb(parent: Node3D, piece: String, xf: Transform3D, most: float = 0.2) -> bool:
+	var node := (load(DIR + piece + ".tscn") as PackedScene).instantiate() as Node3D
+	var worst: float = 0.0
+	for gap: float in Roots.gaps(node, xf, root.world_3d.direct_space_state):
+		worst = maxf(worst, gap)
+	if worst > most:
+		print("SCENERY no room for %s at %.1v (%.2f m of air)" % [piece, xf.origin, worst])
+		node.free()
+		return false
+	xf.origin.y -= maxf(0.0, worst - ROOT_SHOWS)
+	node.free()
+	_put_up(parent, piece, xf)
+	return true
+
+
+## A plant that hangs or climbs, exactly there: no ground under it to look for.
+func _put_up(parent: Node3D, piece: String, xf: Transform3D) -> void:
+	var node := (load(DIR + piece + ".tscn") as PackedScene).instantiate() as Node3D
+	node.name = "%s_%d" % [piece, _counts.get(piece, 0)]
+	node.transform = xf
+	parent.add_child(node)
+	node.owner = _root
+	_counts[piece] = _counts.get(piece, 0) + 1
+
+
+## What climbs: two houses under kudzu, hop over eaves and fences, vines on poles from roof to roof, flowers on old eaves, and the
+## walls that lost their boards.
+func _wild(parent: Node3D) -> void:
+	for plot: Node3D in _gp.get_node("Blockers/Plots").get_children():
+		if CROPS.get(String(plot.name), "") == "hemp_plants": # its bundles lean on the wall beside it
+			var p: Vector3 = plot.global_transform * Vector3(-1.46, 0.0, 0.9)
+			_taken.append(Vector3(p.x, p.z, 1.2))
+	for label: String in SWALLOWED:
+		var house := _gp.get_node("Blockers").find_child(label, true, false) as Node3D
+		if not _climb(parent, "house_cloak", house.global_transform, 0.25):
+			push_error("the ground round %s is too uneven for its kudzu" % label)
+	var vines: Array[Vector3] = []
+	for house: StaticBody3D in _houses():
+		var file: String = house.scene_file_path.get_file().get_basename()
+		var f: Array = Homes.frame(file)
+		var who: String = _household.get(String(house.name), "")
+		if f.is_empty() or String(house.name) in SWALLOWED:
+			continue
+		var half: Vector2 = HOUSES[file][0]
+		var part: String = _part(house.global_position)
+		var eaves: Array[Vector2] = [Vector2(1, 0), Vector2(-1, 0)]
+		var ends: Array[Vector2] = [Vector2(0, 1), Vector2(0, -1)]
+		if f[0]:
+			eaves = [Vector2(0, 1), Vector2(0, -1)]
+			ends = [Vector2(1, 0), Vector2(-1, 0)]
+		if (f[2] as float) < 3.0 and (f[1] as float) > 2.6 and not who in Homes.SWEPT and _rng.randf() < 0.9 * LUSH[part]:
+			var spots: Array[Transform3D] = []
+			for wall: Vector2 in eaves:
+				var length: float = half.y if wall.x != 0.0 else half.x
+				for t: float in [1.7 - length, 0.0, length - 1.7]:
+					var at: Transform3D = _wall(house, half, wall, t)
+					if _wall_free(house, file, wall, at, 3.0, 1.5) and vines.all(func(v: Vector3) -> bool: return v.distance_to(at.origin) > 5.0):
+						spots.append(at)
+			if not spots.is_empty():
+				var at: Transform3D = spots[_rng.randi() % spots.size()]
+				at.basis = at.basis.scaled_local(Vector3(1.0 if _rng.randf() < 0.5 else 0.88, (f[2] as float) / 2.6, 1.0))
+				if _climb(parent, "eave_vine", at):
+					vines.append(at.origin)
+					_take(at, 3.0)
+		if (who in Homes.RUN_DOWN or who == "widow" or who == "mender") and _rng.randf() < 0.8:
+			for wall: Vector2 in ends + eaves:
+				var at: Transform3D = _wall(house, half, wall, _rng.randf_range(-0.9, 0.9))
+				if _wall_free(house, file, wall, at, 1.7, 1.3):
+					_put_dressing(parent, "wall_gap" if _counts.get("dress_wall_gap", 0) <= _counts.get("dress_wall_patch", 0) else "wall_patch", at)
+					_take(at, 1.7)
+					break
+		if (who in Homes.RUN_DOWN or who in ["widow", "gourds", "fieldhand"]) and _rng.randf() < 0.7:
+			var side: Vector2 = eaves[_rng.randi() % 2]
+			var turn := Basis(Vector3.UP, atan2(side.x, side.y))
+			_put_up(parent, "eave_flowers", house.global_transform * Transform3D(turn, turn * Vector3(_rng.randf_range(-1.8, 1.8), f[2], f[1])))
+	_cloak_fences(parent)
+	_vine_poles(parent)
+	for spot: Array in LILIES:
+		_put(parent, "spider_lily", Transform3D(Basis(Vector3.UP, deg_to_rad(WEDGES[spot[0]] + (spot[3] as float))), _wedge(spot[0], spot[1], 0.0, spot[2])))
+
+
+## Hop over the 3 m fences, three to five runs at a time, thinning out at the end; then bare boards again.
+func _cloak_fences(parent: Node3D) -> void:
+	var left: int = 0 # runs still to cover; below 0 = to leave bare
+	for body: Node in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
+		var run := body as Node3D
+		if not run.scene_file_path.ends_with("palisade_run_4m.tscn") or run.global_position.y > 0.5:
+			continue
+		if left == 0:
+			left = _rng.randi_range(3, 5)
+		elif left == -1:
+			left = 0
+			continue
+		elif left < 0:
+			left += 1
+			continue
+		left -= 1
+		var piece: String = "fence_cloak" if left > 0 else "fence_cloak_end"
+		if left == 0:
+			left = -_rng.randi_range(2, 4)
+		for side: float in [1.0, -1.0]:
+			var out: Vector3 = run.global_basis.z * side
+			if not _free(_down(run.global_position) + out * 0.9):
+				continue
+			var turn := Basis(Vector3.UP, atan2(out.x, out.z)).scaled_local(Vector3(-1.0 if left > 0 and left % 2 == 1 else 1.0, 1.0, 1.0)) # every other one mirrored
+			if _climb(parent, piece, Transform3D(turn, _down(run.global_position) + out * 0.2), 0.3):
+				_cloaked[String(run.name)] = side
+				break
+
+
+## A long pole laid from one roof to the one across the lane, with vines on it. Found by looking level across from every eave.
+func _vine_poles(parent: Node3D) -> void:
+	const HIGH := 3.45
+	var hung: Array[Vector3] = []
+	for house: StaticBody3D in _houses():
+		var f: Array = Homes.frame(house.scene_file_path.get_file().get_basename())
+		if f.is_empty() or (f[2] as float) > 3.0 or String(house.name) in SWALLOWED:
+			continue
+		for side: float in [1.0, -1.0]:
+			var flat: Vector3 = house.global_basis * (Vector3(0, 0, side) if f[0] else Vector3(side, 0, 0))
+			var along: Vector3 = flat.cross(Vector3.UP)
+			for t: float in [0.0, -0.8, 0.8, -1.6, 1.6, -2.2, 2.2]:
+				var from: Vector3 = house.global_position + flat * ((f[1] as float) * ((f[3] as float) - HIGH) / ((f[3] as float) - (f[2] as float))) + along * t
+				from.y = HIGH
+				var ray := PhysicsRayQueryParameters3D.create(from + flat * 0.1, from + flat * 6.5, ~Roots.LAYER)
+				var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+				if hit.is_empty() or (hit["normal"] as Vector3).dot(-flat) < 0.45 or (hit["normal"] as Vector3).y < 0.3 or not HOUSES.has((hit["collider"] as Node).scene_file_path.get_file().get_basename()):
+					continue
+				ray.from = from.lerp(hit["position"], 0.5) # on what you see: the thatch lies a little off its collision
+				ray.to = (hit["position"] as Vector3) + flat
+				ray.collision_mask = Roots.LAYER
+				hit = root.world_3d.direct_space_state.intersect_ray(ray)
+				if hit.is_empty():
+					continue
+				var across: float = from.distance_to(hit["position"])
+				var middle: Vector3 = from + flat * across / 2.0
+				if across < 3.3 or hung.any(func(p: Vector3) -> bool: return p.distance_to(middle) < 8.0) or not _on_ground(Vector2(middle.x, middle.z)):
+					continue
+				_put_up(parent, "vine_pole", Transform3D(Basis(Vector3.UP, atan2(-flat.z, flat.x)).scaled_local(Vector3((across + 0.35) / 5.0, 1.0, 1.0)), Vector3(middle.x, 0.0, middle.z)))
+				hung.append(middle)
+				break
+
+
+## What gathers against walls: the layout's own few by hand, then so many for each part of the ring, each fitting who lives there.
+## No kind twice within 14 m.
+func _heaps(parent: Node3D) -> void:
+	var made: Array[Array] = []
 	for heap: Array in Layout.MESS:
-		_put_town(mess, "mess_" + heap[0], _wedge(heap[1], heap[2], 0.0, heap[3]), WEDGES[heap[1]] + heap[4])
+		var at := Transform3D(Basis(Vector3.UP, deg_to_rad(WEDGES[heap[1]] + heap[4])), _wedge(heap[1], heap[2], 0.0, heap[3]))
+		_heap(parent, heap[0], at)
+		made.append([heap[0], at.origin])
+	var houses: Array[Node] = _houses()
+	var left: Dictionary = HEAPS.duplicate()
+	for at: Array in made:
+		left[_part(at[1])] -= 1
+	for i: int in 9000:
+		var house := houses[_rng.randi() % houses.size()] as StaticBody3D
+		var part: String = _part(house.global_position)
+		var file: String = house.scene_file_path.get_file().get_basename()
+		if left[part] <= 0 or String(house.name) in SWALLOWED or file.begins_with("river_house"):
+			continue
+		var half: Vector2 = HOUSES[file][0]
+		var wall: Vector2 = [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0)][_rng.randi() % 4]
+		var size: float = 1.0 if i < 5000 else 0.8 # then smaller ones, where the big ones found no room
+		var room: float = maxf(0.0, (half.x if wall.x == 0.0 else half.y) - 1.65 * size)
+		var at: Transform3D = _wall(house, half, wall, _rng.randf_range(-room, room))
+		var own: Array = OWN.get(_household.get(String(house.name), ""), [])
+		var kinds: Array = LOCAL[part] if own.is_empty() or _rng.randf() < 0.3 and own != ["swept"] else own
+		var kind: String = kinds[_rng.randi() % kinds.size()]
+		if (file.begins_with("lean_to") or file.begins_with("shed_low")) and not kind in ["ash", "baskets", "clay", "firewood", "jars"]: # the others lean 2 m up the wall
+			continue
+		if made.any(func(m: Array) -> bool: return at.origin.distance_to(m[1]) < (14.0 if m[0] == kind else 4.0)) or not _wall_free(house, file, wall, at, 3.3 * size, 1.9 + 1.2 * size):
+			continue
+		_heap(parent, kind, at.scaled_local(Vector3.ONE * size))
+		made.append([kind, at.origin])
+		left[part] -= 1
+	print("SCENERY heaps not placed: %s" % [left])
+
+
+func _heap(parent: Node3D, kind: String, at: Transform3D) -> void:
+	var floor_hit: Dictionary = _floor_at(at * Vector3(0.0, 0.0, 0.5))
+	_put_town(parent, "mess_" + kind, at.origin, 0.0)
+	(parent.get_child(-1) as Node3D).transform = Transform3D(at.basis, Vector3(at.origin.x, (floor_hit["position"] as Vector3).y - 0.02 if not floor_hit.is_empty() else at.origin.y, at.origin.z))
+	_take(at, 3.3 * at.basis.x.length())
+	var front: Vector3 = at * Vector3(0.0, 0.0, 0.45)
+	_keep_clear.append(Vector3(front.x, front.z, 1.0))
 
 
 ## Cloth, ropes and mats between the roofs, from the layout's table.
@@ -145,6 +393,7 @@ func _homes(parent: Node3D) -> void:
 			_put_dressing(parent, p[0], at)
 			var front: Vector3 = at * Vector3(0.0, 0.0, 0.3)
 			_keep_clear.append(Vector3(front.x, front.z, 1.0))
+			_taken.append(Vector3(at.origin.x, at.origin.z, 1.0))
 
 
 func _put_dressing(parent: Node3D, piece: String, at: Transform3D) -> void:
@@ -191,6 +440,9 @@ func _read_level() -> void:
 				var p: Vector3 = (part as Node3D).global_transform * Vector3(0.0, 0.0, z)
 				_keep_clear.append(Vector3(p.x, p.z, 1.8))
 	_clear(_gp.find_child("Shrine", true, false) as Node3D, 2.6)
+	if _level == "city_common": # the guards' path bends here, off the straight line between two points
+		var bend: Vector3 = _wedge("East", 0.8, 0.0, 122.2)
+		_keep_clear.append(Vector3(bend.x, bend.z, 1.5))
 	_clear(_gp.find_child("ShortcutGate", true, false) as Node3D, 2.8)
 	for part: Node in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
 		var label: String = part.name
@@ -330,6 +582,7 @@ func _walls(parent: Node3D) -> void:
 		if who in Homes.SWEPT:
 			continue
 		var half: Vector2 = HOUSES[file][0]
+		var lush: float = LUSH[_part(house.global_position)] if _level == "city_common" else 1.0
 		for wall: Vector2 in [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0)]:
 			var length: float = half.x if wall.x == 0.0 else half.y
 			var t: float = -length + _rng.randf_range(0.0, 1.5)
@@ -337,11 +590,11 @@ func _walls(parent: Node3D) -> void:
 				var stop: float = minf(t + _rng.randf_range(0.8, 2.8), length)
 				while t < stop:
 					if not _at_door(file, wall, t):
-						var piece: String = "hop_mound" if wall.y < 0.0 and _rng.randf() < 0.04 else _pick(WALL_WEEDS)
+						var piece: String = "hop_mound" if wall.y < 0.0 and _rng.randf() < 0.04 else "wall_asters" if _rng.randf() < 0.05 else _pick(WALL_WEEDS)
 						var local: Vector2 = wall * (half + Vector2.ONE * _rng.randf_range(0.30, 0.62)) + Vector2(wall.y, wall.x).abs() * t
-						_plant(parent, piece, house.global_transform * Vector3(local.x, 0.0, local.y), house.global_rotation.y + (0.0 if wall.x == 0.0 else PI / 2), _rng.randf_range(0.42, 0.55) if piece == "hop_mound" else _rng.randf_range(0.5, 0.9) * (1.3 if who in Homes.RUN_DOWN else 1.0))
+						_plant(parent, piece, house.global_transform * Vector3(local.x, 0.0, local.y), house.global_rotation.y + atan2(wall.x, wall.y), _rng.randf_range(0.42, 0.55) if piece == "hop_mound" else _rng.randf_range(0.5, 0.9) * maxf(lush, 1.3 if who in Homes.RUN_DOWN else 1.0))
 					t += _rng.randf_range(0.45, 0.75)
-				t += _rng.randf_range(0.9, 2.6)
+				t += _rng.randf_range(0.9, 2.6) / lush
 
 
 func _at_door(file: String, wall: Vector2, t: float) -> bool:
@@ -360,11 +613,13 @@ func _edges(parent: Node3D) -> void:
 			line.append(Vector2(p.x, p.z))
 		for side: float in [-1.0, 1.0]:
 			_run_along(parent, line, side, 0.75, 1.15, Vector2(0.6, 2.2), 0.8)
+		if _level == "city_common":
+			_run_along(parent, line, 1.0 if _rng.randf() < 0.5 else -1.0, 0.45, 0.6, Vector2(1.0, 3.0), 0.95, {"ditch_buckwheat": 1.0}, 1.5)
 		_run_along(parent, line, 1.0, -0.15, 0.15, Vector2(3.0, 7.0), 0.6, {"sedge": 0.35, "litter_stones": 0.35, "litter_sherds": 0.15, "litter_twigs": 0.15})
 
 
 ## `near`..`far` metres to one side of a line; `gap` = bare ground between runs.
-func _run_along(parent: Node3D, line: PackedVector2Array, side: float, near: float, far: float, gap: Vector2, size: float, table: Dictionary = EDGE_WEEDS) -> void:
+func _run_along(parent: Node3D, line: PackedVector2Array, side: float, near: float, far: float, gap: Vector2, size: float, table: Dictionary = EDGE_WEEDS, every: float = 0.6) -> void:
 	var left: float = _rng.randf_range(gap.x, gap.y)
 	var stop := false
 	for i: int in line.size() - 1:
@@ -374,11 +629,11 @@ func _run_along(parent: Node3D, line: PackedVector2Array, side: float, near: flo
 		while t < length:
 			if left <= 0.0:
 				stop = not stop
-				left = _rng.randf_range(1.2, 3.6) if stop else _rng.randf_range(gap.x, gap.y)
+				left = _rng.randf_range(2.0, 6.0) * every if stop else _rng.randf_range(gap.x, gap.y)
 			if stop:
 				var p: Vector2 = line[i] + along * t + along.orthogonal() * side * _rng.randf_range(near, far)
-				_plant(parent, _pick(table), Vector3(p.x, _ground, p.y), atan2(along.x, along.y) + _rng.randf_range(-0.4, 0.4), size * _rng.randf_range(0.75, 1.2))
-			var step: float = _rng.randf_range(0.45, 0.8)
+				_plant(parent, _pick(table), Vector3(p.x, _ground, p.y), atan2(along.x, along.y) + (PI / 2 if every > 1.0 else 0.0) + _rng.randf_range(-0.4, 0.4) * minf(1.0, 0.6 / every), size * _rng.randf_range(0.75, 1.2))
+			var step: float = every * _rng.randf_range(0.75, 1.33)
 			t += step
 			left -= step
 
@@ -449,9 +704,10 @@ func _open(parent: Node3D) -> void:
 		if painted.r > 0.35 or painted.g > 0.9 or _rng.randf() < 0.3: # paths and puddles; and some stays bare
 			_planted.append(at)
 			continue
+		var lush: float = LUSH[_part(spot)]
 		for k: int in _rng.randi_range(2, 5):
 			var p: Vector2 = at + Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(0.0, 0.9)
-			_plant(parent, _pick(OPEN_WEEDS), Vector3(p.x, _ground, p.y), _rng.randf() * TAU, _rng.randf_range(0.5, 1.0))
+			_plant(parent, _pick(TALL_WEEDS if lush > 1.2 and _rng.randf() < 0.45 else OPEN_WEEDS), Vector3(p.x, _ground, p.y), _rng.randf() * TAU, _rng.randf_range(0.5, 1.0))
 
 
 ## The earth bank under the middle wall: grass hanging over its top, weeds and fallen crumbs along its foot.
@@ -477,6 +733,8 @@ func _fences(parent: Node3D, table: Dictionary, vines: float) -> void:
 			var out: Vector3 = run.global_basis.z * side
 			var facing: float = atan2(out.x, out.z)
 			if not _on_ground(Vector2(run.global_position.x, run.global_position.z) + Vector2(out.x, out.z)):
+				continue
+			if _cloaked.get(String(run.name), 0.0) == side:
 				continue
 			if _rng.randf() < vines:
 				_plant_flush(parent, "hop_fence", _down(run.global_position + out * 0.21), facing, _rng.randf_range(0.85, 1.05), run.global_position + out * 1.0)
