@@ -85,7 +85,7 @@ func _run() -> void:
 	_test_landmark(["Arrival", "Market", "HighRoof"])
 	_test_loops("Patrols")
 	_test_wells()
-	_test_overhead(level.get_node("CityCommon_Scenery/Overhead"))
+	_test_animals(level.get_node("CityCommon_Scenery/Animals") as Node3D)
 	_test_pockets()
 	_test_closed_shortcut()
 	await _walk_route("street", ["Arrival", "Market", "RingStreet", "StreetVia", "Yard", "MiddleGate"])
@@ -94,6 +94,7 @@ func _run() -> void:
 	_expect(_camera_far >= 0.9 * _camera_seen, "the camera has room on the walked routes (2.5 m or more on %.0f%%)" % (100.0 * _camera_far / _camera_seen))
 	await _test_open_shortcut()
 	await _test_roots(level.get_node("CityCommon_Scenery"))
+	_test_overhead(level.get_node("CityCommon_Scenery/Overhead"))
 	_test_homes(level.get_node("CityCommon_Scenery/Homes"))
 	_finish()
 
@@ -496,7 +497,53 @@ func _test_overhead(overhead: Node) -> void:
 	for cloth: MeshInstance3D in cloths:
 		if (cloth.global_transform * cloth.get_aabb()).position.y < 3.3:
 			low.append(String(cloth.get_parent().name))
-	_expect(cloths.size() > 3 and low.is_empty(), "nothing over the streets hangs below 3.3 m (%d, not: %s)" % [cloths.size(), low])
+	var ropes: int = 0
+	for line: Node3D in overhead.get_children():
+		if not (String(line.name).begins_with("line_") or String(line.name).begins_with("pennant_")):
+			continue
+		ropes += 1
+		var half: float = 6.08 if String(line.name).begins_with("line_street") else 4.08
+		for end: float in [-half, half]: # tied to a roof at both ends
+			var ray := PhysicsRayQueryParameters3D.create(line.to_global(Vector3.ZERO), line.to_global(Vector3(end, 0.0, 0.0)), Roots.LAYER)
+			if root.world_3d.direct_space_state.intersect_ray(ray).is_empty():
+				low.append("%s has a free end" % line.name)
+	_expect(ropes >= 10 and cloths.size() > ropes and low.is_empty(), "nothing over the streets hangs below 3.3 m, and %d ropes are tied at both ends (not: %s)" % [ropes, low])
+
+
+## Something solid other than the ground within `reach`. A ray from inside a wall doesn't see the wall, so ask for a shape.
+func _in_the_way(at: Vector3, reach: float) -> bool:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = reach
+	q.shape = ball
+	q.transform.origin = at + Vector3.UP * (reach + 0.2)
+	q.collision_mask = 1
+	return _player.get_world_3d().direct_space_state.intersect_shape(q).any(func(h: Dictionary) -> bool: return not String((h["collider"] as Node).name).begins_with("Floor"))
+
+
+## The fowl stand on the ground they scratch, clear of walls, and the dogs lie on it.
+func _test_animals(animals: Node3D) -> void:
+	var wrong: Array[String] = []
+	var birds: int = 0
+	for flock: Node in animals.find_children("*", "MultiMeshInstance3D", true, false):
+		var multi: MultiMesh = (flock as MultiMeshInstance3D).multimesh
+		birds += multi.instance_count
+		var rows: PackedFloat32Array = multi.buffer
+		for i: int in multi.instance_count:
+			var at := Vector3(rows[i * 20 + 3], rows[i * 20 + 7], rows[i * 20 + 11])
+			var hit: Dictionary = _ray(at + Vector3.UP * 0.5, at + Vector3.DOWN)
+			if hit.is_empty() or absf((hit["position"] as Vector3).y - at.y) > 0.08:
+				wrong.append("%s %d" % [flock.name, i])
+			elif _in_the_way(at, 0.5): # as far as it strolls
+				wrong.append("%s %d is in something" % [flock.name, i])
+	var dogs: Array[Node] = animals.get_children().filter(func(n: Node) -> bool: return String(n.name).begins_with("dog_"))
+	for dog: Node3D in dogs:
+		var hit: Dictionary = _ray(dog.global_position + Vector3.UP * 0.5, dog.global_position + Vector3.DOWN)
+		if hit.is_empty() or absf((hit["position"] as Vector3).y - dog.global_position.y) > 0.08:
+			wrong.append(String(dog.name))
+		elif _in_the_way(dog.global_position, 0.3):
+			wrong.append("%s is in something" % dog.name)
+	_expect(birds >= 12 and dogs.size() == 2 and wrong.is_empty(), "%d fowl and %d dogs are on the ground (not: %s)" % [birds, dogs.size(), wrong])
 
 
 ## Every part of the ring has its own well (Kiran's decision), and she can walk up to it.

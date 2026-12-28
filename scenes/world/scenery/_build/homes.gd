@@ -4,12 +4,12 @@ extends RefCounted
 ## building -> [household, on the slope [piece, side, along the ridge], on the ridge [piece, along it], on a wall [piece, wall, along it]].
 ## Side +1 = the +x slope, or +z where the ridge runs along x. A wall is seen from outside: along it = to the right.
 const HOMES := {
-	"E_HouseLong_00": ["fieldhand", [["roof_poles", 1, 3.6]], [["ridge_turf", 3.6]], [["eave_bundles", "+z", -1.3], ["shutter", "+z", 1.3]]],
+	"E_HouseLong_00": ["fieldhand", [["roof_poles", 1, 3.6]], [["ridge_turf", 3.6], ["ridge_vent", -3.6]], [["eave_bundles", "+z", -1.3], ["shutter", "+z", 1.3]]],
 	"E_HouseLong_01": ["mender", [["roof_straw", 1, -3.6], ["roof_mat", 1, 3.6]], [], [["shutter", "-z", -1.3], ["props", "-z", 1.3]]],
 	"E_HouseLong_02": ["cook", [], [["ridge_vent", 3.6]], [["shelf", "+z", -1.3], ["awning", "+z", -1.3], ["eave_bundles", "+z", 1.3]]],
 	"E_HouseLong_03": ["mender", [["roof_straw", 1, -3.6], ["roof_mat", 1, 3.6]], [], [["shutter", "-z", -1.3], ["props", "-z", 1.3]]],
-	"E_HouseLong_04": ["fisher", [["roof_poles", 1, 3.6]], [], [["eave_fish", "+z", -1.3], ["shelf", "+z", 1.3]]],
-	"E_HouseMidCorner_00": ["sweeper", [["roof_straw", 1, -0.9]], [], [["swept", "-x", 0.0]]],
+	"E_HouseLong_04": ["fisher", [["roof_poles", 1, 3.6]], [["ridge_vent", 3.6]], [["eave_fish", "+z", -1.3], ["shelf", "+z", 1.3]]],
+	"E_HouseMidCorner_00": ["sweeper", [["roof_straw", 1, -0.9]], [["ridge_vent", 0.0]], [["swept", "-x", 0.0]]],
 	"E_HouseMidCorner_02": ["gourds", [["roof_grass", -1, -0.9]], [], [["eave_gourds", "-x", 0.0], ["shelf", "+z", -2.65]]],
 	"E_HouseMidHood_01": ["newlyweds", [["roof_straw", -1, -1.8]], [["ridge_vent", 0.0]], [["swept", "-z", -1.9], ["eave_gourds", "-z", 1.9]]],
 	"E_HouseSmallGrass_00": ["hoarder", [["roof_mat", -1, -1.45], ["roof_poles", -1, 1.35]], [["ridge_worn", 0.0]], [["hoard", "+z", -1.95], ["shutter", "+z", 1.95], ["awning", "+z", 1.95], ["hoard", "+x", 1.2]]],

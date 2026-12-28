@@ -41,6 +41,10 @@ const HEAPS := {"market": 14, "shrine": 4, "rows": 14, "river": 10, "west": 12, 
 const LOCAL := {"market": ["kitchen", "baskets", "jars", "loom"], "shrine": ["thatch", "garden", "swept"], "rows": ["garden", "ash", "thatch", "firewood"], "river": ["fish", "boards", "poles", "ash"], "west": ["boards", "firewood", "loom", "poles"], "yard": ["clay", "firewood", "jars", "ash"]}
 const OWN := {"fieldhand": ["garden", "thatch"], "mender": ["thatch", "boards"], "cook": ["kitchen", "ash"], "fisher": ["fish"], "hoarder": ["boards", "loom"], "gourds": ["garden", "baskets"], "carver": ["firewood", "boards"], "widow": ["loom", "firewood"], "drinker": ["jars", "clay"],
 	"bigfamily": ["ash", "baskets"], "leaning": ["boards", "firewood"], "sweeper": ["swept"], "newlyweds": ["swept"], "empty": ["thatch"]}
+## What hangs from roof to roof in each part, in turn.
+const LINES := {"market": ["line_wash", "line_harvest", "line_wash_b"], "shrine": ["pennant_straw"], "rows": ["line_harvest", "line_wash_b"], "river": ["line_yellow", "line_wash"], "west": ["line_mats", "line_wash_b", "line_harvest", "line_wash"], "yard": ["line_mats", "line_wash"]}
+const FLOCKS := [["East", -12.0, 133.5, 6], ["East", -8.0, 108.0, 5], ["West", -20.0, 122.0, 5], ["West", 12.0, 139.0, 4]] ## wedge, u, r on open ground, how many: the last one is the cock
+const DOGS := [["dog_curled", "W_HouseSmall_00"], ["dog_side", "E_HouseMidHood_00"]] ## at a big family's and at the cook's
 const SWALLOWED: Array[String] = ["E_HouseSmallOld_00", "W_HouseSmallOld_00"] ## nobody lives there any more
 const LILIES := [["East", -21.4, 91.8, 0.0], ["East", -20.2, 93.6, 10.0], ["East", -18.6, 91.8, -8.0], ["West", -28.0, 151.6, 5.0], ["West", -31.6, 151.9, -12.0], ["West", -34.0, 151.2, 0.0]]
 const BANK_WEEDS := {"short_grass": 0.36, "cogon_grass": 0.18, "litter_stones": 0.10, "knotweed": 0.12, "mugwort": 0.08, "cocklebur": 0.06, "susuki": 0.05, "litter_twigs": 0.05}
@@ -60,6 +64,8 @@ var _not_floor: Array[RID] = []
 var _planted := PackedVector2Array()
 var _household: Dictionary[String, String] = {} ## building -> who lives there
 var _taken: Array[Vector3] = [] ## x, z, half width: stretches of wall that already have something on or against them
+var _hung: Array[Vector3] = [] ## what is already slung from roof to roof
+var _vents: Array[Vector3] = [] ## smoke holes with a straw cap
 var _cloaked: Dictionary[String, float] = {} ## fence runs already under vines -> on which side
 var _errors := SmokeErrorCounter.new()
 
@@ -111,6 +117,8 @@ func _run() -> void:
 
 func _layout() -> void:
 	_homes(_group("Homes"))
+	var animals: Node3D = _group("Animals")
+	_dogs(animals) # before the weeds, which keep off their beds
 	_wild(_group("Wild"))
 	_heaps(_group("Mess"))
 	_river(_group("River"))
@@ -123,7 +131,9 @@ func _layout() -> void:
 	_open(_group("Open"))
 	_bank(_group("Bank"))
 	_hang(_group("Overhead"))
+	_lines(_root.get_node("Overhead"))
 	_smoke(_group("Smoke"))
+	_fowl(animals)
 
 
 ## Which of the ring's six parts a spot lies in.
@@ -285,37 +295,181 @@ func _cloak_fences(parent: Node3D) -> void:
 				break
 
 
+## Straight across, `high` metres up, from this roof's slope to the next one's: [middle, which way, how far], or nothing if there is
+## no slope there; with `gables` a gable will do too, for a rope. Looks from the collision first, then at what you see, as the thatch lies a little off it.
+func _span(house: StaticBody3D, f: Array, side: float, t: float, high: float, longest: float, gables: bool = false) -> Array:
+	var flat: Vector3 = house.global_basis * (Vector3(0, 0, side) if f[0] else Vector3(side, 0, 0))
+	var from: Vector3 = house.global_position + flat * ((f[1] as float) * ((f[3] as float) - high) / ((f[3] as float) - (f[2] as float))) + flat.cross(Vector3.UP) * t
+	from.y = high
+	var ray := PhysicsRayQueryParameters3D.create(from + flat * 0.1, from + flat * longest, ~Roots.LAYER)
+	var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or (hit["normal"] as Vector3).dot(-flat) < 0.45 or (not gables and (hit["normal"] as Vector3).y < 0.3) or Homes.frame((hit["collider"] as Node).scene_file_path.get_file().get_basename()).is_empty():
+		return []
+	ray.from = from.lerp(hit["position"], 0.5)
+	ray.to = (hit["position"] as Vector3) + flat
+	ray.collision_mask = Roots.LAYER
+	hit = root.world_3d.direct_space_state.intersect_ray(ray)
+	if hit.is_empty():
+		return []
+	ray.to = from - flat * 0.8 # and this roof's own thatch
+	var own: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+	if own.is_empty():
+		return []
+	from = own["position"]
+	var across: float = from.distance_to(hit["position"])
+	var middle: Vector3 = from + flat * across / 2.0
+	return [middle, flat, across] if _on_ground(Vector2(middle.x, middle.z)) else []
+
+
 ## A long pole laid from one roof to the one across the lane, with vines on it. Found by looking level across from every eave.
 func _vine_poles(parent: Node3D) -> void:
-	const HIGH := 3.45
-	var hung: Array[Vector3] = []
 	for house: StaticBody3D in _houses():
 		var f: Array = Homes.frame(house.scene_file_path.get_file().get_basename())
 		if f.is_empty() or (f[2] as float) > 3.0 or String(house.name) in SWALLOWED:
 			continue
 		for side: float in [1.0, -1.0]:
-			var flat: Vector3 = house.global_basis * (Vector3(0, 0, side) if f[0] else Vector3(side, 0, 0))
-			var along: Vector3 = flat.cross(Vector3.UP)
 			for t: float in [0.0, -0.8, 0.8, -1.6, 1.6, -2.2, 2.2]:
-				var from: Vector3 = house.global_position + flat * ((f[1] as float) * ((f[3] as float) - HIGH) / ((f[3] as float) - (f[2] as float))) + along * t
-				from.y = HIGH
-				var ray := PhysicsRayQueryParameters3D.create(from + flat * 0.1, from + flat * 6.5, ~Roots.LAYER)
-				var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
-				if hit.is_empty() or (hit["normal"] as Vector3).dot(-flat) < 0.45 or (hit["normal"] as Vector3).y < 0.3 or not HOUSES.has((hit["collider"] as Node).scene_file_path.get_file().get_basename()):
+				var span: Array = _span(house, f, side, t, 3.45, 6.5)
+				if span.is_empty() or span[2] < 3.3 or _hung.any(func(p: Vector3) -> bool: return p.distance_to(span[0]) < 8.0):
 					continue
-				ray.from = from.lerp(hit["position"], 0.5) # on what you see: the thatch lies a little off its collision
-				ray.to = (hit["position"] as Vector3) + flat
-				ray.collision_mask = Roots.LAYER
-				hit = root.world_3d.direct_space_state.intersect_ray(ray)
-				if hit.is_empty():
-					continue
-				var across: float = from.distance_to(hit["position"])
-				var middle: Vector3 = from + flat * across / 2.0
-				if across < 3.3 or hung.any(func(p: Vector3) -> bool: return p.distance_to(middle) < 8.0) or not _on_ground(Vector2(middle.x, middle.z)):
-					continue
-				_put_up(parent, "vine_pole", Transform3D(Basis(Vector3.UP, atan2(-flat.z, flat.x)).scaled_local(Vector3((across + 0.35) / 5.0, 1.0, 1.0)), Vector3(middle.x, 0.0, middle.z)))
-				hung.append(middle)
+				var way: Vector3 = span[1]
+				_put_up(parent, "vine_pole", Transform3D(Basis(Vector3.UP, atan2(-way.z, way.x)).scaled_local(Vector3(((span[2] as float) + 0.35) / 5.0, 1.0, 1.0)), (span[0] as Vector3) * Vector3(1, 0, 1)))
+				_hung.append(span[0])
 				break
+
+
+## Washing, harvest, dyed cloth and mats on ropes from roof to roof, each part of the ring its own. None hangs across the view of
+## the stronghold that the city test guards.
+func _lines(parent: Node3D) -> void:
+	for piece: Array in Layout.OVERHEAD:
+		_hung.append(_wedge(piece[1], piece[2], piece[3], piece[4]))
+	for wide: bool in [true, false]: # the ring street first
+		var turns: Dictionary[String, int] = {}
+		for house: StaticBody3D in _houses():
+			var f: Array = Homes.frame(house.scene_file_path.get_file().get_basename())
+			if f.is_empty() or String(house.name) in SWALLOWED:
+				continue
+			for side: float in [1.0, -1.0]:
+				for try: int in 10:
+					var high: float = 4.5 if try < 5 else 5.0 # tall houses and storehouses hold theirs higher
+					if high > (f[3] as float) - 0.15 or high < (f[2] as float):
+						continue
+					var span: Array = _span(house, f, side, [0.0, -1.0, 1.0, -2.0, 2.0][try % 5], high, 14.6 if wide else 10.2, true)
+					if span.is_empty() or not _hangs_well(span, wide):
+						continue
+					var middle: Vector3 = span[0]
+					var kinds: Array = ["line_street"] if wide else LINES[_part(middle)]
+					var turn: int = turns.get(_part(middle), 0)
+					turns[_part(middle)] = turn + 1
+					var way: Vector3 = (span[1] as Vector3) * (1.0 if turn % 2 == 0 else -1.0) # the same line, the other way round
+					_put_town(parent, kinds[turn % kinds.size()], middle, 0.0)
+					(parent.get_child(-1) as Node3D).transform = Transform3D(Basis(Vector3.UP, atan2(-way.z, way.x)).scaled_local(Vector3(((span[2] as float) + 0.3) / (12.0 if wide else 8.0), 1.0 if wide else 1.2, 1.0 if wide else 1.2)), middle)
+					_hung.append(middle)
+					break
+
+
+## Long enough, over the ring street if it is a wide one, not beside another, and out of the guarded views of the stronghold.
+func _hangs_well(span: Array, wide: bool) -> bool:
+	var middle: Vector3 = span[0]
+	if span[2] < (10.2 if wide else 5.8) or (wide and absf(Vector2(middle.x, middle.z).length() - 119.0) > 6.0):
+		return false
+	var apart: float = 9.0 if wide else 6.0
+	if _hung.any(func(p: Vector3) -> bool: return Vector2(p.x, p.z).distance_to(Vector2(middle.x, middle.z)) < apart):
+		return false
+	var half: Vector3 = (span[1] as Vector3) * (span[2] as float) / 2.0
+	for tower: Node in _gp.get_node("Blockers").find_children("*MarketTower*", "Node3D", true, false):
+		var at: Vector3 = (tower as Node3D).global_position
+		at.y = middle.y
+		if Geometry3D.get_closest_point_to_segment(at, middle - half, middle + half).distance_to(at) < 2.8: # not through its platform
+			return false
+	var top: Vector3 = (_gp.get_node("Markers/StrongholdTop") as Node3D).global_position
+	for spot: String in ["Arrival", "Market", "HighRoof"]:
+		var near: Vector3 = Geometry3D.get_closest_point_to_segment(middle, (_gp.get_node("Markers/" + spot) as Node3D).global_position + Vector3.UP * 1.6, top)
+		if absf(near.y - middle.y) < 1.5 and Vector2(near.x, near.z).distance_to(Vector2(middle.x, middle.z)) < (span[2] as float) / 2.0:
+			return false
+	return true
+
+
+## Hens scratching about in small flocks, each with a cock. All of them are two draw calls.
+func _fowl(parent: Node3D) -> void:
+	var birds: Dictionary[String, PackedFloat32Array] = {"hen": PackedFloat32Array(), "rooster": PackedFloat32Array()}
+	var spots: Array[Vector2] = []
+	for flock: Array in FLOCKS:
+		var middle: Vector3 = _wedge(flock[0], flock[1], 0.0, flock[2])
+		var left: int = flock[3]
+		for i: int in 400:
+			if left == 0:
+				break
+			var p: Vector3 = middle + Vector3(_rng.randfn(0.0, 2.0), 0.0, _rng.randfn(0.0, 2.0))
+			var q := Vector2(p.x, p.z)
+			if _in_ditch(p) or spots.any(func(o: Vector2) -> bool: return o.distance_to(q) < (1.5 if left == 1 else 1.25)) or Array(_planted).any(func(o: Vector2) -> bool: return o.distance_to(q) < 0.6) or _taken.any(func(o: Vector3) -> bool: return Vector2(o.x, o.y).distance_to(q) < 1.4):
+				continue
+			var low: float = INF
+			var high: float = -INF
+			var clear: bool = _free(p)
+			for k: int in 8: # it strolls 0.45 m, and has a body
+				var step: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, k * TAU / 8.0)
+				clear = clear and _free(p + step * 0.75)
+				var hit: Dictionary = _floor_at(p + step * 0.45)
+				low = minf(low, (hit["position"] as Vector3).y if not hit.is_empty() else -INF)
+				high = maxf(high, (hit["position"] as Vector3).y if not hit.is_empty() else INF)
+			if not clear or high - low > 0.09 or low < -0.09: # a slope, or a wet rut
+				continue
+			var kind: String = "rooster" if left == 1 else "hen"
+			var turn := Basis(Vector3.UP, _rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * _rng.randf_range(0.9, 1.1))
+			var shade: float = _rng.randf_range(0.75, 1.15)
+			birds[kind].append_array([turn.x.x, turn.y.x, turn.z.x, p.x, turn.x.y, turn.y.y, turn.z.y, (low + high) / 2.0, turn.x.z, turn.y.z, turn.z.z, p.z,
+				shade, shade * _rng.randf_range(0.88, 1.0), shade * _rng.randf_range(0.8, 1.0), 1.0, _rng.randf(), _rng.randf_range(0.5, 1.0), 0.0, 0.0])
+			spots.append(q)
+			left -= 1
+		if left > 0:
+			push_error("no room for %d fowl at %s" % [left, flock])
+	for kind: String in birds:
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_colors = true
+		multi.use_custom_data = true
+		var model := (load(TOWN % kind) as PackedScene).instantiate()
+		multi.mesh = (model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		model.free()
+		multi.instance_count = birds[kind].size() / 20
+		multi.buffer = birds[kind]
+		var node := MultiMeshInstance3D.new()
+		node.name = kind.to_pascal_case() + "s"
+		node.multimesh = multi
+		node.extra_cull_margin = 0.8 # the shader strolls them about
+		node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		parent.add_child(node)
+		node.owner = _root
+		_counts[kind] = multi.instance_count
+
+
+func _in_ditch(p: Vector3) -> bool:
+	for ditch: Array in Shape.DITCHES:
+		for i: int in range(1, ditch.size() - 1):
+			if Geometry3D.get_closest_point_to_segment(p, _wedge(ditch[0], ditch[i].x, p.y, ditch[i].y), _wedge(ditch[0], ditch[i + 1].x, p.y, ditch[i + 1].y)).distance_to(p) < 1.5:
+				return true
+	return false
+
+
+## Two dogs asleep against their households' walls.
+func _dogs(parent: Node3D) -> void:
+	for dog: Array in DOGS:
+		var house := _gp.get_node("Blockers").find_child(dog[1], true, false) as StaticBody3D
+		var file: String = house.scene_file_path.get_file().get_basename()
+		var done: bool = false
+		for wall: Vector2 in [Vector2(0, 1), Vector2(1, 0), Vector2(-1, 0), Vector2(0, -1)]:
+			for t: float in [-1.8, 1.8, -1.0, 1.0, 0.0]:
+				var at: Transform3D = _wall(house, HOUSES[file][0], wall, t)
+				if done or not _wall_free(house, file, wall, at, 1.3, 2.4):
+					continue
+				var bed: Vector3 = at * Vector3(0.0, 0.0, 0.5)
+				_put_town(parent, dog[0], Vector3(bed.x, (_floor_at(bed)["position"] as Vector3).y, bed.z), rad_to_deg(at.basis.get_euler().y))
+				_take(at, 1.3)
+				_keep_clear.append(Vector3(bed.x, bed.z, 1.4))
+				done = true
+		if not done:
+			push_error("no wall for %s at %s" % dog)
 
 
 ## What gathers against walls: the layout's own few by hand, then so many for each part of the ring, each fitting who lives there.
@@ -372,6 +526,11 @@ func _hang(parent: Node3D) -> void:
 func _smoke(parent: Node3D) -> void:
 	for hearth: Array in Layout.SMOKE:
 		_put_town(parent, "hearth_smoke", _wedge(hearth[0], hearth[1], hearth[2], hearth[3]), 0.0, hearth[4])
+		if hearth.size() > 5: # thicker
+			(parent.get_child(-1) as Node3D).scale.x *= hearth[5]
+	for vent: Vector3 in _vents: # and every other house with a smoke hole
+		if Layout.SMOKE.all(func(h: Array) -> bool: return _wedge(h[0], h[1], vent.y, h[3]).distance_to(vent) > 3.0):
+			_put_town(parent, "hearth_smoke", vent, 0.0, _rng.randf_range(0.09, 0.13))
 
 
 ## What each household hangs on, leans against and lets grow on its house (homes.gd).
@@ -388,6 +547,8 @@ func _homes(parent: Node3D) -> void:
 			_put_dressing(parent, p[0], body.global_transform * Homes.on_slope(f, p[1], p[2]))
 		for p: Array in home[2]:
 			_put_dressing(parent, p[0], body.global_transform * Homes.on_ridge(f, p[1]))
+			if p[0] == "ridge_vent":
+				_vents.append(body.global_transform * Homes.on_ridge(f, p[1]) * Vector3(0.0, 1.3, 0.0))
 		for p: Array in home[3]:
 			var at: Transform3D = body.global_transform * Homes.on_wall(f, p[1], p[2])
 			_put_dressing(parent, p[0], at)

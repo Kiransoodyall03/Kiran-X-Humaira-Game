@@ -71,9 +71,10 @@ const MESS := [
 	["jars", "East", 6.0, 137.6, 90], ["poles", "East", 5.95, 144.35, 90], ["baskets", "East", 14.0, 135.2, -90], ["poles", "East", 14.2, 155.6, -90],
 	["baskets", "East", 2.0, 116.4, 90], ["jars", "East", -0.4, 117.6, 0], ["jars", "East", 1.9, 110.2, 90], ["poles", "East", 1.7, 104.2, 90], ["clay", "West", 25.15, 94.8, -75],
 ]
-## Hearths that burn: [wedge, u, height, r, size]; size 0.1 = 9 m of smoke.
-const SMOKE := [["East", 3.4, 4.6, 129.5, 0.10], ["East", 16.7, 4.6, 156.6, 0.12], ["East", 14.8, 5.3, 111.0, 0.13], ["East", 26.9, 5.3, 128.5, 0.12],
-	["East", 16.6, 5.25, 134.7, 0.10], ["East", -7.5, 5.9, 128.5, 0.10], ["East", -9.2, 5.25, 146.2, 0.10], ["West", 18.0, 5.9, 129.5, 0.10], ["West", 10.4, 5.25, 128.5, 0.10], ["West", -24.8, 5.73, 156.7, 0.10], ["West", -11.5, 5.25, 126.3, 0.10]]
+## Hearths that burn, besides every smoke hole in homes.gd: [wedge, u, height, r, size, how much thicker]; size 0.1 = 9 m of smoke.
+const SMOKE := [["East", 26.9, 5.3, 128.5, 0.12],
+	["East", 16.6, 5.25, 134.7, 0.10], ["East", -7.5, 5.9, 128.5, 0.10], ["East", -9.2, 5.25, 146.2, 0.10], ["West", 18.0, 5.9, 129.5, 0.10], ["West", 10.4, 5.25, 128.5, 0.10], ["West", -24.8, 5.73, 156.7, 0.10], ["West", -11.5, 5.25, 126.3, 0.10],
+	["West", 7.5, 0.6, 104.5, 0.18, 2.2]] # the last one is the firing mound
 ## The workshops with their walkable roofs, and everything that crosses the river or closes it, under NavSource/WedgeWest (walked on) or Blockers/WedgeWest:
 ## name -> [scene, u, height, r, turn]. The names stay: markers, ground and tests know them.
 const CROSSINGS := {
