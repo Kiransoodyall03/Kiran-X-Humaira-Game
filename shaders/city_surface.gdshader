@@ -12,6 +12,7 @@ uniform float moss_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float wall_tint : hint_range(0.0, 1.0) = 1.0; // grass walls are darker than the roof
 uniform vec3 wall_box = vec3(3.06, 2.56, 2.56); // thatch inside this half-width, height and half-depth is a grass wall
 uniform float age_max : hint_range(0.0, 1.0) = 1.0; // the greyest and mossiest a copy can get: lower for better-kept houses
+uniform float grime : hint_range(0.0, 1.0) = 0.85; // rain streaks on reed walls, rotting patches on roofs: lower for better-kept houses
 uniform vec3 moss_dir = vec3(-0.707, 0.0, -0.707); // damp side: world north-west
 
 // Reed walls: fresh straw, weathered grey, smoke-brown, greenish.
@@ -52,6 +53,12 @@ void fragment() {
 	a *= mix(0.6, 1.0, smoothstep(0.0, 0.45, model_pos.y + patches * 0.12)); // damp, muddy foot
 	a *= mix(vec3(1.0), reed, step(abs(facing.x), 0.3) * step(model_pos.y, 2.45));
 	a *= mix(1.0, 0.5, smoothstep(0.6, 0.8, -facing.x)); // undersides
+	float wall = (1.0 - step(0.3, abs(facing.x))) * step(model_pos.y, 2.6);
+	float across = model_pos.x + model_pos.z;
+	float runs = smoothstep(0.40, 0.78, noise(vec2(across * 4.5 + house.x * 90.0, model_pos.y * 0.5)));
+	float rot = 1.0 - smoothstep(0.0, 0.5, model_pos.y - 0.5 * noise(vec2(across * 1.6 + house.y * 70.0, 3.0)));
+	float old = smoothstep(0.35, 0.75, noise(model_pos.xz * vec2(0.9, 1.3) + house.zy * 60.0)); // straw gone soft and dark
+	a *= 1.0 - grime * mix(step(0.3, facing.x) * (0.08 + 0.34 * old), 0.16 + 0.34 * runs + 0.34 * rot, wall);
 	ALBEDO = a * (1.0 - 0.35 * wetness);
 	AO = orm.r;
 	ROUGHNESS = orm.g * (1.0 - 0.45 * wetness * step(0.3, facing.x));

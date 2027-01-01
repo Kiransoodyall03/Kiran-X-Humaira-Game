@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_stack_big.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(3.5, 1.88, 2.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="s1"]
+points = PackedVector3Array(1.95, 4.49, -1.5, -1.95, 4.49, -1.5, 1.95, 4.74, -1.5, -1.95, 4.74, -1.5, 1.95, 4.03, 1.6, -1.95, 4.03, 1.6, 1.95, 4.28, 1.6, -1.95, 4.28, 1.6)
+
+[node name="StackBig" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46, 0)
+shape = SubResource("s0")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")

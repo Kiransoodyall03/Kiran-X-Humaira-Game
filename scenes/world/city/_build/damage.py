@@ -101,12 +101,6 @@ def snapped(a, b, r, name="post", sides=7, n=2):
     pole("wedge", [b - d * .12 + s * r * .35, b + d * r * 1.6 + s * r * .55, b + d * r * rng.uniform(2.2, 3.4) + s * r * .7], r * .55, 4, .85)
 
 
-def soot(x0, x1, y0, y1, z0, z1):
-    """What lies behind an opening; in timber, so it stays at 40 m."""
-    rings = [[at(x0, y0, z), at(x1, y0, z), at(x1, y1, z), at(x0, y1, z)] for z in (z0, z1)]
-    Part("soot", TI).loft(rings, lambda _k, _i, j: (.1 * j, band_v("soot", .10)), lambda _e, _i, co: (co.x, band_v("soot", .10)))
-
-
 def show_to(p, n):
     """Turns a one-sided skin so that it faces n: the cloth shader lights the other side as if from behind."""
     a, b, c = (p.verts[i] for i in p.faces[len(p.faces) // 2][0][:3])
@@ -410,5 +404,39 @@ def wall_patch():
         rope("tie", [at(*p) for p in pts], [at(0, .5, .8)] + [at(0, 0, 1)] * 4 + [at(0, -.5, .8)], .075, .035)
 
 
-PIECES = {"house_fallen": house_fallen, "dress_ridge_worn": ridge_worn, "dress_roof_hole": roof_hole, "dress_wall_gap": checked("wall_gap", wall_gap), "dress_wall_patch": checked("wall_patch", wall_patch)}
+def roof_slump():
+    """The straw has gone soft and slid: a dark hollow under a torn lip, two rafter ends, a pole and stones to hold what is left."""
+    nx, nz = 9, 7
+    p = Part("rim", TH)
+    ids = []
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            a, b = 2 * i / nx - 1, 2 * j / nz - 1
+            edge = max(abs(a), abs(b)) == 1
+            hollow = math.exp(-((a / .55) ** 2 + ((b + .15) / .5) ** 2))
+            y = -.05 if edge else .10 - .13 * hollow + .16 * max(0, 1 - abs(b - .55) / .35) * (1 - a * a) + jit(.02)
+            k = math.sqrt(1 - .35 * (b * b if abs(a) == 1 else a * a if abs(b) == 1 else 0))
+            ids.append(p.v(*at(a * k + jit(.03), LIFT + y, .75 * b * k + jit(.03))))
+    m = nx + 1
+    under = p.v(*at(0, LIFT - .10, 0))
+    for j in range(nz):
+        for i in range(nx):
+            q = j * m + i
+            dark_ = math.exp(-(((2 * i + 1) / nx - 1) / .5) ** 2 - (((2 * j + 1) / nz - .85) / .4) ** 2) > .45
+            uv = tuple((.21 * u, band_v("cut", .30) if dark_ else band_v("field_b", .12 + .10 * (nz - w))) for u, w in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)))
+            p.faces.append(((q, q + m, q + m + 1, q + 1), uv))
+    ring = [i for i in range(m)] + [j * m + nx for j in range(1, nz + 1)] + [nz * m + i for i in range(nx - 1, -1, -1)] + [j * m for j in range(nz - 1, 0, -1)]
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        p.faces.append(((ids[a], ids[b], under), ((0, band_v("cut", .2)),) * 3))
+    for x, z0, z1 in ((-.30, -.62, .02), (.22, -.64, .16)):
+        snapped((x, LIFT + .05, z0), (x + jit(.08), LIFT + .13, z1), .045, "rafter", 5, 1)
+    bar((-.95, LIFT + .24, .30), (.92, LIFT + .27, .22), .042, 4, .025, 6)
+    for x in (-.70, .62):
+        stone(x, LIFT + .33, .25, .13)
+    strands([(-.8 + .16 * k + jit(.05), LIFT + .10, .62) for k in range(11)], lambda r: (jit(.12), -.02, .20), wide=.08)
+    tufts([(-.55, LIFT + .10, .50, .36, 7), (.10, LIFT + .12, .58, .44, 8), (.62, LIFT + .08, .42, .30, 6)], PITCH)
+
+
+PIECES = {"house_fallen": house_fallen, "dress_ridge_worn": ridge_worn, "dress_roof_hole": roof_hole, "dress_wall_gap": checked("wall_gap", wall_gap), "dress_wall_patch": checked("wall_patch", wall_patch),
+          "dress_roof_slump": roof_slump}
 run(PIECES, 4700)

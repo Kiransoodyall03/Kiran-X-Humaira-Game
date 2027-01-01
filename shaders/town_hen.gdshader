@@ -160,6 +160,8 @@ void move_bird(inout vec3 v, inout vec3 normal, vec2 rig, vec3 root, vec4 custom
 	v *= grown;
 }
 
+global uniform float night;
+
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz; // per copy, in a MultiMesh too
 	if (asleep) {
@@ -176,6 +178,10 @@ void vertex() {
 		}
 	} else {
 		move_bird(VERTEX, NORMAL, UV, root, INSTANCE_CUSTOM);
+	}
+	if (!asleep) { // off to roost, one by one
+		float bed = 0.3 + 0.5 * hash(round(root.xz * 8.0) + 5.0);
+		VERTEX *= 1.0 - smoothstep(bed, bed + 0.08, night);
 	}
 }
 

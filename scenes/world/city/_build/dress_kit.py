@@ -26,6 +26,12 @@ def stone(x, y, z, r=.15):
     lump("stone", at(x, y, z), (r, r * .85, r * .6), STONE)
 
 
+def soot(x0, x1, y0, y1, z0, z1):
+    """What lies behind an opening; in timber, so it stays at 40 m."""
+    rings = [[at(x0, y0, z), at(x1, y0, z), at(x1, y1, z), at(x0, y1, z)] for z in (z0, z1)]
+    Part("soot", TI).loft(rings, lambda _k, _i, j: (.1 * j, band_v("soot", .10)), lambda _e, _i, co: (co.x, band_v("soot", .10)))
+
+
 def plants(roots, tall, cols, tilt=PITCH, spread=.45, wide=.05, swing=.35):
     """river_homes.blades, standing upright in the world once the slope is tilted."""
     first = len(parts)

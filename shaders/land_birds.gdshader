@@ -5,11 +5,15 @@ render_mode diffuse_lambert, specular_disabled, cull_disabled, shadows_disabled,
 
 #include "res://shaders/land_haze.gdshaderinc"
 
+global uniform float night;
+
 varying vec3 at;
 
 void vertex() {
 	vec3 middle = MODEL_MATRIX[3].xyz;
 	float size = length(MODEL_MATRIX[0].xyz);
+	float bed = 0.3 + 0.5 * fract(INSTANCE_CUSTOM.z * 7.0); // off to roost, one by one
+	size *= 1.0 - smoothstep(bed, bed + 0.08, night);
 	float a = TAU * (INSTANCE_CUSTOM.z + TIME / 3600.0 * round(INSTANCE_CUSTOM.y / INSTANCE_CUSTOM.x * 3600.0 / TAU)); // whole circles an hour: the clock starts again then
 	vec3 out_dir = vec3(cos(a), 0.0, sin(a));
 	vec3 ahead = vec3(-sin(a), 0.0, cos(a));

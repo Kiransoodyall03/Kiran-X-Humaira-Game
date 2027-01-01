@@ -24,3 +24,7 @@ saturation = 0.95
 contrast = 1.12
 wetness = 0.35
 lamp_energy = 1.2
+wind = 0.3
+gusts = 0.6
+cloud_cover = 0.7
+windows = 0.3

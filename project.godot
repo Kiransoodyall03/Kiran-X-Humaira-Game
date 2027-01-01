@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 HitStop="*res://scripts/systems/hit_stop_service.gd"
+Wind="*res://scripts/world/wind.gd"
 
 [debug]
 
@@ -202,4 +203,40 @@ cloud_shade={
 wetness={
 "type": "float",
 "value": 0.0
+}
+wind={
+"type": "vec4",
+"value": Vector4(0.8, 0.6, 1, 0.8)
+}
+wind_run={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+cloud_drift={
+"type": "float",
+"value": 0.0
+}
+cloud_cover={
+"type": "float",
+"value": 1.0
+}
+rain={
+"type": "float",
+"value": 0.0
+}
+night={
+"type": "float",
+"value": 0.0
+}
+windows={
+"type": "float",
+"value": 0.0
+}
+roof_map={
+"type": "sampler2D",
+"value": ""
+}
+roof_rect={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }

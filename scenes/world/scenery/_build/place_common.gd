@@ -36,14 +36,14 @@ const EDGE_WEEDS := {"short_grass": 0.46, "cogon_grass": 0.16, "lane_weeds": 0.1
 const OPEN_WEEDS := {"short_grass": 0.42, "cogon_grass": 0.20, "lane_weeds": 0.18, "knotweed": 0.08, "fountain_grass": 0.05, "mugwort": 0.03, "litter_twigs": 0.04}
 const TALL_WEEDS := {"mugwort": 0.24, "susuki": 0.16, "goosefoot": 0.16, "cocklebur": 0.14, "wild_lettuce": 0.12, "bush_clover": 0.08, "fern": 0.10}
 ## Parts of the ring: how rank the weeds stand, how many heaps gather against walls, and what fits there besides the household's own.
-const LUSH := {"market": 0.9, "shrine": 1.1, "rows": 1.45, "river": 1.3, "west": 1.45, "yard": 1.0}
-const HEAPS := {"market": 14, "shrine": 4, "rows": 14, "river": 10, "west": 12, "yard": 6}
+const LUSH := {"market": 1.4, "shrine": 1.25, "rows": 1.6, "river": 1.45, "west": 1.6, "yard": 1.15}
+const HEAPS := {"market": 15, "shrine": 6, "rows": 20, "river": 14, "west": 17, "yard": 8}
 const LOCAL := {"market": ["kitchen", "baskets", "jars", "loom"], "shrine": ["thatch", "garden", "swept"], "rows": ["garden", "ash", "thatch", "firewood"], "river": ["fish", "boards", "poles", "ash"], "west": ["boards", "firewood", "loom", "poles"], "yard": ["clay", "firewood", "jars", "ash"]}
 const OWN := {"fieldhand": ["garden", "thatch"], "mender": ["thatch", "boards"], "cook": ["kitchen", "ash"], "fisher": ["fish"], "hoarder": ["boards", "loom"], "gourds": ["garden", "baskets"], "carver": ["firewood", "boards"], "widow": ["loom", "firewood"], "drinker": ["jars", "clay"],
 	"bigfamily": ["ash", "baskets"], "leaning": ["boards", "firewood"], "sweeper": ["swept"], "newlyweds": ["swept"], "empty": ["thatch"]}
 ## What hangs from roof to roof in each part, in turn.
 const LINES := {"market": ["line_wash", "line_harvest", "line_wash_b"], "shrine": ["pennant_straw"], "rows": ["line_harvest", "line_wash_b"], "river": ["line_yellow", "line_wash"], "west": ["line_mats", "line_wash_b", "line_harvest", "line_wash"], "yard": ["line_mats", "line_wash"]}
-const FLOCKS := [["East", -12.0, 133.5, 6], ["East", -8.0, 108.0, 5], ["West", -20.0, 122.0, 5], ["West", 12.0, 139.0, 4]] ## wedge, u, r on open ground, how many: the last one is the cock
+const FLOCKS := [["East", -12.0, 133.5, 5], ["East", -8.0, 108.0, 5], ["West", -20.0, 122.0, 5], ["West", 12.0, 139.0, 4]] ## wedge, u, r on open ground, how many: the last one is the cock
 const DOGS := [["dog_curled", "W_HouseSmall_00"], ["dog_side", "E_HouseMidHood_00"]] ## at a big family's and at the cook's
 const SWALLOWED: Array[String] = ["E_HouseSmallOld_00", "W_HouseSmallOld_00"] ## nobody lives there any more
 const LILIES := [["East", -21.4, 91.8, 0.0], ["East", -20.2, 93.6, 10.0], ["East", -18.6, 91.8, -8.0], ["West", -28.0, 151.6, 5.0], ["West", -31.6, 151.9, -12.0], ["West", -34.0, 151.2, 0.0]]
@@ -500,7 +500,7 @@ func _heaps(parent: Node3D) -> void:
 		var kind: String = kinds[_rng.randi() % kinds.size()]
 		if (file.begins_with("lean_to") or file.begins_with("shed_low")) and not kind in ["ash", "baskets", "clay", "firewood", "jars"]: # the others lean 2 m up the wall
 			continue
-		if made.any(func(m: Array) -> bool: return at.origin.distance_to(m[1]) < (14.0 if m[0] == kind else 4.0)) or not _wall_free(house, file, wall, at, 3.3 * size, 1.9 + 1.2 * size):
+		if made.any(func(m: Array) -> bool: return at.origin.distance_to(m[1]) < (9.0 if m[0] == kind else 3.4)) or not _wall_free(house, file, wall, at, 3.3 * size, 1.9 + 1.2 * size):
 			continue
 		_heap(parent, kind, at.scaled_local(Vector3.ONE * size))
 		made.append([kind, at.origin])
@@ -586,7 +586,7 @@ func _read_level() -> void:
 		for v: Vector3 in obstacle.vertices:
 			var p: Vector3 = obstacle.global_transform * v
 			outline.append(Vector2(p.x, p.z))
-		_solid.append(outline)
+		_solid.append(Geometry2D.offset_polygon(outline, 0.1)[0]) # the outline is a hair smaller than the walls
 	for loop: Node in _gp.get_node("Patrols").get_children():
 		var line := PackedVector2Array()
 		for point: Node3D in loop.get_children():
@@ -830,6 +830,8 @@ func _litter(parent: Node3D) -> void:
 			_strew(parent, a, b, {"litter_stones": 0.75, "litter_straw": 0.25}, Vector2(4.0, 11.0))
 	var lane: Array = [_wedge("East", 10.0, 0.0, 126.0), _wedge("East", 10.0, 0.0, 156.0)] # up the market, where most is dropped
 	_strew(parent, Vector2(lane[0].x, lane[0].z), Vector2(lane[1].x, lane[1].z), {"litter_straw": 0.45, "litter_sherds": 0.25, "litter_stones": 0.30}, Vector2(1.2, 3.6))
+	var gap: Array = [_wedge("East", 6.4, 0.0, 140.8), _wedge("East", 0.0, 0.0, 140.6)] # and under the roof across the gap
+	_strew(parent, Vector2(gap[0].x, gap[0].z), Vector2(gap[1].x, gap[1].z), {"litter_straw": 0.6, "litter_sherds": 0.2, "litter_stones": 0.2}, Vector2(1.0, 2.5))
 
 
 ## Inside the walls of another building than `own`.

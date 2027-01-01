@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_roof_gap.glb" id="model"]
+
+[sub_resource type="ConvexPolygonShape3D" id="s0"]
+points = PackedVector3Array(2.2, 3.32, -2.45, 2.2, 3.42, -2.45, -2.2, 3.32, -2.45, -2.2, 3.42, -2.45, 2.2, 3.32, 2.45, 2.2, 3.42, 2.45, -2.2, 3.32, 2.45, -2.2, 3.42, 2.45, 0, 4.95, -2.45, 0, 4.95, 2.45)
+
+[node name="RoofGap" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+shape = SubResource("s0")

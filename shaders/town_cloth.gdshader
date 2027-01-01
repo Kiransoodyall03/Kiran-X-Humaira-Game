@@ -4,10 +4,11 @@ render_mode cull_disabled;
 // each point swings (0 = tied fast). Same wind as the plants (foliage.gdshader). Fades out right in front of the camera.
 
 #include "res://shaders/copy_hash.gdshaderinc"
+#include "res://shaders/wind.gdshaderinc"
 
 global uniform float wetness;
-uniform float sway = 0.22; // metres at alpha 1
-uniform vec2 wind_dir = vec2(0.8, 0.6);
+uniform float hang = 0.75; // metres a cloth hangs down where alpha is 1: it swings up on that arc
+uniform float swing = 0.5; // radians in a good gust of a breeze
 uniform float glow_through : hint_range(0.0, 1.0) = 0.45; // sun through the weave
 
 varying vec3 rest;
@@ -16,10 +17,17 @@ void vertex() {
 	rest = VERTEX;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float own = hash(round(MODEL_MATRIX[3].xz * 4.0));
-	float along = dot(world.xz, wind_dir);
-	float gust = 0.55 + 0.45 * sin(along * 0.18 - TIME * 0.9) * sin(along * 0.07 + world.z * 0.05 - TIME * 0.37);
-	float bend = gust * (0.6 + 0.4 * sin(TIME * 1.7 + own * 6.28 + along * 1.1)) + 0.12 * sin(TIME * 4.1 + VERTEX.y * 5.0 + along * 3.0);
-	VERTEX += inverse(mat3(MODEL_MATRIX)) * (vec3(wind_dir.x, 0.0, wind_dir.y) * sway * bend * COLOR.a);
+	float along = dot(world.xz, vec2(0.8, 0.6));
+	float face = abs(dot(normalize(MODEL_MATRIX[2].xz), wind.xy)); // side on, it slips past
+	float gust = gust_at(world.xz) * (0.45 + 0.55 * face);
+	float bend = gust * (0.55 + 0.45 * sin(wind_run.z * 1.7 + own * 6.28 + along * 1.1));
+	float angle = 1.25 * (1.0 - exp(-swing * bend / 1.25)); // never quite level
+	float ripple = (0.03 + 0.05 * gust) * sin(wind_run.z * 5.3 - VERTEX.y * 6.0 + along * 3.0);
+	vec3 move = vec3(wind.x, 0.0, wind.y) * (hang * sin(angle) + ripple) + vec3(0.0, hang * (1.0 - cos(angle)), 0.0);
+	vec3 local = inverse(mat3(MODEL_MATRIX)) * (move * COLOR.a);
+	float out_way = sign(VERTEX.z);
+	local.z += out_way * max(-local.z * out_way, 0.0) * smoothstep(0.2, 0.4, abs(VERTEX.z)); // hung on a wall or gate: never into it
+	VERTEX += local;
 }
 
 void fragment() {

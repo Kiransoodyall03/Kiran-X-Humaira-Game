@@ -17,3 +17,4 @@ shader_parameter/eave_shade = 0.35
 shader_parameter/age_max = 0.2
 shader_parameter/board_bands = 6.0
 shader_parameter/look_map = ExtResource("5_looks")
+shader_parameter/grime = 0.5

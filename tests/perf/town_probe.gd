@@ -1,7 +1,7 @@
 extends SceneTree
 ## Windowed look and cost probe for the Common ring: frame time, draw calls and pictures from fixed spots, so two versions
 ## can be compared. Not a headless test: it needs a real Forward+ window. Run from the project folder:
-##   godot --path . --position 1940,40 --script res://tests/perf/town_probe.gd -- shots=<absolute folder> mood=<0-2> only=<view,view>
+##   godot --path . --position 1940,40 --script res://tests/perf/town_probe.gd -- shots=<absolute folder> mood=<0-3> only=<view,view>
 ## (add `fast` to take the pictures and skip the measuring)
 ## On an NVIDIA card each line ends with the clock and heat it was timed at: a laptop slows down by a third or more when hot, so
 ## compare only lines with about the same clock. Every argument is optional. Without `shots` it only measures. The spots are wedge (E or W), u, eye height, r, bearing.
@@ -14,7 +14,7 @@ const VIEWS: Dictionary[String, Array] = {
 	"river": ["W", 0.0, -0.6, 140.0, 15.0], "yard": ["W", 3.0, 2.2, 100.0, 108.0],
 	"lane": ["E", -22.0, 2.2, 141.0, 80.0], "west": ["W", -20.0, 2.2, 145.0, 200.0], "roofs": ["E", -14.0, 8.5, 158.0, 350.0], "bundles": ["W", 14.0, 1.9, 135.0, 20.0],
 	"vine": ["W", -6.5, 4.4, 94.0, 104.0], "willow": ["W", 0.5, -1.0, 131.0, 18.0], "homes": ["W", 7.5, 2.2, 136.5, 300.0], "boat": ["W", 9.5, 2.2, 134.0, 210.0],
-	"ridge": ["E", 0.0, 7.0, 123.0, 252.0],
+	"ridge": ["E", 0.0, 7.0, 123.0, 252.0], "mouth": ["E", 10.6, 2.3, 158.6, 341.0], "passage": ["E", 9.8, 1.7, 142.6, 271.0], "mouth_back": ["E", 10.0, 1.7, 137.2, 163.0],
 	"well_market": ["E", 9.0, 2.2, 117.5, 350.0], "well_shrine": ["E", -11.0, 2.2, 106.0, 320.0],
 	"well_rows": ["E", -13.0, 2.2, 149.5, 325.0], "well_river": ["W", 6.0, 2.2, 135.0, 170.0],
 	"well_west": ["W", -13.0, 2.2, 121.5, 285.0], "well_yard": ["W", 18.5, 2.2, 100.0, 80.0],
@@ -64,6 +64,8 @@ func _run() -> void:
 	for view: String in VIEWS:
 		if _args.has("only") and not view in _args["only"].split(","):
 			continue
+		if _args.has("mood") and light.has_method("show_mood"):
+			light.call("show_mood", _args["mood"].to_int()) # every view starts at the same point of the shower
 		var v: Array = VIEWS[view]
 		var eye: Vector3 = Vector3(v[1], v[2], v[3]).rotated(Vector3.UP, deg_to_rad(15.0 if v[0] == "E" else -15.0))
 		var bearing: float = deg_to_rad(v[4] as float)

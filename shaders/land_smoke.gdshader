@@ -4,12 +4,12 @@ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabl
 // UV: x across, y up. The copy's scale is how wide and how tall it stands.
 
 #include "res://shaders/land_haze.gdshaderinc"
+#include "res://shaders/wind.gdshaderinc"
 
 global uniform vec3 cloud_shade;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable; // its alpha
 uniform vec3 smoke_color : source_color = vec3(0.45, 0.46, 0.49);
 uniform float strength : hint_range(0.0, 1.0) = 0.6;
-uniform vec2 wind_dir = vec2(0.8, 0.6);
 uniform float height = 90.0;
 
 varying vec3 at;
@@ -21,7 +21,9 @@ void vertex() {
 	float t = UV.y;
 	float tall = height * length(MODEL_MATRIX[1].xyz);
 	vec3 p = foot + vec3(0.0, tall * t, 0.0);
-	p.xz += wind_dir * tall * mix(0.28, 0.62, fract(own * 7.0)) * pow(t, mix(1.4, 2.4, fract(own * 13.0))); // no two lean alike
+	float lean = mix(0.28, 0.62, fract(own * 7.0)) * wind.z * (0.6 + 0.4 * clamp(gust_at(foot.xz - wind.xy * t * tall) / max(wind.z, 0.01), 0.0, 1.5)); // a gust climbs the column
+	p.xz += wind.xy * tall * lean * pow(t, mix(1.4, 2.4, fract(own * 13.0)) / (0.6 + 0.4 * wind.z)); // no two lean alike
+	p.y -= tall * t * 0.45 * smoothstep(1.0, 3.0, wind.z); // a strong wind beats it down
 	// every TIME step below fits a whole number of times in an hour, when the clock starts again
 	p.xz += vec2(sin(t * 7.0 - TIME * TAU / 18.0 + own * 40.0), cos(t * 5.0 - TIME * TAU / 24.0 + own * 70.0)) * 3.4 * t * min(1.0, length(MODEL_MATRIX[1].xyz) * 1.5); // hearths in the city are small copies
 	vec3 across = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - foot));

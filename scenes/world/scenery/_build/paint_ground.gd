@@ -31,6 +31,7 @@ const BED_HALF := 3.0 ## the Common ring's river bed, metres to either side
 const WORN := {"Stall": 3.0, "Shrine": 2.8, "Gate": 3.2, "Ramp": 2.2, "Landing": 1.4, "Bridge": 3.4, "Crate": 1.1, "Well": 3.2, "FiringMound": 2.0, "FirePit": 2.4, "PigPen": 5.0, "HookPost": 2.6, "RopeTree": 2.6} ## bare round these, metres
 
 var _pixel := 0.25
+var _mud := 0.42 ## how wet the middle of a path is
 var _rect: Rect2
 var _size: Vector2i
 var _layers: Array[PackedFloat32Array] = [] ## trodden, wet, sand, worn down (metres), dripped out (metres), ditch (metres)
@@ -81,6 +82,7 @@ func _run() -> void:
 			layer.fill(LEVELS[level][4])
 		_layers.append(layer)
 
+	_mud = 0.58 if LEVELS[level][5] else 0.42
 	var loops: Array[PackedVector2Array] = []
 	var walks: Array[Node] = gp.get_node("Patrols").get_children()
 	if gp.has_node("People"):
@@ -102,6 +104,24 @@ func _run() -> void:
 			_path(line, 0.9, 1.5, 1.0, 0.0)
 	for outline_node: NavigationObstacle3D in gp.get_node("NavSource/BlockerFootprints").get_children():
 		_drip(outline_node)
+	if LEVELS[level][5]: # potholes: rain stands in them
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1229
+		var wedge_east: Transform3D = (gp.get_node("NavSource/WedgeEast") as Node3D).global_transform
+		var streets: Array = loops + [[_flat(wedge_east * Vector3(10, 0, 126)), _flat(wedge_east * Vector3(10, 0, 155))], [_flat(wedge_east * Vector3(8, 0, 141)), _flat(wedge_east * Vector3(-14, 0, 133))]]
+		for street: Array in streets:
+			for i: int in street.size() - 1:
+				var t: float = rng.randf_range(1.0, 5.0)
+				while t < (street[i] as Vector2).distance_to(street[i + 1]):
+					var hole: Vector2 = (street[i] as Vector2).move_toward(street[i + 1], t) + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.2, 1.3)
+					var stretch: Vector2 = Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.1, 0.6)
+					_stamp(3, [hole - stretch, hole + stretch], 0.25, 0.75, rng.randf_range(0.05, 0.10), true)
+					_stamp(1, [hole - stretch, hole + stretch], 0.5, 1.2, 0.8)
+					t += rng.randf_range(3.5, 7.0)
+	if LEVELS[level][5]: # mud that never dries: under the roof across the gap, and where the porch narrows the market
+		var east: Transform3D = (gp.get_node("NavSource/WedgeEast") as Node3D).global_transform
+		_stamp(1, [_flat(east * Vector3(6.4, 0, 140.8)), _flat(east * Vector3(1.0, 0, 140.6))], 0.5, 1.4, 0.7)
+		_stamp(1, [_flat(east * Vector3(9.2, 0, 152.5)), _flat(east * Vector3(9.9, 0, 147.0))], 0.3, 1.0, 0.55)
 	var map: RID = _level_map(gp) if LEVELS[level][5] else (gp.get_node("Navigation") as ZoneNavigation).human_map()
 	await _until_ready(map)
 	var paths := 0
@@ -354,17 +374,18 @@ func _path(line: Array, core: float, fade: float, strength: float, deep: float) 
 	if deep > 0.0:
 		_stamp(3, line, core, fade, deep)
 	_stamp(0, line, core, fade, strength)
-	_stamp(1, line, core * 0.4, core + fade * 0.4, 0.42 * strength)
+	_stamp(1, line, core * 0.4, core + fade * 0.4, _mud * strength)
 
 
-func _stamp(layer: int, line: Array, core: float, fade: float, strength: float) -> void:
+func _stamp(layer: int, line: Array, core: float, fade: float, strength: float, deeper: bool = false) -> void:
 	for i: int in line.size() - 1:
 		var a: Vector2 = line[i]
 		var b: Vector2 = line[i + 1]
 		var box: Rect2 = Rect2(a, Vector2.ZERO).expand(b).grow(core + fade + 0.5)
 		_each(box, func(p: Vector2, index: int) -> void:
 			var d: float = p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) + _noise.get_noise_2dv(p) * minf(0.5, fade * 0.6)
-			_layers[layer][index] = maxf(_layers[layer][index], strength * (1.0 - smoothstep(core, core + fade, d))))
+			var here: float = strength * (1.0 - smoothstep(core, core + fade, d))
+			_layers[layer][index] = _layers[layer][index] + here if deeper else maxf(_layers[layer][index], here))
 
 
 ## Under the eaves: a wet line where the thatch drips, and nobody walks against the wall.

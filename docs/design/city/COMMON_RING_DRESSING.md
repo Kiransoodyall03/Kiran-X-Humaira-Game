@@ -32,7 +32,35 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
   - Worst view now: 7.7 ms at 1,462 MHz and 87 °C (street bridge; 9.3 ms before at about the same clock). That is inside the 8.5 ms planned, with 3.3 ms left for people up to the 11 ms planned.
   - What remains there: surfaces 2.2 ms, shadows about 2.5 ms in all, depth 0.7 ms. Untouched, because they would change the look: two shadow steps instead of four (0.5 to 0.7 ms), softer half-size shadows (0.5 to 0.6 ms), no plant shadows (0.5 to 1.0 ms), drawing at 71% of the resolution each way (about 2 ms with the old filter).
 
+- **Wind and weather (29 December 2026, asked for by Kiran).** Both city rings.
+  - One wind for everything, `scripts/world/wind.gd` (autoload `Wind`): gusts travel over the land, so grass, leaves, washing and smoke answer one after another. It veers and swells slowly. Zone 01 and the sandbox get the calm breeze.
+  - `scripts/world/city_weather.gd`: rain that slants with the wind, splashes, dripping eaves, rings on water, blown leaves, drifting clouds. Showers rise and ease every 80 seconds. Rain stops at roofs, and the ground under them stays dry, by a height map made with rays in the level's first second or so.
+  - **L** now drifts to the next light in 14 seconds instead of jumping. The ground soaks in 15 seconds and dries in 75. The sun sets before it rises somewhere else.
+  - Each light's file in `data/world/` has its own `rain`, `wind`, `gusts` and `cloud_cover`.
+  - Cost: none that could be measured (slowest views 6.6 ms dry, 6.3 ms in the rain, at about 1,700 to 1,800 MHz).
+
+- **Night (29 December 2026, asked for by Kiran).** About 9 pm, both city rings. **L** and the probe's `mood=` now go 0 evening, 1 night, 2 morning mist, 3 rain.
+  - `shaders/city_sky.gdshader`: a moon three days before full that casts the shadows, stars that twinkle, a faint Milky Way.
+  - `scripts/world/city_windows.gd`: windows glow in four of five homes with a small lamp in front; torches on the stronghold; lights in the far streets. The three empty houses stay dark. Hens and birds go to roost.
+  - Each light's file has its own `night`, `moon` and `windows`; windows also glow a little in the other three lights.
+  - Cost: none that could be measured (slowest view 6.3 ms, evening 6.5 ms).
+
+- **Cramped corner, a trial (29 December 2026, for Kiran to judge).** Kiran wants the feeling of the village in Sekiro's opening: cramped, poor, unkept. Built at the market's mouth only (East, u 1 to 17, r 136 to 158); the feeling, not its layouts or models.
+  - `scenes/world/city/_build/squeeze.py` builds a roof thrown across the side way, five lofts on the thatch, two patched porches, a shed in a crack, roof racks and torn mats under eaves; `damage.py` a slumped roof. Their collision is written by hand in the `.tscn` of the same name.
+  - The street there is 4.2 m wide instead of 6.2, the side way 4.1 instead of 5.4. The lofts hang above 3.3 m.
+  - Views in the probe: `mouth`, `passage`, `mouth_back`.
+- **Cramped, the whole ring (29 December 2026, after Kiran's "yes, keep going").**
+  - **Wood and straw weather:** rain streaks, rising damp and rotten patches in `city_timber.gdshader` and `city_surface.gdshader`, by one number, `grime` (0.85; the three better-off houses 0.5). The Outer ring's houses share these materials and get it too.
+  - **Ground:** paths are wetter in the middle, and potholes with standing water lie along the guard loops, the market street and the rows' cut-through (`paint_ground.gd`, Common ring only).
+  - **Rooms on stilts** (`stack_small`, `stack_small_b`, `stack_big` in `squeeze.py`): 20 of them through the roofs of sheds and lean-tos. These did the most: the sheds are 2 m high, so she used to look over them.
+  - **Also new:** 12 lofts, 4 roofs across gaps, 2 porches, 8 sheds in cracks, 7 more sheds and lean-tos in ways that were too wide; more clutter and weeds, torn mats on ten more houses.
+  - **Left open on purpose:** the river mouth, the shrine's square and the workshop yard. Fights need room.
+  - **None near the shut yard.** A sprinting jump off a 4.7 m roof carries 8.4 m before it drops below the top of a 3 m fence. The city test measures it for every loft and room.
+  - **Review found and fixed:** a backyard at E -30, 157 she could drop into but not leave (older than this work; a crate now stands there), porches she could not step onto, a shed that squeezed the rows' cut-through to 1.2 m, smeared grain on half the boards.
+  - **Speed at 1080p:** slowest view 7.5 ms in the evening, 7.7 ms at night (limit 8.5).
+
 ## Choices made without asking
+- Cramped ring: the Outer ring's houses get the same dirt, because the materials are shared.
 - She can run over nearly all the roofs: in a town this tight they join up. The shut gate stays shut.
 - The market has five long houses and eight stalls, and its tower stands 2 m further left, to keep the stronghold in view.
 - The shrine gate turns from bright red to weathered wood, in every level.
@@ -61,6 +89,9 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 - Invented, not dug up: a well pole this early, yellow cloth, a bridge made of a living tree, straw caps over smoke holes, propped window flaps, pitch on house walls.
 
 The four studies below are the source for sizes. Where they differ from the street plan or the table above, the plan wins.
+- Cramped corner: three of the market's long houses turned 2 to 3 degrees, four of its households are poorer people now, and weeds stand thicker in the whole market.
+- Night: the moon is four times its real size, the sky brighter than real, so she can see to fight.
+- Weather: the grey light "after rain" now rains, in showers. The weather never changes by itself, only with L. The wind moves things you see; it does not push her, enemies or loose objects.
 
 # Study 1: art direction
 

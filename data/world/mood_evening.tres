@@ -21,3 +21,4 @@ sun_scatter = 0.25
 contrast = 1.05
 saturation = 1.1
 lamp_energy = 2.5
+windows = 0.6

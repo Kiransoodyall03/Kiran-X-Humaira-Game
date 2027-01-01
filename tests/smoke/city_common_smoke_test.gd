@@ -9,6 +9,8 @@ extends SceneTree
 ## teleport) the street, rooftop and river routes from the outer gate to the middle gate.
 ## Also checks each kind of small house and the three better-off houses: the model, shared materials
 ## and LODs are there, the ridge sits on the collision roof and the wall box has its size; that the scenery is there and blocks nothing it shouldn't;
+## that the market's mouth is tight but passable, with its lofts above her camera;
+## that rain stops at roofs and one weather drifts into the next;
 ## and that the ground she sees, walks on and that was painted are the same, with nothing hanging above it. Fails on any engine/script error, and on a frame-budget timeout instead of hanging.
 ## Run from the project folder, after `--import` if the house assets or its shader changed
 ## (--script never imports):
@@ -70,6 +72,7 @@ func _run() -> void:
 	_nav = _gp.get_node("Navigation") as ZoneNavigation
 	await _wait_for_navigation()
 	_expect((_player.get_node("Rest") as PlayerRest).respawn_shrine == _shrine, "the plaza shrine is the start respawn point")
+	await _test_weather(level.get_node("TEMP_PlaceholderLighting") as Node3D)
 	_test_houses()
 	_test_navmeshes()
 	_test_scenery(level.get_node("CityCommon_Scenery"), ["WedgeEast/Floor_East", "WedgeWest/Floor_WestBank", "WedgeWest/Floor_MidBank", "WedgeWest/Floor_RiverBed"])
@@ -96,7 +99,52 @@ func _run() -> void:
 	await _test_roots(level.get_node("CityCommon_Scenery"))
 	_test_overhead(level.get_node("CityCommon_Scenery/Overhead"))
 	_test_homes(level.get_node("CityCommon_Scenery/Homes"))
+	_test_squeeze()
 	_finish()
+
+
+func _test_weather(light: Node3D) -> void:
+	var weather: Node3D = light.get_node("Weather") as Node3D
+	var wind: Node = root.get_node("Wind") # by path: --script compiles this before autoloads have names
+	var moods: Array = light.get("moods")
+	var tries: int = 0
+	while not weather.roofs_mapped() and tries < 300:
+		tries += 1
+		await physics_frame
+	_expect(weather.roofs_mapped(), "the roofs are mapped for the rain (%d frames)" % tries)
+	var house: Node3D = _gp.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path == HOUSES[0])[0] as Node3D
+	var street: Vector3 = _player.global_position
+	_expect(weather.roof_at(house.global_position) > house.global_position.y + 2.5, "rain stops at a house's roof (%.1f)" % weather.roof_at(house.global_position))
+	_expect(absf(weather.roof_at(street) - street.y) < 1.0, "and reaches the open street (%.1f, she stands at %.1f)" % [weather.roof_at(street), street.y])
+	var wall: Node3D = _gp.get_node("Boundary_Invisible/East/BankShape") as Node3D
+	var wet_wall: bool = true
+	for u: int in range(-20, 21):
+		wet_wall = wet_wall and weather.roof_at(wall.global_transform * Vector3(u, 0.0, 0.0)) < 8.5
+	_expect(wet_wall, "rain falls through the invisible walls")
+	var dripping: int = weather.find_children("*", "MultiMeshInstance3D", false, false).size()
+	_expect(dripping == 4, "rain, splashes, leaves and eave drips are there (%d)" % dripping)
+	light.show_mood(0)
+	_expect(weather.rain_now() == 0.0, "the evening is dry")
+	light.mood = 3
+	light._process(light.CHANGE_SECONDS * 0.4)
+	_expect(weather.rain > 0.05 and weather.rain < 0.95 and wind.strength > moods[0].wind and wind.strength < moods[3].wind, "rain and wind come on gradually (rain %.2f, wind %.2f)" % [weather.rain, wind.strength])
+	light._process(light.CHANGE_SECONDS)
+	_expect(is_equal_approx(weather.rain, moods[3].rain) and is_equal_approx(wind.strength, moods[3].wind), "and arrive (rain %.2f, wind %.2f)" % [weather.rain, wind.strength])
+	weather._process(weather.SOAK_SECONDS / 3.0)
+	_expect(weather.wet_now() > 0.05 and weather.wet_now() < 0.5, "the ground takes longer to soak (%.2f)" % weather.wet_now())
+	weather._process(weather.SOAK_SECONDS)
+	_expect(is_equal_approx(weather.wet_now(), moods[3].wetness), "and soaks through (%.2f)" % weather.wet_now())
+	light.show_mood(0)
+	var windows: Node3D = light.get_node("Windows") as Node3D
+	light.show_mood(1)
+	_expect(moods[1].night == 1.0 and windows.count() >= 25, "windows light the streets at night (%d)" % windows.count())
+	var dark: int = 0
+	for home: String in Homes.HOMES:
+		if Homes.HOMES[home][0] == "empty":
+			var dead: Node3D = _gp.find_child(home, true, false) as Node3D
+			dark += int(dead != null and not windows.at_home(dead.global_position))
+	_expect(dark == 2, "nobody lights a fire in the empty houses (%d dark)" % dark)
+	light.show_mood(0)
 
 
 func _test_houses() -> void:
@@ -510,6 +558,60 @@ func _test_overhead(overhead: Node) -> void:
 	_expect(ropes >= 10 and cloths.size() > ropes and low.is_empty(), "nothing over the streets hangs below 3.3 m, and %d ropes are tied at both ends (not: %s)" % [ropes, low])
 
 
+## The market's mouth is tight, but she and the guards fit through, and what was built out over it is above her camera.
+func _test_squeeze() -> void:
+	var low: Array[String] = []
+	var built_out: int = 0
+	for body: Node in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
+		var shapes: Array[Node] = body.find_children("*", "CollisionShape3D", true, false)
+		if body.get_parent().name != "Buildings" or shapes.is_empty() or shapes.any(func(s: CollisionShape3D) -> bool: return not s.shape is ConvexPolygonShape3D):
+			continue
+		built_out += 1
+		for shape: CollisionShape3D in shapes:
+			for p: Vector3 in (shape.shape as ConvexPolygonShape3D).points:
+				if (shape.global_transform * p).y < 3.3 and not low.has(String(body.name)):
+					low.append(String(body.name))
+	_expect(built_out == 22 and low.is_empty(), "the %d lofts and roofs built out over the street hang above 3.3 m (not: %s)" % [built_out, low])
+	var east: Transform3D = (_gp.get_node("NavSource/WedgeEast") as Node3D).global_transform
+	var tight: Array[String] = []
+	for way: Array in [[Vector3(10, 0.2, 145), Vector3.RIGHT, 3.9], [Vector3(10, 0.2, 147), Vector3.RIGHT, 3.9], [Vector3(10, 0.2, 151), Vector3.RIGHT, 3.9], [Vector3(3, 0.2, 141), Vector3.BACK, 4.0]]:
+		var wide: float = 0.0
+		for side: float in [-1.0, 1.0]:
+			var from: Vector3 = east * (way[0] as Vector3)
+			var ray := PhysicsRayQueryParameters3D.create(from, from + east.basis * (way[1] as Vector3) * side * 12.0, 1)
+			var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(ray)
+			wide += 99.0 if hit.is_empty() else from.distance_to(hit["position"])
+		if wide < (way[2] as float) or wide > 5.0:
+			tight.append("%.2f m at %s" % [wide, way[0]])
+	_expect(tight.is_empty(), "the market's mouth is 4 to 5 m wide (not: %s)" % [tight])
+	var fences: Array[Node] = _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false).filter(func(b: Node) -> bool: return b.name.contains("YardFence"))
+	var near: Array[String] = []
+	var stacks: int = 0
+	for body: Node3D in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
+		var kind: String = body.scene_file_path.get_file()
+		if not (kind.begins_with("stack_") or kind.begins_with("loft_")):
+			continue
+		if kind.begins_with("stack_"):
+			stacks += 1
+			if not body.get_parent().get_children().any(func(b: Node3D) -> bool: return b != body and b.position.distance_to(body.position) < 0.1):
+				near.append("%s stands on no shed" % body.name)
+		for fence: Node3D in fences:
+			for shape: CollisionShape3D in fence.find_children("*", "CollisionShape3D", true, false):
+				if shape.shape is BoxShape3D:
+					var half: Vector3 = (shape.shape as BoxShape3D).size / 2.0
+					var gap := INF
+					for roof: Node in body.find_children("*", "CollisionShape3D", true, false):
+						if (roof as CollisionShape3D).shape is ConvexPolygonShape3D:
+							for p: Vector3 in ((roof as CollisionShape3D).shape as ConvexPolygonShape3D).points:
+								var edge: Vector3 = (roof as CollisionShape3D).global_transform * p
+								var at: Vector3 = shape.global_transform.affine_inverse() * edge
+								gap = minf(gap, _flat(shape.global_transform * at.clamp(-half, half) - edge).length())
+					if gap < 8.4 and not near.has(String(body.name)): # as far as a sprinting jump off a 4.7 m roof carries before it drops below the fence's top
+						near.append(String(body.name))
+						print("       %s is %.1f m from %s" % [body.name, gap, fence.name])
+	_expect(fences.size() > 5 and stacks == 20 and near.is_empty(), "%d rooms stand on sheds, and none is a jump away from the shut yard (not: %s)" % [stacks, near])
+
+
 ## Something solid other than the ground within `reach`. A ray from inside a wall doesn't see the wall, so ask for a shape.
 func _in_the_way(at: Vector3, reach: float) -> bool:
 	var q := PhysicsShapeQueryParameters3D.new()
@@ -599,21 +701,18 @@ func _test_pockets() -> void:
 			var middle: Vector2 = Vector2.ZERO
 			for cell: Vector2i in pocket:
 				middle += Vector2(cell) * step / pocket.size()
-			var at: Vector3 = Vector3(middle.x, 0.0, middle.y).rotated(Vector3.UP, deg_to_rad(wedge))
-			if pocket.size() < 8 or pocket.size() > 6000 or _roofed(at):
+			if pocket.size() < 8 or pocket.size() > 6000 or not pocket.any(func(cell: Vector2i) -> bool: # nowhere she fits in from above
+					return [2.4, 3.9, 5.4].all(func(high: float) -> bool:
+						her.transform = Transform3D(Basis.IDENTITY, Vector3(cell.x * step, high, cell.y * step).rotated(Vector3.UP, deg_to_rad(wedge)))
+						return space.intersect_shape(her, 1).is_empty())):
 				continue
 			pockets += 1
 			var way_out: bool = steps.any(func(b: Node) -> bool:
 				return pocket.any(func(cell: Vector2i) -> bool:
-					return _flat((b as Node3D).global_position - Vector3(cell.x * step, 0.0, cell.y * step).rotated(Vector3.UP, deg_to_rad(wedge))).length() < 1.6))
+					return _flat((b as Node3D).global_position - Vector3(cell.x * step, 0.0, cell.y * step).rotated(Vector3.UP, deg_to_rad(wedge))).length() < 1.35))
 			if not way_out:
 				trapped.append("wedge %d u %.1f r %.1f (%d cells)" % [wedge, middle.x, middle.y, pocket.size()])
 	_expect(trapped.is_empty(), "she can climb out of every closed gap between houses (%d gaps, not: %s)" % [pockets, trapped])
-
-
-## Whether something solid covers this spot: then she can't fall into it.
-func _roofed(at: Vector3) -> bool:
-	return not _ray(at + Vector3.UP * 12.0, at + Vector3.UP * 1.9).is_empty()
 
 
 func _test_closed_shortcut() -> void:

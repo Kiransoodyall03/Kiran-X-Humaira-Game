@@ -4,6 +4,9 @@ render_mode unshaded, depth_draw_never;
 // towards the outer gate (the mesh's +Z). Foam gathers where it is thinnest.
 
 #include "res://shaders/land_haze.gdshaderinc"
+#include "res://shaders/wind.gdshaderinc"
+#include "res://shaders/weather.gdshaderinc"
+#include "res://shaders/rain_ripples.gdshaderinc"
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable; // its alpha
@@ -30,7 +33,10 @@ void fragment() {
 	float deep = max(VERTEX.z - behind.z / behind.w, 0.0) * abs(view.y); // straight down, not along the look
 	vec2 p = across_along;
 	float n = ripple(p);
-	vec2 slope = vec2(ripple(p + vec2(0.06, 0.0)) - n, ripple(p + vec2(0.0, 0.12)) - n) * 0.7;
+	vec2 slope = vec2(ripple(p + vec2(0.06, 0.0)) - n, ripple(p + vec2(0.0, 0.12)) - n) * (0.55 + 0.3 * gust_at(at.xz));
+	if (rain > 0.0 && roof_over(at.xz) < at.y + 0.9) { // not under bridges and roofs; a well's rim is lower than that
+		slope += rain_rings(at.xz, rain, TIME) * 0.35 * (1.0 - smoothstep(6.0, 22.0, -VERTEX.z));
+	}
 	vec3 face = normalize(vec3(-slope.x, 1.0, -slope.y));
 	vec3 sky = sky_behind(normalize(reflect(view, normalize(mat3(MODEL_MATRIX) * face)) + vec3(0.0, 0.02, 0.0)));
 	float mirror = 0.06 + 0.80 * pow(1.0 - max(dot(-view, face), 0.0), 3.0);

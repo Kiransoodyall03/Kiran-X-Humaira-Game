@@ -4,6 +4,7 @@ render_mode cull_back;
 // greyness and texture position come from where it stands, as in city_surface.gdshader (thatch), so copies batch into one draw.
 
 global uniform float wetness; // 1 = just after rain
+global uniform float windows; // hearth light behind the panes, 0-1
 uniform sampler2DArray albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -11,6 +12,7 @@ uniform float normal_strength : hint_range(0.0, 2.0) = 0.6;
 uniform float eave_height = 2.55;
 uniform float eave_shade : hint_range(0.0, 1.0) = 0.35; // dark under the eaves
 uniform float age_max : hint_range(0.0, 1.0) = 1.0; // the greyest a copy can get: lower for better-kept houses
+uniform float grime : hint_range(0.0, 1.0) = 0.85; // rain streaks, soot and rot on upright wood: lower for better-kept houses
 uniform float board_bands = 6.0; // the first N board bands (0.07 of the sheet each) trade places per house
 
 // Wood looks, in the order wood_looks.py paints the layers. FOOT = linear colour the wall's foot turns to, and how high.
@@ -20,6 +22,11 @@ const float TOP[8] = float[](0.0, 0.10, 0.0, 0.0, 0.75, 0.15, 0.15, 0.0); // smo
 const int ANY[8] = int[](0, 0, 0, 0, 1, 1, 1, 7); // timber that stands on no building's spot
 uniform sampler2D look_map : filter_nearest, repeat_disable, hint_default_black; // R8, two pixels a metre: 0 = no building, else look + 1
 uniform vec2 look_origin = vec2(-90.0, 70.0); // world x, z of its first pixel
+// These three also in scripts/world/city_windows.gd, which hangs a lamp before each lit pane.
+const float PANE_V = 0.989; // the dark window panes' place on the sheet
+const float AT_HOME = 0.8;
+const float SALT = 885.0;
+varying flat float lit; // 0 = nobody home, else how bright
 varying flat vec3 house;
 varying flat float look;
 varying flat vec4 foot;
@@ -49,6 +56,7 @@ void vertex() {
 	look = float(n_look);
 	foot = FOOT[n_look];
 	top_dark = TOP[n_look];
+	lit = step(hash(cell + SALT), AT_HOME) * (0.75 + 0.5 * house.z);
 	model_pos = VERTEX;
 	up = normalize(MODEL_NORMAL_MATRIX * NORMAL).y;
 }
@@ -64,9 +72,19 @@ void fragment() {
 	float under_eave = smoothstep(eave_height - 0.55, eave_height, model_pos.y) * (1.0 - step(0.3, up));
 	a *= mix(1.0, 1.0 - eave_shade, under_eave * step(model_pos.y, eave_height + 0.05));
 	a *= mix(1.0, 0.5, smoothstep(0.6, 0.8, -up)); // undersides
+	float upright = grime * (1.0 - step(0.3, abs(up)));
+	float across = model_pos.x + model_pos.z;
+	float runs = smoothstep(0.42, 0.80, noise(vec2(across * 5.5 + house.x * 90.0, model_pos.y * 0.45))) * smoothstep(0.2, 1.8, model_pos.y);
+	float rot = 1.0 - smoothstep(0.0, 0.5, model_pos.y - 0.5 * noise(vec2(across * 1.6 + house.y * 70.0, 3.0))); // rising damp, gone at 1 m: pieces for roofs are modelled above that
+	a *= 1.0 - upright * (0.14 + 0.38 * runs + 0.34 * rot);
 	ALBEDO = a * (1.0 - 0.35 * wetness);
 	AO = orm.r;
-	ROUGHNESS = orm.g * (1.0 - 0.45 * wetness * step(0.3, up));
+	ROUGHNESS = orm.g * (1.0 - max(0.45 * wetness * step(0.3, up), 0.30 * upright * rot));
+	if (windows * lit > 0.0 && abs(1.0 - UV.y - PANE_V) < 0.002 && abs(up) < 0.3) {
+		float glow = 0.55 + 0.6 * noise(vec2(model_pos.x + model_pos.z, model_pos.y) * 5.0); // things stand in front of the fire
+		glow *= 1.0 + 0.10 * sin(TIME * 7.3 + house.x * 40.0) + 0.07 * sin(TIME * 11.9 + house.y * 60.0);
+		EMISSION = vec3(1.0, 0.50, 0.17) * 1.5 * glow * lit * windows;
+	}
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_strength;
 }

@@ -15,6 +15,8 @@ uniform sampler2D mask_tex : filter_linear_mipmap, repeat_disable;
 uniform vec4 mask_rect = vec4(0.0); // west edge, north edge, width, depth in metres; 0 = no mask, use `plain`
 uniform vec3 plain = vec3(0.45, 0.15, 0.0);
 global uniform float wetness; // the whole level: 1 = just after rain
+#include "res://shaders/weather.gdshaderinc"
+#include "res://shaders/rain_ripples.gdshaderinc"
 uniform float relief : hint_range(0.0, 1.0) = 0.0; // 1 = the mask's alpha is the ground's height in metres, and g of 1 or more is standing water
 uniform float metres_per_tile = 2.0;
 uniform float normal_strength : hint_range(0.0, 2.0) = 0.9;
@@ -54,6 +56,7 @@ void fragment() {
 	float mid = blotch(p.yx * 0.21 + 0.37, 5.0);
 
 	vec3 what = plain;
+	float damp = wetness * (1.0 - smoothstep(0.9, 1.5, roof_over(pos.xz + (vec2(mid, broad) - 0.5) * 0.9) - pos.y)); // dry under roofs and eaves
 	float dip = 0.0; // metres below the ground round it
 	float touch = 0.0; // something stands on the ground here
 	if (mask_rect.z > 0.0) {
@@ -79,7 +82,7 @@ void fragment() {
 		what = vec3(0.35, smoothstep(1.6, 2.5, deep), smoothstep(1.3, 1.7, deep + mid * 0.6));
 	}
 	float trodden = what.r;
-	float wet = max(clamp(what.g * (0.55 + broad * 0.9) + dip * 2.0, 0.0, 1.0), max(bed, wetness * 0.75 * float(!upright)));
+	float wet = max(clamp(what.g * (0.55 + broad * 0.9) + dip * 2.0, 0.0, 1.0), max(bed, damp * 0.75 * float(!upright)));
 
 	float smear = relief * 2.0; // after rain the cracks are closed; `fine` below brings the grain back
 	vec4 clay = texture(clay_tex, p, smear);
@@ -124,7 +127,7 @@ void fragment() {
 
 	float pool = upright ? 0.0 : smoothstep(0.0, 0.08, wet * 1.4 - height * 0.9 + (mid - 0.5) * 0.8 - mix(0.6, 0.15, puddles)) * (1.0 - bed);
 	if (relief > 0.0) {
-		pool = upright ? 0.0 : smoothstep(0.98, 1.05, what.g + (0.5 - height) * 0.16 + wetness * (0.22 + dip * 2.0)) * (1.0 - bed);
+		pool = upright ? 0.0 : smoothstep(0.98, 1.05, what.g + (0.5 - height) * 0.16 + damp * (0.27 + 0.05 * rain + dip * 2.0)) * (1.0 - bed);
 	}
 	a *= 1.0 - clamp(dip * 2.4, 0.0, 0.34); // dips hold damp and shade, humps dry to a pale crust
 	a = mix(a, vec3(dot(a, vec3(0.33))) * vec3(1.45, 1.22, 0.92), clamp(-dip * 3.0, 0.0, 0.35) * (1.0 - wet) * (1.0 - green));
@@ -144,5 +147,9 @@ void fragment() {
 	n *= normal_strength * (1.0 - pool);
 	face = normalize(mix(face, vec3(0.0, 1.0, 0.0), pool * relief)); // water lies level
 	vec3 bump = normalize(face + side * n.x + along * n.y);
+	if (rain > 0.0 && water > 0.0) {
+		vec2 rings = rain_rings(pos.xz, rain, TIME) * 0.28 * (1.0 - smoothstep(6.0, 22.0, -VERTEX.z));
+		bump = normalize(bump + vec3(-rings.x, 0.0, -rings.y));
+	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(bump, 0.0)).xyz);
 }

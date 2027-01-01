@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://data/world/mood_mist.tres" id="4"]
 [ext_resource type="Script" path="res://scripts/world/light_mood.gd" id="5"]
 [ext_resource type="Shader" path="res://shaders/city_sky.gdshader" id="6"]
+[ext_resource type="Script" path="res://scripts/world/city_weather.gd" id="7"]
+[ext_resource type="Resource" path="res://data/world/mood_night.tres" id="8"]
+[ext_resource type="Script" path="res://scripts/world/city_windows.gd" id="9"]
 
 [sub_resource type="ShaderMaterial" id="sky_material"]
 shader = ExtResource("6")
@@ -25,7 +28,7 @@ adjustment_enabled = true
 
 [node name="CityLight" type="Node3D"]
 script = ExtResource("1")
-moods = Array[ExtResource("5")]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+moods = Array[ExtResource("5")]([ExtResource("2"), ExtResource("8"), ExtResource("4"), ExtResource("3")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
@@ -33,3 +36,9 @@ environment = SubResource("environment")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 shadow_enabled = true
 directional_shadow_max_distance = 100.0
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="Windows" type="Node3D" parent="."]
+script = ExtResource("9")

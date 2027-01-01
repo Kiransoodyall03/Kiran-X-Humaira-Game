@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_porch_patched.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(4.2, 0.3, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="s1"]
+points = PackedVector3Array(2.2, 2.45, -1.05, -2.2, 2.45, -1.05, 2.2, 2.65, -1.05, -2.2, 2.65, -1.05, 2.2, 2.3, 1.05, -2.2, 2.3, 1.05, 2.2, 2.5, 1.05, -2.2, 2.5, 1.05)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(1.6, 1.75, 0.12)
+
+[node name="PorchPatched" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="DeckShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("s0")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")
+
+[node name="ScreenShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.175, 0.62)
+shape = SubResource("s2")
