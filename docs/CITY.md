@@ -117,6 +117,10 @@ graph LR
   SC -.opens back to.-> SH[Rope-tree shrine]
 ```
 
+**Since 2 January 2027 it is a ring of camps:** tents round fires, a ruined street along the wall, stalls, pens and defences at the gap. What, why and how to rebuild it: [OUTER_RING_CAMPS](design/city/OUTER_RING_CAMPS.md). Its buildings are placed by `scenes/world/city/_build/layout_outer.gd`; run `build_outer.sh` in the same folder after changing it. The picture below is the older greybox.
+
+**To look around:** press **Esc** in any level and pick an area (`scripts/ui/level_menu.gd`).
+
 ![Outer ring greybox](design/city/greybox_outer.png)
 
 Greybox checks (all in `tests/smoke/city_outer_smoke_test.gd`):
