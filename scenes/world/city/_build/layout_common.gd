@@ -68,6 +68,37 @@ const LOOKS := {
 	"shed_low_3x2": {"East": "7445040570055025474172", "West": "75510747170714127777"},
 	"storehouse": {"East": "3201772303170", "West": "232"},
 }
+## What the walls of each building in LOOKS are made of, in the same order (Kiran, 2027-01-02: too much wood; the trade decides):
+## 0 boards, 1 fieldstone, 2 stone foot and boards, 3 stone foot and clay, 4 clay, 5 cobbles set in clay, 6 cobble foot and reed, 7 reed.
+## Frames, doors and roofs stay timber and thatch. Rooms on stilts take it from the shed below them, so those sheds are never all stone.
+const MATS := {
+	"house_long": {"East": "42301"},
+	"roof_gap": {"East": "0000", "West": "0"},
+	"porch_patched": {"East": "47", "West": "77"},
+	"crack_shed": {"East": "77074", "West": "7447"},
+	"loft_open": {"East": "47777", "West": "477"},
+	"loft_shut": {"East": "004740", "West": "440"},
+	"house_mid_corner": {"East": "355"},
+	"house_mid_hood": {"East": "66", "West": "1"},
+	"house_mid_lean": {"East": "0"},
+	"house_small": {"East": "14", "West": "0"},
+	"house_small_grass": {"East": "6765", "West": "31"},
+	"house_small_low": {"East": "71", "West": "7"},
+	"house_small_old": {"East": "445", "West": "65"},
+	"house_fallen": {"West": "5"},
+	"house_small_side": {"East": "232", "West": "2736457163"},
+	"house_small_side_tall": {"East": "16", "West": "51244"},
+	"house_small_tall": {"East": "5", "West": "23"},
+	"lean_to_3x4": {"East": "5363526256", "West": "2134512615654133"},
+	"lean_to_4x3": {"East": "1233326161363", "West": "652315327535"},
+	"river_house": {"West": "0"},
+	"river_house_net": {"West": "00"},
+	"river_house_reed": {"West": "0"},
+	"shed_low_3x2": {"East": "6166251131137314566562", "West": "76537611412631207135"},
+	"storehouse": {"East": "4242002242400", "West": "224"},
+}
+## The workshops: weaver clay, basket maker reed, woodworker boards, potter fieldstone.
+const WORKSHOP_MATS := {"Roof_A": 4, "Roof_B": 7, "Roof_C": 0, "Roof_Yard": 1}
 ## Over the streets, looks only (place_common.gd hangs them): [model, wedge, u, height, r, turn, size]. Nothing lower than 3.3 m where people walk.
 const OVERHEAD := [
 	["cloth_line_red", "East", 10.0, 4.95, 130.6, 0.0, 1.0], ["cloth_line_red", "East", 10.0, 4.95, 135.6, 2.0, 1.0], ["cloth_line_red", "East", 10.1, 4.95, 146.3, -3.0, 1.0],
@@ -76,11 +107,12 @@ const OVERHEAD := [
 ]
 ## What gathers against walls, looks only: [kind, wedge, u, r, turn], its back to the wall at turn 0 = -r.
 const MESS := [
+	["forge", "East", 19.35, 155.4, 90], # the smith, E_HouseLong_04
 	["jars", "East", 6.0, 137.6, 90], ["poles", "East", 5.54, 144.35, 93], ["baskets", "East", 14.0, 135.2, -90], ["baskets", "East", 12.1, 148.4, -90],
 	["baskets", "East", 2.0, 116.4, 90], ["jars", "East", -0.4, 117.6, 0], ["jars", "East", 1.9, 110.2, 90], ["poles", "East", 1.7, 104.2, 90], ["clay", "West", 25.15, 94.8, -75],
 ]
 ## Hearths that burn, besides every smoke hole in homes.gd: [wedge, u, height, r, size, how much thicker]; size 0.1 = 9 m of smoke.
-const SMOKE := [["East", 26.9, 5.3, 128.5, 0.12],
+const SMOKE := [["East", 16.7, 5.25, 156.2, 0.14, 1.6], ["East", 26.9, 5.3, 128.5, 0.12],
 	["East", 16.6, 5.25, 134.7, 0.10], ["East", -7.5, 5.9, 128.5, 0.10], ["East", -9.2, 5.25, 146.2, 0.10], ["West", 18.0, 5.9, 129.5, 0.10], ["West", 10.4, 5.25, 128.5, 0.10], ["West", -24.8, 5.73, 156.7, 0.10], ["West", -11.5, 5.25, 126.3, 0.10],
 	["West", 7.5, 0.6, 104.5, 0.18, 2.2]] # the last one is the firing mound
 ## The workshops with their walkable roofs, and everything that crosses the river or closes it, under NavSource/WedgeWest (walked on) or Blockers/WedgeWest:
@@ -127,8 +159,13 @@ func _initialize() -> void:
 				gp.free()
 				quit(1)
 				return
+			if (MATS[piece].get(side, "") as String).length() != (LOOKS[piece][side] as String).length():
+				push_error("MATS needs one digit for every %s in %s" % [piece, side])
+				gp.free()
+				quit(1)
+				return
 	var count := 0
-	var looks := Image.create(360, 240, false, Image.FORMAT_R8) # two pixels a metre from world x -90, z 70: 0 = no building, else look + 1
+	var looks := Image.create(360, 240, false, Image.FORMAT_R8) # two pixels a metre from world x -90, z 70: 0 = no building, else look + 1 + 16 x what its walls are made of
 	for piece: String in PIECES:
 		var scene := load("res://scenes/world/%s/%s.tscn" % ["scenery" if piece == "gourd_shelf" else "city", piece]) as PackedScene
 		for side: String in PIECES[piece]:
@@ -143,7 +180,10 @@ func _initialize() -> void:
 				count += 1
 				if LOOKS.has(piece):
 					var spot: Vector3 = _wedge(side) * body.position
-					looks.set_pixel(roundi((spot.x + 90.0) * 2.0), roundi((spot.z - 70.0) * 2.0), Color8(int((LOOKS[piece][side] as String)[i]) + 1, 0, 0))
+					looks.set_pixel(roundi((spot.x + 90.0) * 2.0), roundi((spot.z - 70.0) * 2.0), Color8(int((LOOKS[piece][side] as String)[i]) + 1 + 16 * int((MATS[piece][side] as String)[i]), 0, 0))
+	for label: String in WORKSHOP_MATS:
+		var spot: Vector3 = _wedge("West") * Vector3(CROSSINGS[label][1], 0.0, CROSSINGS[label][3])
+		looks.set_pixel(roundi((spot.x + 90.0) * 2.0), roundi((spot.z - 70.0) * 2.0), Color8(1 + 16 * (WORKSHOP_MATS[label] as int), 0, 0))
 	var plots: Array[Node] = gp.get_node("Blockers/Plots").get_children()
 	for i: int in plots.size():
 		var label: String = PLOTS.keys()[i]

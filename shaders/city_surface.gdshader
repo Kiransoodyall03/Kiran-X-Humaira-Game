@@ -31,11 +31,14 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
+#include "res://shaders/wall_looks.gdshaderinc"
+
 void vertex() {
 	vec2 cell = round(NODE_POSITION_WORLD.xz * 2.0);
 	house = vec3(hash(cell), hash(cell + 17.0) * age_max, hash(cell + 41.0));
 	UV.x += floor(house.x * 16.0) / 16.0; // sixteenths keep the end-grain discs whole
 	reed = REED[int(hash(cell + 73.0) * 3.99)];
+	WALL_VERTEX
 	model_pos = VERTEX;
 	vec3 n = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	facing = vec2(n.y, smoothstep(0.0, 0.4, dot(n, moss_dir)) * step(0.3, n.y));
@@ -59,9 +62,19 @@ void fragment() {
 	float rot = 1.0 - smoothstep(0.0, 0.5, model_pos.y - 0.5 * noise(vec2(across * 1.6 + house.y * 70.0, 3.0)));
 	float old = smoothstep(0.35, 0.75, noise(model_pos.xz * vec2(0.9, 1.3) + house.zy * 60.0)); // straw gone soft and dark
 	a *= 1.0 - grime * mix(step(0.3, facing.x) * (0.08 + 0.34 * old), 0.16 + 0.34 * runs + 0.34 * rot, wall);
+	float depth = normal_strength;
+	float layer = wall > 0.0 && abs(1.0 - UV.y - 0.635) < 0.176 ? wall_layer(model_pos, house) : -1.0; // the sheet's band for grass panels
+	if (layer >= 0.0) {
+		vec3 bump;
+		a = wall_paint(layer, model_pos, house, wall_along, wall_up, bump) * (1.0 - grime * 0.55 * (0.14 + 0.38 * runs + 0.34 * rot));
+		a *= mix(1.0, 0.65, smoothstep(2.0, 2.55, model_pos.y)); // dark under the eaves
+		NORMAL = normalize(NORMAL + bump);
+		orm = vec3(1.0, 0.95, 0.0);
+		depth = 0.0;
+	}
 	ALBEDO = a * (1.0 - 0.35 * wetness);
 	AO = orm.r;
 	ROUGHNESS = orm.g * (1.0 - 0.45 * wetness * step(0.3, facing.x));
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
-	NORMAL_MAP_DEPTH = normal_strength;
+	NORMAL_MAP_DEPTH = depth;
 }

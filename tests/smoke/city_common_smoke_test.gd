@@ -348,6 +348,10 @@ func _test_homes(homes: Node3D) -> void:
 		var its_map := timber.get_shader_parameter("look_map") as Texture2D
 		var sheets := timber.get_shader_parameter("albedo_tex") as TextureLayered
 		_expect(its_map != null and its_map.resource_path == "res://scenes/world/city/look_map.res" and sheets != null and sheets.get_layers() == 8, "%s has the look map and eight sheets" % path.get_file())
+		for skin: ShaderMaterial in [timber, load(path.replace("timber", "thatch")) as ShaderMaterial]: # boards and grass panels alike
+			for sheet: String in ["wall_tex", "wall_normal_tex"]:
+				var walls := skin.get_shader_parameter(sheet) as TextureLayered
+				_expect(walls != null and walls.get_layers() == 4 and skin.get_shader_parameter("look_map") == its_map, "%s has four walls in %s" % [skin.resource_path.get_file(), sheet])
 	var looks: Image = (load("res://scenes/world/city/look_map.res") as Texture2D).get_image()
 	var wrong: Array[String] = []
 	for kind: String in Layout.LOOKS:
@@ -356,9 +360,16 @@ func _test_homes(homes: Node3D) -> void:
 			for i: int in digits.length():
 				var label: String = "%s_%s_%02d" % [side[0], kind.to_pascal_case(), i]
 				var body := _gp.get_node_or_null("Blockers/Wedge%s/Buildings/%s" % [side, label]) as Node3D
-				if body == null or roundi(looks.get_pixel(roundi((body.global_position.x + 90.0) * 2.0), roundi((body.global_position.z - 70.0) * 2.0)).r * 255.0) != int(digits[i]) + 1:
+				if body == null or roundi(looks.get_pixel(roundi((body.global_position.x + 90.0) * 2.0), roundi((body.global_position.z - 70.0) * 2.0)).r * 255.0) != int(digits[i]) + 1 + 16 * int((Layout.MATS[kind][side] as String)[i]):
 					wrong.append(label)
-	_expect(wrong.is_empty(), "every building has the wood look its table gives it (not: %s)" % [wrong])
+	_expect(wrong.is_empty(), "every building has the wood look and walls its table gives it (not: %s)" % [wrong])
+	var boards: int = 0
+	var all: int = 0
+	for kind: Dictionary in Layout.MATS.values():
+		for digits: String in kind.values():
+			boards += digits.count("0")
+			all += digits.length()
+	_expect(boards * 4 <= all, "at most one building in four is boards only (%d of %d)" % [boards, all])
 	var wanted: int = 0
 	for home: Array in Homes.HOMES.values():
 		wanted += (home[1] as Array).size() + (home[2] as Array).size() + (home[3] as Array).size()

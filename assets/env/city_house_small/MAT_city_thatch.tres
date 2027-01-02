@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_albedo.png" id="2_xjghn"]
 [ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_normal.png" id="3_jfcw6"]
 [ext_resource type="Texture2D" path="res://assets/env/city_house_small/T_city_thatch_orm.png" id="4_thu5m"]
+[ext_resource type="Texture2D" path="res://scenes/world/city/look_map.res" id="5_looks"]
+[ext_resource type="Texture2DArray" path="res://scenes/world/city/textures/T_wall_looks.png" id="6_walls"]
+[ext_resource type="Texture2DArray" path="res://scenes/world/city/textures/T_wall_looks_normal.png" id="7_walln"]
 
 [resource]
 render_priority = 0
@@ -13,3 +16,6 @@ shader_parameter/normal_tex = ExtResource("3_jfcw6")
 shader_parameter/orm_tex = ExtResource("4_thu5m")
 shader_parameter/moss_amount = 0.8
 shader_parameter/wall_tint = 0.6
+shader_parameter/look_map = ExtResource("5_looks")
+shader_parameter/wall_tex = ExtResource("6_walls")
+shader_parameter/wall_normal_tex = ExtResource("7_walln")

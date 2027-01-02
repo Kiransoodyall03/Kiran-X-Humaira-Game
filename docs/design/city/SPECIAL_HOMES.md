@@ -46,6 +46,25 @@ Every building exists in `layout_common.gd` and none is used twice. On paper, 76
 
 **The three homeless people** use `E_ShedLow3x2_19` (Yukue), `E_LeanTo3x4_05` (Yomogi) and `E_ShedLow3x2_17` (Hineri). None of these is used above.
 
+### What each home is built of
+Kiran, 2027-01-02: *too much wood; the trade decides the walls.* **Built in the game** as wall materials on today's houses (`MATS` in `layout_common.gd`). Frames, doors and roofs stay timber and thatch. The sketches above are older and still show boards.
+
+![The smith: stone](walls_smith.png)
+![The stable: stone below, timber above](walls_stable.png)
+
+| Walls | Homes | Why |
+|---|---|---|
+| **Fieldstone** | The smith (`E_HouseLong_04`, new: forge, anvil stone and bellows outside), the potter's workshop, the dues-keeper's counting shed | Fire, and things worth stealing |
+| **Stone foot, boards above** | Stable, butcher, the gang | Hooves, blood and water below; timber above |
+| **Stone foot, clay above** | Dues-keeper, dyer | Can pay for it; splashes |
+| **Clay** | Cloth trader, storyteller, weaver's workshop | Dry and even inside |
+| **Cobbles set in clay** | Bone reader, brewer, the half-fallen house | Cool, and free from the river |
+| **Cobble foot, woven reed above** | Cattle keeper, guardian's mother (she weaves mats) | Made by hand from what grows here |
+| **Woven reed** | Abstainer, the child's den, basket maker's workshop | The cheapest |
+| **Boards** | Woodworker, porter (Nine Doors), houses on posts in the river | Their trade, or too heavy otherwise |
+
+Ordinary neighbours get a mix in which the same wall rarely stands twice side by side. Only 22 of 201 buildings are boards alone. *Sources:* stacked stone is known from burial chambers and clay walls from 5th-century houses; **whole stone houses are our invention.**
+
 ## 3. The butcher: one animal, three doors
 
 ![Butcher, from the street](townspeople/home_butcher.png)

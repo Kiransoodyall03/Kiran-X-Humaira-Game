@@ -45,6 +45,10 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
   - Each light's file has its own `night`, `moon` and `windows`; windows also glow a little in the other three lights.
   - Cost: none that could be measured (slowest view 6.3 ms, evening 6.5 ms).
 
+- **Walls by trade (2 January 2027, asked for by Kiran: "too much wood").** Fieldstone, cobbles in clay, clay plaster and woven reed, alone or as a foot under something else. Which home gets what: [SPECIAL_HOMES](SPECIAL_HOMES.md), section 2.
+  - `wall_looks.py` paints the four sheets; `MATS` in `layout_common.gd` says which building wears which; `shaders/wall_looks.gdshaderinc` lays them over the wall boards and grass panels of the models that are there. No new models and no extra draw calls.
+  - A smith at the market's mouth (`E_HouseLong_04`) with a forge outside (`mess_forge`). Market stalls, tower, palisades and houses on posts stay timber.
+
 - **Cramped corner, a trial (29 December 2026, for Kiran to judge).** Kiran wants the feeling of the village in Sekiro's opening: cramped, poor, unkept. Built at the market's mouth only (East, u 1 to 17, r 136 to 158); the feeling, not its layouts or models.
   - `scenes/world/city/_build/squeeze.py` builds a roof thrown across the side way, five lofts on the thatch, two patched porches, a shed in a crack, roof racks and torn mats under eaves; `damage.py` a slumped roof. Their collision is written by hand in the `.tscn` of the same name.
   - The street there is 4.2 m wide instead of 6.2, the side way 4.1 instead of 5.4. The lofts hang above 3.3 m.

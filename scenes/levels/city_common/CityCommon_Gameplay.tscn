@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://db43dasen8tbu"]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/shrine.tscn" id="1_fb5nb"]
 [ext_resource type="ArrayMesh" path="res://scenes/levels/city_common/ground/east_mesh.res" id="1_ubugd"]
@@ -357,40 +357,40 @@ mesh = ExtResource("8_0lx7e")
 [node name="Shape" type="CollisionShape3D" parent="NavSource/WedgeWest/Floor_RiverBed" unique_id=562266022]
 shape = ExtResource("9_4xohd")
 
-[node name="Bridge_RingStreet" parent="NavSource/WedgeWest" unique_id=200858001 instance=ExtResource("10_pl8lg")]
+[node name="Bridge_RingStreet" parent="NavSource/WedgeWest" unique_id=788551036 instance=ExtResource("10_pl8lg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
 
-[node name="Bridge_Yard" parent="NavSource/WedgeWest" unique_id=1599517624 instance=ExtResource("11_pb05f")]
+[node name="Bridge_Yard" parent="NavSource/WedgeWest" unique_id=111164765 instance=ExtResource("11_pb05f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
 
 [node name="RiverRamp_South" parent="NavSource/WedgeWest" unique_id=1053668655 instance=ExtResource("5_kcq1k")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, -2.7, 126)
 
-[node name="RiverLanding_South" parent="NavSource/WedgeWest" unique_id=1534266678 instance=ExtResource("13_5wlls")]
+[node name="RiverLanding_South" parent="NavSource/WedgeWest" unique_id=1808223834 instance=ExtResource("13_5wlls")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 132.75)
 
 [node name="RiverRamp_Yard" parent="NavSource/WedgeWest" unique_id=1112815432 instance=ExtResource("5_kcq1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -2.7, 98.5)
 
-[node name="RiverLanding_Yard" parent="NavSource/WedgeWest" unique_id=844308308 instance=ExtResource("13_5wlls")]
+[node name="RiverLanding_Yard" parent="NavSource/WedgeWest" unique_id=449617549 instance=ExtResource("13_5wlls")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, -0.1, 91.75)
 
-[node name="Roof_A" parent="NavSource/WedgeWest" unique_id=1951868634 instance=ExtResource("14_eqw6w")]
+[node name="Roof_A" parent="NavSource/WedgeWest" unique_id=951433602 instance=ExtResource("14_eqw6w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 110)
 
-[node name="Roof_B" parent="NavSource/WedgeWest" unique_id=2033691234 instance=ExtResource("15_etqu1")]
+[node name="Roof_B" parent="NavSource/WedgeWest" unique_id=1254541460 instance=ExtResource("15_etqu1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 102)
 
-[node name="Roof_C" parent="NavSource/WedgeWest" unique_id=479911131 instance=ExtResource("16_5j5oo")]
+[node name="Roof_C" parent="NavSource/WedgeWest" unique_id=570493942 instance=ExtResource("16_5j5oo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 94)
 
-[node name="Plank_AB" parent="NavSource/WedgeWest" unique_id=249652723 instance=ExtResource("15_ahcs0")]
+[node name="Plank_AB" parent="NavSource/WedgeWest" unique_id=979284618 instance=ExtResource("15_ahcs0")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 2.2, 106)
 
-[node name="Plank_BC" parent="NavSource/WedgeWest" unique_id=1533368837 instance=ExtResource("16_eqw6w")]
+[node name="Plank_BC" parent="NavSource/WedgeWest" unique_id=1635279509 instance=ExtResource("16_eqw6w")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 2.2, 98)
 
-[node name="Roof_Yard" parent="NavSource/WedgeWest" unique_id=1571741851 instance=ExtResource("19_oue7t")]
+[node name="Roof_Yard" parent="NavSource/WedgeWest" unique_id=27996493 instance=ExtResource("19_oue7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 94)
 
 [node name="RoofRamp_RingStreet" parent="NavSource/WedgeWest" unique_id=1667046358 instance=ExtResource("8_22c0u")]
@@ -399,7 +399,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 118)
 [node name="RoofRamp_Yard" parent="NavSource/WedgeWest" unique_id=1799744305 instance=ExtResource("8_22c0u")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17, 0, 94)
 
-[node name="Crossing_Roofs" parent="NavSource/WedgeWest" unique_id=424695653 instance=ExtResource("18_etqu1")]
+[node name="Crossing_Roofs" parent="NavSource/WedgeWest" unique_id=1269902278 instance=ExtResource("18_etqu1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.2, 94)
 
 [node name="ShortcutGate" parent="NavSource" unique_id=1703579900 instance=ExtResource("9_dvqim")]
@@ -3478,67 +3478,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.55, 0, 129.5)
 [node name="E_Crate1m_00" parent="Blockers/WedgeEast/Buildings" unique_id=1753776612 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 0, 100.75)
 
-[node name="E_Crate1m_01" parent="Blockers/WedgeEast/Buildings" unique_id=1410993812 instance=ExtResource("19_ulj80")]
+[node name="E_Crate1m_01" parent="Blockers/WedgeEast/Buildings" unique_id=1683481045 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 122.75)
 
-[node name="E_Crate1m_02" parent="Blockers/WedgeEast/Buildings" unique_id=1576914012 instance=ExtResource("19_ulj80")]
+[node name="E_Crate1m_02" parent="Blockers/WedgeEast/Buildings" unique_id=1750831591 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 116.75)
 
-[node name="E_Crate1m_03" parent="Blockers/WedgeEast/Buildings" unique_id=1645203159 instance=ExtResource("19_ulj80")]
+[node name="E_Crate1m_03" parent="Blockers/WedgeEast/Buildings" unique_id=986748523 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0, 154.3)
 
-[node name="E_Crate1m_04" parent="Blockers/WedgeEast/Buildings" unique_id=1056720516 instance=ExtResource("19_ulj80")]
+[node name="E_Crate1m_04" parent="Blockers/WedgeEast/Buildings" unique_id=388076806 instance=ExtResource("19_ulj80")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -29.5, 0, 157.4)
 
-[node name="E_FirewoodSteps_00" parent="Blockers/WedgeEast/Buildings" unique_id=1110621459 instance=ExtResource("22_hqabi")]
+[node name="E_FirewoodSteps_00" parent="Blockers/WedgeEast/Buildings" unique_id=840578114 instance=ExtResource("22_hqabi")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 0, 157.9)
 
-[node name="E_FirewoodSteps_01" parent="Blockers/WedgeEast/Buildings" unique_id=2007484493 instance=ExtResource("22_hqabi")]
+[node name="E_FirewoodSteps_01" parent="Blockers/WedgeEast/Buildings" unique_id=771639486 instance=ExtResource("22_hqabi")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -12.1, 0, 157.5)
 
-[node name="E_FirewoodSteps_02" parent="Blockers/WedgeEast/Buildings" unique_id=162429636 instance=ExtResource("22_hqabi")]
+[node name="E_FirewoodSteps_02" parent="Blockers/WedgeEast/Buildings" unique_id=299231225 instance=ExtResource("22_hqabi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0, 146.5)
 
 [node name="E_GourdShelf_00" parent="Blockers/WedgeEast/Buildings" unique_id=1570972432 instance=ExtResource("30_oue7t")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.4, 0, 128.5)
 
-[node name="E_GourdShelf_01" parent="Blockers/WedgeEast/Buildings" unique_id=936714988 instance=ExtResource("30_oue7t")]
+[node name="E_GourdShelf_01" parent="Blockers/WedgeEast/Buildings" unique_id=1867128024 instance=ExtResource("30_oue7t")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.5, 0, 128.5)
 
-[node name="E_GourdShelf_02" parent="Blockers/WedgeEast/Buildings" unique_id=1788701923 instance=ExtResource("30_oue7t")]
+[node name="E_GourdShelf_02" parent="Blockers/WedgeEast/Buildings" unique_id=2026157271 instance=ExtResource("30_oue7t")]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -30.5, 0, 124.2)
 
-[node name="E_GourdShelf_03" parent="Blockers/WedgeEast/Buildings" unique_id=1124436925 instance=ExtResource("30_oue7t")]
+[node name="E_GourdShelf_03" parent="Blockers/WedgeEast/Buildings" unique_id=1593468429 instance=ExtResource("30_oue7t")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 23.9, 0, 116.3)
 
 [node name="E_HouseLong_00" parent="Blockers/WedgeEast/Buildings" unique_id=1551328300 instance=ExtResource("15_5vctu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 133.6)
 
-[node name="E_HouseLong_01" parent="Blockers/WedgeEast/Buildings" unique_id=2045808465 instance=ExtResource("15_5vctu")]
+[node name="E_HouseLong_01" parent="Blockers/WedgeEast/Buildings" unique_id=205258598 instance=ExtResource("15_5vctu")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 3.25, 0, 149)
 
-[node name="E_HouseLong_02" parent="Blockers/WedgeEast/Buildings" unique_id=1732288899 instance=ExtResource("15_5vctu")]
+[node name="E_HouseLong_02" parent="Blockers/WedgeEast/Buildings" unique_id=1668364356 instance=ExtResource("15_5vctu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0, 131.1)
 
-[node name="E_HouseLong_03" parent="Blockers/WedgeEast/Buildings" unique_id=1322121124 instance=ExtResource("15_5vctu")]
+[node name="E_HouseLong_03" parent="Blockers/WedgeEast/Buildings" unique_id=1584216295 instance=ExtResource("15_5vctu")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 17, 0, 142.7)
 
-[node name="E_HouseLong_04" parent="Blockers/WedgeEast/Buildings" unique_id=498599539 instance=ExtResource("15_5vctu")]
+[node name="E_HouseLong_04" parent="Blockers/WedgeEast/Buildings" unique_id=2084680152 instance=ExtResource("15_5vctu")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 16.7, 0, 153.1)
 
 [node name="E_HouseMidCorner_00" parent="Blockers/WedgeEast/Buildings" unique_id=1824527578 instance=ExtResource("29_y0uhq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 111)
 
-[node name="E_HouseMidCorner_01" parent="Blockers/WedgeEast/Buildings" unique_id=1747458104 instance=ExtResource("29_y0uhq")]
+[node name="E_HouseMidCorner_01" parent="Blockers/WedgeEast/Buildings" unique_id=413650020 instance=ExtResource("29_y0uhq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 95.75)
 
-[node name="E_HouseMidCorner_02" parent="Blockers/WedgeEast/Buildings" unique_id=404027831 instance=ExtResource("29_y0uhq")]
+[node name="E_HouseMidCorner_02" parent="Blockers/WedgeEast/Buildings" unique_id=631117972 instance=ExtResource("29_y0uhq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 136.75)
 
 [node name="E_HouseMidHood_00" parent="Blockers/WedgeEast/Buildings" unique_id=788851368 instance=ExtResource("31_ulj80")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 128.5)
 
-[node name="E_HouseMidHood_01" parent="Blockers/WedgeEast/Buildings" unique_id=437355091 instance=ExtResource("31_ulj80")]
+[node name="E_HouseMidHood_01" parent="Blockers/WedgeEast/Buildings" unique_id=1708009344 instance=ExtResource("31_ulj80")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.9, 0, 128.5)
 
 [node name="E_HouseMidLean_00" parent="Blockers/WedgeEast/Buildings" unique_id=995238513 instance=ExtResource("30_xqjts")]
@@ -3547,361 +3547,361 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24,
 [node name="E_HouseSmall_00" parent="Blockers/WedgeEast/Buildings" unique_id=855348570 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -28.4, 0, 122.2)
 
-[node name="E_HouseSmall_01" parent="Blockers/WedgeEast/Buildings" unique_id=1568956722 instance=ExtResource("17_y0uhq")]
+[node name="E_HouseSmall_01" parent="Blockers/WedgeEast/Buildings" unique_id=693410364 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 12.1, 0, 95)
 
-[node name="E_HouseSmallGrass_00" parent="Blockers/WedgeEast/Buildings" unique_id=682934083 instance=ExtResource("house_grass")]
+[node name="E_HouseSmallGrass_00" parent="Blockers/WedgeEast/Buildings" unique_id=2028594880 instance=ExtResource("house_grass")]
 transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, 27, 0, 145.7)
 
-[node name="E_HouseSmallGrass_01" parent="Blockers/WedgeEast/Buildings" unique_id=560188408 instance=ExtResource("house_grass")]
+[node name="E_HouseSmallGrass_01" parent="Blockers/WedgeEast/Buildings" unique_id=101262929 instance=ExtResource("house_grass")]
 transform = Transform3D(-0.99939084, 0, -0.03489945, 0, 1, 0, 0.03489945, 0, -0.99939084, 13.1, 0, 103.7)
 
-[node name="E_HouseSmallGrass_02" parent="Blockers/WedgeEast/Buildings" unique_id=1260835258 instance=ExtResource("house_grass")]
+[node name="E_HouseSmallGrass_02" parent="Blockers/WedgeEast/Buildings" unique_id=552750745 instance=ExtResource("house_grass")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 18.5, 0, 95)
 
-[node name="E_HouseSmallGrass_03" parent="Blockers/WedgeEast/Buildings" unique_id=1222238673 instance=ExtResource("house_grass")]
+[node name="E_HouseSmallGrass_03" parent="Blockers/WedgeEast/Buildings" unique_id=1725885680 instance=ExtResource("house_grass")]
 transform = Transform3D(-0.57357645, 0, 0.819152, 0, 1, 0, -0.819152, 0, -0.57357645, -24.7, 0, 110.6)
 
-[node name="E_HouseSmallLow_00" parent="Blockers/WedgeEast/Buildings" unique_id=244067662 instance=ExtResource("29_2illv")]
+[node name="E_HouseSmallLow_00" parent="Blockers/WedgeEast/Buildings" unique_id=588290291 instance=ExtResource("29_2illv")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, 25.1, 0, 152.6)
 
-[node name="E_HouseSmallLow_01" parent="Blockers/WedgeEast/Buildings" unique_id=359829350 instance=ExtResource("29_2illv")]
+[node name="E_HouseSmallLow_01" parent="Blockers/WedgeEast/Buildings" unique_id=742373902 instance=ExtResource("29_2illv")]
 transform = Transform3D(0.20791166, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791166, 23.8, 0, 105.5)
 
-[node name="E_HouseSmallOld_00" parent="Blockers/WedgeEast/Buildings" unique_id=257094462 instance=ExtResource("house_old")]
+[node name="E_HouseSmallOld_00" parent="Blockers/WedgeEast/Buildings" unique_id=1227344234 instance=ExtResource("house_old")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.3, 0, 157)
 
-[node name="E_HouseSmallOld_01" parent="Blockers/WedgeEast/Buildings" unique_id=992349479 instance=ExtResource("house_old")]
+[node name="E_HouseSmallOld_01" parent="Blockers/WedgeEast/Buildings" unique_id=1534188468 instance=ExtResource("house_old")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 34.8, 0, 151.2)
 
-[node name="E_HouseSmallOld_02" parent="Blockers/WedgeEast/Buildings" unique_id=779483315 instance=ExtResource("house_old")]
+[node name="E_HouseSmallOld_02" parent="Blockers/WedgeEast/Buildings" unique_id=635053580 instance=ExtResource("house_old")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 23.8, 0, 113.3)
 
-[node name="E_HouseSmallSide_00" parent="Blockers/WedgeEast/Buildings" unique_id=760938603 instance=ExtResource("house_side")]
+[node name="E_HouseSmallSide_00" parent="Blockers/WedgeEast/Buildings" unique_id=30367700 instance=ExtResource("house_side")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -9.3, 0, 147.7)
 
-[node name="E_HouseSmallSide_01" parent="Blockers/WedgeEast/Buildings" unique_id=71477453 instance=ExtResource("house_side")]
+[node name="E_HouseSmallSide_01" parent="Blockers/WedgeEast/Buildings" unique_id=436047207 instance=ExtResource("house_side")]
 transform = Transform3D(0.06975651, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, 0.06975651, -16.4, 0, 128.3)
 
-[node name="E_HouseSmallSide_02" parent="Blockers/WedgeEast/Buildings" unique_id=534009984 instance=ExtResource("house_side")]
+[node name="E_HouseSmallSide_02" parent="Blockers/WedgeEast/Buildings" unique_id=706396324 instance=ExtResource("house_side")]
 transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, -30.7, 0, 153)
 
-[node name="E_HouseSmallSideTall_00" parent="Blockers/WedgeEast/Buildings" unique_id=1269649534 instance=ExtResource("32_p1r7o")]
+[node name="E_HouseSmallSideTall_00" parent="Blockers/WedgeEast/Buildings" unique_id=1174459653 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, -20, 0, 153.6)
 
-[node name="E_HouseSmallSideTall_01" parent="Blockers/WedgeEast/Buildings" unique_id=596762811 instance=ExtResource("32_p1r7o")]
+[node name="E_HouseSmallSideTall_01" parent="Blockers/WedgeEast/Buildings" unique_id=805029915 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(0.5150381, 0, 0.8571673, 0, 1, 0, -0.8571673, 0, 0.5150381, -15, 0, 155.7)
 
-[node name="E_HouseSmallTall_00" parent="Blockers/WedgeEast/Buildings" unique_id=2132866586 instance=ExtResource("33_goudx")]
+[node name="E_HouseSmallTall_00" parent="Blockers/WedgeEast/Buildings" unique_id=1416759965 instance=ExtResource("33_goudx")]
 transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 5.3, 0, 95.3)
 
-[node name="E_LeanTo3x4_00" parent="Blockers/WedgeEast/Buildings" unique_id=2060951553 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_00" parent="Blockers/WedgeEast/Buildings" unique_id=2125587697 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -9.6, 0, 137.1)
 
-[node name="E_LeanTo3x4_01" parent="Blockers/WedgeEast/Buildings" unique_id=1507047721 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_01" parent="Blockers/WedgeEast/Buildings" unique_id=1255757203 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -3, 0, 145.7)
 
-[node name="E_LeanTo3x4_02" parent="Blockers/WedgeEast/Buildings" unique_id=2015813046 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_02" parent="Blockers/WedgeEast/Buildings" unique_id=1233029779 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, -0.9975641, -3.7, 0, 155.8)
 
-[node name="E_LeanTo3x4_03" parent="Blockers/WedgeEast/Buildings" unique_id=1908579174 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_03" parent="Blockers/WedgeEast/Buildings" unique_id=1487072164 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.052335974, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052335974, 28.6, 0, 123.8)
 
-[node name="E_LeanTo3x4_04" parent="Blockers/WedgeEast/Buildings" unique_id=2125489319 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_04" parent="Blockers/WedgeEast/Buildings" unique_id=1154466421 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.05233594, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.05233594, 34.2, 0, 156)
 
-[node name="E_LeanTo3x4_05" parent="Blockers/WedgeEast/Buildings" unique_id=620390645 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_05" parent="Blockers/WedgeEast/Buildings" unique_id=1921113937 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, 17.2, 0, 124.3)
 
-[node name="E_LeanTo3x4_06" parent="Blockers/WedgeEast/Buildings" unique_id=935751490 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_06" parent="Blockers/WedgeEast/Buildings" unique_id=7998826 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, 3.1, 0, 103.3)
 
-[node name="E_LeanTo3x4_07" parent="Blockers/WedgeEast/Buildings" unique_id=660999803 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_07" parent="Blockers/WedgeEast/Buildings" unique_id=1869470523 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.20791166, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791166, 22.4, 0, 101.1)
 
-[node name="E_LeanTo3x4_08" parent="Blockers/WedgeEast/Buildings" unique_id=631021093 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_08" parent="Blockers/WedgeEast/Buildings" unique_id=399132414 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, 6, 0, 124.8)
 
-[node name="E_LeanTo3x4_09" parent="Blockers/WedgeEast/Buildings" unique_id=1844135377 instance=ExtResource("34_mkdxl")]
+[node name="E_LeanTo3x4_09" parent="Blockers/WedgeEast/Buildings" unique_id=1210480418 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -15.2, 0, 140.2)
 
-[node name="E_LeanTo4x3_00" parent="Blockers/WedgeEast/Buildings" unique_id=1815241257 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_00" parent="Blockers/WedgeEast/Buildings" unique_id=736983190 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.9986295, 0, -0.05233605, 0, 1, 0, 0.05233605, 0, -0.9986295, -16.5, 0, 136.6)
 
-[node name="E_LeanTo4x3_01" parent="Blockers/WedgeEast/Buildings" unique_id=571029335 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_01" parent="Blockers/WedgeEast/Buildings" unique_id=749158166 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -4.1, 0, 149.2)
 
-[node name="E_LeanTo4x3_02" parent="Blockers/WedgeEast/Buildings" unique_id=570916182 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_02" parent="Blockers/WedgeEast/Buildings" unique_id=1404513276 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, 27.2, 0, 157.6)
 
-[node name="E_LeanTo4x3_03" parent="Blockers/WedgeEast/Buildings" unique_id=1808720372 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_03" parent="Blockers/WedgeEast/Buildings" unique_id=1045864192 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 6, 0, 105.1)
 
-[node name="E_LeanTo4x3_04" parent="Blockers/WedgeEast/Buildings" unique_id=1058782938 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_04" parent="Blockers/WedgeEast/Buildings" unique_id=175255632 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -4.4, 0, 114.5)
 
-[node name="E_LeanTo4x3_05" parent="Blockers/WedgeEast/Buildings" unique_id=801875758 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_05" parent="Blockers/WedgeEast/Buildings" unique_id=1839324214 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.99254614, 0, 0.12186928, 0, 1, 0, -0.12186928, 0, -0.99254614, -17.5, 0, 123.5)
 
-[node name="E_LeanTo4x3_06" parent="Blockers/WedgeEast/Buildings" unique_id=822318699 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_06" parent="Blockers/WedgeEast/Buildings" unique_id=636817329 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.98162717, 0, 0.19080901, 0, 1, 0, -0.19080901, 0, -0.98162717, -21.6, 0, 122.5)
 
-[node name="E_LeanTo4x3_07" parent="Blockers/WedgeEast/Buildings" unique_id=29529579 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_07" parent="Blockers/WedgeEast/Buildings" unique_id=1989266421 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, -24.1, 0, 99.7)
 
-[node name="E_LeanTo4x3_08" parent="Blockers/WedgeEast/Buildings" unique_id=1180234421 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_08" parent="Blockers/WedgeEast/Buildings" unique_id=321816403 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.89100647, 0, 0.45399058, 0, 1, 0, -0.45399058, 0, -0.89100647, -23.2, 0, 96.6)
 
-[node name="E_LeanTo4x3_09" parent="Blockers/WedgeEast/Buildings" unique_id=1447275870 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_09" parent="Blockers/WedgeEast/Buildings" unique_id=1885432102 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.06975648, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, -0.06975648, -37.7, 0, 156.2)
 
-[node name="E_LeanTo4x3_10" parent="Blockers/WedgeEast/Buildings" unique_id=817846542 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_10" parent="Blockers/WedgeEast/Buildings" unique_id=1457573174 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.89879405, 0, -0.43837115, 0, 1, 0, 0.43837115, 0, 0.89879405, -25.6, 0, 156)
 
-[node name="E_LeanTo4x3_11" parent="Blockers/WedgeEast/Buildings" unique_id=2061002085 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_11" parent="Blockers/WedgeEast/Buildings" unique_id=54180672 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, 37.8, 0, 157.5)
 
-[node name="E_LeanTo4x3_12" parent="Blockers/WedgeEast/Buildings" unique_id=342606771 instance=ExtResource("35_5rbre")]
+[node name="E_LeanTo4x3_12" parent="Blockers/WedgeEast/Buildings" unique_id=1061634056 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9998477, 3, 0, 155.7)
 
-[node name="E_MarketStallSalt_00" parent="Blockers/WedgeEast/Buildings" unique_id=1547148433 instance=ExtResource("36_705de")]
+[node name="E_MarketStallSalt_00" parent="Blockers/WedgeEast/Buildings" unique_id=1846310208 instance=ExtResource("36_705de")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 130.4)
 
-[node name="E_MarketStallCloth_00" parent="Blockers/WedgeEast/Buildings" unique_id=223948670 instance=ExtResource("37_qr7es")]
+[node name="E_MarketStallCloth_00" parent="Blockers/WedgeEast/Buildings" unique_id=484886421 instance=ExtResource("37_qr7es")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, 128.2)
 
-[node name="E_MarketStallCloth_01" parent="Blockers/WedgeEast/Buildings" unique_id=1058922996 instance=ExtResource("37_qr7es")]
+[node name="E_MarketStallCloth_01" parent="Blockers/WedgeEast/Buildings" unique_id=194318172 instance=ExtResource("37_qr7es")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 135.2)
 
-[node name="E_MarketStallPots_00" parent="Blockers/WedgeEast/Buildings" unique_id=625860009 instance=ExtResource("38_tibxn")]
+[node name="E_MarketStallPots_00" parent="Blockers/WedgeEast/Buildings" unique_id=1513471902 instance=ExtResource("38_tibxn")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, 132.9)
 
-[node name="E_MarketStallMeat_00" parent="Blockers/WedgeEast/Buildings" unique_id=1986959995 instance=ExtResource("39_326cx")]
+[node name="E_MarketStallMeat_00" parent="Blockers/WedgeEast/Buildings" unique_id=1373305825 instance=ExtResource("39_326cx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0, 146.4)
 
-[node name="E_MarketStallFood_00" parent="Blockers/WedgeEast/Buildings" unique_id=1312855415 instance=ExtResource("40_bmyhv")]
+[node name="E_MarketStallFood_00" parent="Blockers/WedgeEast/Buildings" unique_id=1129054443 instance=ExtResource("40_bmyhv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.3, 0, 139.4)
 
-[node name="E_MarketStallBaskets_00" parent="Blockers/WedgeEast/Buildings" unique_id=1921128447 instance=ExtResource("41_vgbag")]
+[node name="E_MarketStallBaskets_00" parent="Blockers/WedgeEast/Buildings" unique_id=1472801885 instance=ExtResource("41_vgbag")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.3, 0, 144.4)
 
-[node name="E_MarketStallTools_00" parent="Blockers/WedgeEast/Buildings" unique_id=1836061035 instance=ExtResource("42_c1pel")]
+[node name="E_MarketStallTools_00" parent="Blockers/WedgeEast/Buildings" unique_id=1998384918 instance=ExtResource("42_c1pel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 151.2)
 
-[node name="E_MarketTower_00" parent="Blockers/WedgeEast/Buildings" unique_id=1466054258 instance=ExtResource("37_4akue")]
+[node name="E_MarketTower_00" parent="Blockers/WedgeEast/Buildings" unique_id=551426142 instance=ExtResource("37_4akue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 116)
 
-[node name="E_ShedLow3x2_00" parent="Blockers/WedgeEast/Buildings" unique_id=1288419974 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_00" parent="Blockers/WedgeEast/Buildings" unique_id=1351613365 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, 23.2, 0, 144)
 
-[node name="E_ShedLow3x2_01" parent="Blockers/WedgeEast/Buildings" unique_id=1254393107 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_01" parent="Blockers/WedgeEast/Buildings" unique_id=941012026 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, 107.8)
 
-[node name="E_ShedLow3x2_02" parent="Blockers/WedgeEast/Buildings" unique_id=1510879187 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_02" parent="Blockers/WedgeEast/Buildings" unique_id=1737022879 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.4, 0, 106.6)
 
-[node name="E_ShedLow3x2_03" parent="Blockers/WedgeEast/Buildings" unique_id=1620710605 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_03" parent="Blockers/WedgeEast/Buildings" unique_id=1194098583 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.017452383, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, 0.017452383, 13.1, 0, 147.7)
 
-[node name="E_ShedLow3x2_04" parent="Blockers/WedgeEast/Buildings" unique_id=414819917 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_04" parent="Blockers/WedgeEast/Buildings" unique_id=260160806 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 24.1, 0, 156.8)
 
-[node name="E_ShedLow3x2_05" parent="Blockers/WedgeEast/Buildings" unique_id=705853905 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_05" parent="Blockers/WedgeEast/Buildings" unique_id=2110700070 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.4539906, 0, -0.89100647, 0, 1, 0, 0.89100647, 0, -0.4539906, -21.6, 0, 158)
 
-[node name="E_ShedLow3x2_06" parent="Blockers/WedgeEast/Buildings" unique_id=1027402874 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_06" parent="Blockers/WedgeEast/Buildings" unique_id=1963241215 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.6, 0, 146.5)
 
-[node name="E_ShedLow3x2_07" parent="Blockers/WedgeEast/Buildings" unique_id=2135165555 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_07" parent="Blockers/WedgeEast/Buildings" unique_id=1139753827 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.7, 0, 93.2)
 
-[node name="E_ShedLow3x2_08" parent="Blockers/WedgeEast/Buildings" unique_id=1140589797 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_08" parent="Blockers/WedgeEast/Buildings" unique_id=937678219 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -16.1, 0, 93)
 
-[node name="E_ShedLow3x2_09" parent="Blockers/WedgeEast/Buildings" unique_id=1861484645 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_09" parent="Blockers/WedgeEast/Buildings" unique_id=1717291101 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 12.2, 0, 114.9)
 
-[node name="E_ShedLow3x2_10" parent="Blockers/WedgeEast/Buildings" unique_id=1548030093 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_10" parent="Blockers/WedgeEast/Buildings" unique_id=1171944560 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9998477, 0, 0.017452458, 0, 1, 0, -0.017452458, 0, -0.9998477, -6.1, 0, 144.1)
 
-[node name="E_ShedLow3x2_11" parent="Blockers/WedgeEast/Buildings" unique_id=874073125 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_11" parent="Blockers/WedgeEast/Buildings" unique_id=1161972390 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, -0.5877852, -21.5, 0, 114.1)
 
-[node name="E_ShedLow3x2_12" parent="Blockers/WedgeEast/Buildings" unique_id=464548501 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_12" parent="Blockers/WedgeEast/Buildings" unique_id=199351135 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9998477, 0, 0.017452458, 0, 1, 0, -0.017452458, 0, -0.9998477, -4.7, 0, 124.3)
 
-[node name="E_ShedLow3x2_13" parent="Blockers/WedgeEast/Buildings" unique_id=1475796057 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_13" parent="Blockers/WedgeEast/Buildings" unique_id=2071053600 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, 22.5, 0, 97.8)
 
-[node name="E_ShedLow3x2_14" parent="Blockers/WedgeEast/Buildings" unique_id=519447588 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_14" parent="Blockers/WedgeEast/Buildings" unique_id=1814869250 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, 23.3, 0, 124.4)
 
-[node name="E_ShedLow3x2_15" parent="Blockers/WedgeEast/Buildings" unique_id=299504700 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_15" parent="Blockers/WedgeEast/Buildings" unique_id=1372350166 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9945219, 0, 0.104528494, 0, 1, 0, -0.104528494, 0, -0.9945219, -9.3, 0, 144)
 
-[node name="E_ShedLow3x2_16" parent="Blockers/WedgeEast/Buildings" unique_id=764972244 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_16" parent="Blockers/WedgeEast/Buildings" unique_id=446163496 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.017452383, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, 0.017452383, -32.8, 0, 137.8)
 
-[node name="E_ShedLow3x2_17" parent="Blockers/WedgeEast/Buildings" unique_id=947745886 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_17" parent="Blockers/WedgeEast/Buildings" unique_id=685045913 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 113.9)
 
-[node name="E_ShedLow3x2_18" parent="Blockers/WedgeEast/Buildings" unique_id=1038832500 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_18" parent="Blockers/WedgeEast/Buildings" unique_id=993444336 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -33.2, 0, 157.3)
 
-[node name="E_ShedLow3x2_19" parent="Blockers/WedgeEast/Buildings" unique_id=1457270276 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_19" parent="Blockers/WedgeEast/Buildings" unique_id=864540064 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, 6.1, 0, 155.6)
 
-[node name="E_ShedLow3x2_20" parent="Blockers/WedgeEast/Buildings" unique_id=339741466 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_20" parent="Blockers/WedgeEast/Buildings" unique_id=1350740019 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.05233594, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.05233594, 12.86, 0, 156.46)
 
-[node name="E_ShedLow3x2_21" parent="Blockers/WedgeEast/Buildings" unique_id=1408769504 instance=ExtResource("38_tdeiq")]
+[node name="E_ShedLow3x2_21" parent="Blockers/WedgeEast/Buildings" unique_id=1082638920 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.017452352, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, -0.017452352, -10.66, 0, 113.12)
 
 [node name="E_Storehouse_00" parent="Blockers/WedgeEast/Buildings" unique_id=1420125932 instance=ExtResource("18_xqjts")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 95)
 
-[node name="E_Storehouse_01" parent="Blockers/WedgeEast/Buildings" unique_id=1973601592 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_01" parent="Blockers/WedgeEast/Buildings" unique_id=1159444508 instance=ExtResource("18_xqjts")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 103)
 
-[node name="E_Storehouse_02" parent="Blockers/WedgeEast/Buildings" unique_id=1117810925 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_02" parent="Blockers/WedgeEast/Buildings" unique_id=2144869757 instance=ExtResource("18_xqjts")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 111)
 
-[node name="E_Storehouse_03" parent="Blockers/WedgeEast/Buildings" unique_id=1587651543 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_03" parent="Blockers/WedgeEast/Buildings" unique_id=836155144 instance=ExtResource("18_xqjts")]
 transform = Transform3D(0.8746197, 0, 0.4848096, 0, 1, 0, -0.4848096, 0, 0.8746197, -17.7, 0, 97.2)
 
-[node name="E_Storehouse_04" parent="Blockers/WedgeEast/Buildings" unique_id=961665930 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_04" parent="Blockers/WedgeEast/Buildings" unique_id=47128449 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9986295, 0, -0.05233605, 0, 1, 0, 0.05233605, 0, -0.9986295, -5.6, 0, 135.8)
 
-[node name="E_Storehouse_05" parent="Blockers/WedgeEast/Buildings" unique_id=700148592 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_05" parent="Blockers/WedgeEast/Buildings" unique_id=364714979 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -29.1, 0, 137)
 
-[node name="E_Storehouse_06" parent="Blockers/WedgeEast/Buildings" unique_id=1310275581 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_06" parent="Blockers/WedgeEast/Buildings" unique_id=694173396 instance=ExtResource("18_xqjts")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, -21.2, 0, 137.3)
 
-[node name="E_Storehouse_07" parent="Blockers/WedgeEast/Buildings" unique_id=294589777 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_07" parent="Blockers/WedgeEast/Buildings" unique_id=1537129771 instance=ExtResource("18_xqjts")]
 transform = Transform3D(0.06975651, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, 0.06975651, 2.2, 0, 125.8)
 
-[node name="E_Storehouse_08" parent="Blockers/WedgeEast/Buildings" unique_id=299615730 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_08" parent="Blockers/WedgeEast/Buildings" unique_id=330592082 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -23.6, 0, 144.7)
 
-[node name="E_Storehouse_09" parent="Blockers/WedgeEast/Buildings" unique_id=153086189 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_09" parent="Blockers/WedgeEast/Buildings" unique_id=1035344008 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9998477, 0, 0.017452458, 0, 1, 0, -0.017452458, 0, -0.9998477, -28.8, 0, 144.8)
 
-[node name="E_Storehouse_10" parent="Blockers/WedgeEast/Buildings" unique_id=193555359 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_10" parent="Blockers/WedgeEast/Buildings" unique_id=1517605533 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9998477, 0, -0.017452458, 0, 1, 0, 0.017452458, 0, -0.9998477, -34, 0, 144.8)
 
-[node name="E_Storehouse_11" parent="Blockers/WedgeEast/Buildings" unique_id=2003000242 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_11" parent="Blockers/WedgeEast/Buildings" unique_id=835888533 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, -25.4, 0, 151.7)
 
-[node name="E_Storehouse_12" parent="Blockers/WedgeEast/Buildings" unique_id=443835632 instance=ExtResource("18_xqjts")]
+[node name="E_Storehouse_12" parent="Blockers/WedgeEast/Buildings" unique_id=2002340800 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.9998477, 0, 0.017452458, 0, 1, 0, -0.017452458, 0, -0.9998477, -35.9, 0, 152)
 
-[node name="E_RoofGap_00" parent="Blockers/WedgeEast/Buildings" unique_id=740315211 instance=ExtResource("54_m4ohp")]
+[node name="E_RoofGap_00" parent="Blockers/WedgeEast/Buildings" unique_id=2083744224 instance=ExtResource("54_m4ohp")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 3.2, 0, 141.3)
 
-[node name="E_RoofGap_01" parent="Blockers/WedgeEast/Buildings" unique_id=820086213 instance=ExtResource("54_m4ohp")]
+[node name="E_RoofGap_01" parent="Blockers/WedgeEast/Buildings" unique_id=2000971774 instance=ExtResource("54_m4ohp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.66, 0, 128.5)
 
-[node name="E_RoofGap_02" parent="Blockers/WedgeEast/Buildings" unique_id=521588842 instance=ExtResource("54_m4ohp")]
+[node name="E_RoofGap_02" parent="Blockers/WedgeEast/Buildings" unique_id=1403697929 instance=ExtResource("54_m4ohp")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -8.82, 0, 152.35)
 
-[node name="E_RoofGap_03" parent="Blockers/WedgeEast/Buildings" unique_id=52509186 instance=ExtResource("54_m4ohp")]
+[node name="E_RoofGap_03" parent="Blockers/WedgeEast/Buildings" unique_id=495046444 instance=ExtResource("54_m4ohp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29.96, 0, 152)
 
-[node name="E_PorchPatched_00" parent="Blockers/WedgeEast/Buildings" unique_id=1656123985 instance=ExtResource("55_7migu")]
+[node name="E_PorchPatched_00" parent="Blockers/WedgeEast/Buildings" unique_id=339212656 instance=ExtResource("55_7migu")]
 transform = Transform3D(-0.05233594, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.05233594, 13.15, 0, 151.7)
 
-[node name="E_PorchPatched_01" parent="Blockers/WedgeEast/Buildings" unique_id=299470015 instance=ExtResource("55_7migu")]
+[node name="E_PorchPatched_01" parent="Blockers/WedgeEast/Buildings" unique_id=980972220 instance=ExtResource("55_7migu")]
 transform = Transform3D(-0.9986295, 0, -0.052335985, 0, 1, 0, 0.052335985, 0, -0.9986295, 3.2, 0, 143.75)
 
-[node name="E_CrackShed_00" parent="Blockers/WedgeEast/Buildings" unique_id=1439044263 instance=ExtResource("56_n6mhn")]
+[node name="E_CrackShed_00" parent="Blockers/WedgeEast/Buildings" unique_id=406255997 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.75, 0, 136.9)
 
-[node name="E_CrackShed_01" parent="Blockers/WedgeEast/Buildings" unique_id=1445768749 instance=ExtResource("56_n6mhn")]
+[node name="E_CrackShed_01" parent="Blockers/WedgeEast/Buildings" unique_id=668775732 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, -25.86, 0, 141.88)
 
-[node name="E_CrackShed_02" parent="Blockers/WedgeEast/Buildings" unique_id=1468609645 instance=ExtResource("56_n6mhn")]
+[node name="E_CrackShed_02" parent="Blockers/WedgeEast/Buildings" unique_id=1295950213 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -35.94, 0, 142.17)
 
-[node name="E_CrackShed_03" parent="Blockers/WedgeEast/Buildings" unique_id=2046882976 instance=ExtResource("56_n6mhn")]
+[node name="E_CrackShed_03" parent="Blockers/WedgeEast/Buildings" unique_id=1396567309 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -20.39, 0, 115.97)
 
-[node name="E_CrackShed_04" parent="Blockers/WedgeEast/Buildings" unique_id=2033866123 instance=ExtResource("56_n6mhn")]
+[node name="E_CrackShed_04" parent="Blockers/WedgeEast/Buildings" unique_id=1299054470 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(0.92050487, 0, -0.39073113, 0, 1, 0, 0.39073113, 0, 0.92050487, 21.73, 0, 145.15)
 
-[node name="E_LoftOpen_00" parent="Blockers/WedgeEast/Buildings" unique_id=1657255876 instance=ExtResource("57_tr3h1")]
+[node name="E_LoftOpen_00" parent="Blockers/WedgeEast/Buildings" unique_id=1914266257 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, 6.25, 0, 144.6)
 
-[node name="E_LoftOpen_01" parent="Blockers/WedgeEast/Buildings" unique_id=1211505710 instance=ExtResource("57_tr3h1")]
+[node name="E_LoftOpen_01" parent="Blockers/WedgeEast/Buildings" unique_id=883339150 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(-0.05233594, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.05233594, 13.45, 0, 155.7)
 
-[node name="E_LoftOpen_02" parent="Blockers/WedgeEast/Buildings" unique_id=2085813549 instance=ExtResource("57_tr3h1")]
+[node name="E_LoftOpen_02" parent="Blockers/WedgeEast/Buildings" unique_id=851905999 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(-0.8571673, 0, 0.515038, 0, 1, 0, -0.515038, 0, -0.8571673, -13.2, 0, 152.7)
 
-[node name="E_LoftOpen_03" parent="Blockers/WedgeEast/Buildings" unique_id=1689433210 instance=ExtResource("57_tr3h1")]
+[node name="E_LoftOpen_03" parent="Blockers/WedgeEast/Buildings" unique_id=1401319600 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(0.052335974, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.052335974, 0.25, 0, 149.16)
 
-[node name="E_LoftOpen_04" parent="Blockers/WedgeEast/Buildings" unique_id=186043507 instance=ExtResource("57_tr3h1")]
+[node name="E_LoftOpen_04" parent="Blockers/WedgeEast/Buildings" unique_id=1774228759 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 140)
 
-[node name="E_LoftShut_00" parent="Blockers/WedgeEast/Buildings" unique_id=370114839 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_00" parent="Blockers/WedgeEast/Buildings" unique_id=1188869328 instance=ExtResource("58_o74uq")]
 transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, 6.4, 0, 153.5)
 
-[node name="E_LoftShut_01" parent="Blockers/WedgeEast/Buildings" unique_id=1458023362 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_01" parent="Blockers/WedgeEast/Buildings" unique_id=1292877491 instance=ExtResource("58_o74uq")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 13.7, 0, 141.9)
 
-[node name="E_LoftShut_02" parent="Blockers/WedgeEast/Buildings" unique_id=246589226 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_02" parent="Blockers/WedgeEast/Buildings" unique_id=1400726398 instance=ExtResource("58_o74uq")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 13.6, 0, 138.95)
 
-[node name="E_LoftShut_03" parent="Blockers/WedgeEast/Buildings" unique_id=1710397987 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_03" parent="Blockers/WedgeEast/Buildings" unique_id=358184893 instance=ExtResource("58_o74uq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4, 0, 137.3)
 
-[node name="E_LoftShut_04" parent="Blockers/WedgeEast/Buildings" unique_id=1483977618 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_04" parent="Blockers/WedgeEast/Buildings" unique_id=1279445171 instance=ExtResource("58_o74uq")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -14.96, 0, 131.71)
 
-[node name="E_LoftShut_05" parent="Blockers/WedgeEast/Buildings" unique_id=741910172 instance=ExtResource("58_o74uq")]
+[node name="E_LoftShut_05" parent="Blockers/WedgeEast/Buildings" unique_id=1037737735 instance=ExtResource("58_o74uq")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 9.6, 0, 103.82)
 
-[node name="E_StackSmall_00" parent="Blockers/WedgeEast/Buildings" unique_id=484855972 instance=ExtResource("59_n6mhn")]
+[node name="E_StackSmall_00" parent="Blockers/WedgeEast/Buildings" unique_id=1018008217 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.034899462, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, -0.034899462, 13.1, 0, 147.7)
 
-[node name="E_StackSmall_01" parent="Blockers/WedgeEast/Buildings" unique_id=144907791 instance=ExtResource("59_n6mhn")]
+[node name="E_StackSmall_01" parent="Blockers/WedgeEast/Buildings" unique_id=1122797532 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, -15.2, 0, 140.2)
 
-[node name="E_StackSmall_02" parent="Blockers/WedgeEast/Buildings" unique_id=1383941089 instance=ExtResource("59_n6mhn")]
+[node name="E_StackSmall_02" parent="Blockers/WedgeEast/Buildings" unique_id=973921413 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.9998477, 0, -0.017452395, 0, 1, 0, 0.017452395, 0, -0.9998477, -4.7, 0, 124.3)
 
-[node name="E_StackSmall_03" parent="Blockers/WedgeEast/Buildings" unique_id=1420309723 instance=ExtResource("59_n6mhn")]
+[node name="E_StackSmall_03" parent="Blockers/WedgeEast/Buildings" unique_id=1117409851 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.9271839, 0, 0.3746065, 0, 1, 0, -0.3746065, 0, -0.9271839, 23.2, 0, 144)
 
-[node name="E_StackSmallB_00" parent="Blockers/WedgeEast/Buildings" unique_id=765936375 instance=ExtResource("60_o74uq")]
+[node name="E_StackSmallB_00" parent="Blockers/WedgeEast/Buildings" unique_id=1530550372 instance=ExtResource("60_o74uq")]
 transform = Transform3D(-0.99939084, 0, -0.03489945, 0, 1, 0, 0.03489945, 0, -0.99939084, -3.7, 0, 155.8)
 
-[node name="E_StackSmallB_01" parent="Blockers/WedgeEast/Buildings" unique_id=344264606 instance=ExtResource("60_o74uq")]
+[node name="E_StackSmallB_01" parent="Blockers/WedgeEast/Buildings" unique_id=1907159502 instance=ExtResource("60_o74uq")]
 transform = Transform3D(-0.98768836, 0, 0.15643445, 0, 1, 0, -0.15643445, 0, -0.98768836, -9.3, 0, 144)
 
-[node name="E_StackSmallB_02" parent="Blockers/WedgeEast/Buildings" unique_id=441760477 instance=ExtResource("60_o74uq")]
+[node name="E_StackSmallB_02" parent="Blockers/WedgeEast/Buildings" unique_id=1492977684 instance=ExtResource("60_o74uq")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, -10.66, 0, 113.12)
 
-[node name="E_StackBig_00" parent="Blockers/WedgeEast/Buildings" unique_id=184971738 instance=ExtResource("60_tr3h1")]
+[node name="E_StackBig_00" parent="Blockers/WedgeEast/Buildings" unique_id=1933820163 instance=ExtResource("60_tr3h1")]
 transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 3, 0, 155.7)
 
-[node name="E_StackBig_01" parent="Blockers/WedgeEast/Buildings" unique_id=1261156171 instance=ExtResource("60_tr3h1")]
+[node name="E_StackBig_01" parent="Blockers/WedgeEast/Buildings" unique_id=608571139 instance=ExtResource("60_tr3h1")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -17.5, 0, 123.5)
 
-[node name="E_StackBig_02" parent="Blockers/WedgeEast/Buildings" unique_id=543371045 instance=ExtResource("60_tr3h1")]
+[node name="E_StackBig_02" parent="Blockers/WedgeEast/Buildings" unique_id=287250592 instance=ExtResource("60_tr3h1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 149.2)
 
-[node name="E_StackBig_03" parent="Blockers/WedgeEast/Buildings" unique_id=990996022 instance=ExtResource("60_tr3h1")]
+[node name="E_StackBig_03" parent="Blockers/WedgeEast/Buildings" unique_id=1579637148 instance=ExtResource("60_tr3h1")]
 transform = Transform3D(0.8746197, 0, -0.4848096, 0, 1, 0, 0.4848096, 0, 0.8746197, -25.6, 0, 156)
 
-[node name="E_WellMarket_00" parent="Blockers/WedgeEast/Buildings" unique_id=1499769390 instance=ExtResource("46_k7fi3")]
+[node name="E_WellMarket_00" parent="Blockers/WedgeEast/Buildings" unique_id=1993846692 instance=ExtResource("46_k7fi3")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.2, 0, 111.9)
 
-[node name="E_WellGiant_00" parent="Blockers/WedgeEast/Buildings" unique_id=1588435055 instance=ExtResource("54_q11fn")]
+[node name="E_WellGiant_00" parent="Blockers/WedgeEast/Buildings" unique_id=2010072223 instance=ExtResource("54_q11fn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 0, 102.2)
 
-[node name="E_WellGourd_00" parent="Blockers/WedgeEast/Buildings" unique_id=380155966 instance=ExtResource("55_5j5oo")]
+[node name="E_WellGourd_00" parent="Blockers/WedgeEast/Buildings" unique_id=515754978 instance=ExtResource("55_5j5oo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9, 0, 146.5)
 
 [node name="WedgeWest" type="Node3D" parent="Blockers" unique_id=414968642]
@@ -4114,10 +4114,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.871872, 0, 160)
 [node name="W_MiddleGate" parent="Blockers/WedgeWest" unique_id=475415312 instance=ExtResource("13_5x6km")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 90.2)
 
-[node name="W_WaterGate_90" parent="Blockers/WedgeWest" unique_id=713639750 instance=ExtResource("53_5j5oo")]
+[node name="W_WaterGate_90" parent="Blockers/WedgeWest" unique_id=635769862 instance=ExtResource("53_5j5oo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 90)
 
-[node name="W_WaterGate_160" parent="Blockers/WedgeWest" unique_id=475983034 instance=ExtResource("53_5j5oo")]
+[node name="W_WaterGate_160" parent="Blockers/WedgeWest" unique_id=1759301867 instance=ExtResource("53_5j5oo")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 160)
 
 [node name="W_YardFence_00" parent="Blockers/WedgeWest" unique_id=483294280 instance=ExtResource("12_xpou0")]
@@ -4141,7 +4141,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.62184, 0, 114)
 [node name="W_YardFence_06" parent="Blockers/WedgeWest" unique_id=123837554 instance=ExtResource("12_xpou0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.546207, 0, 114)
 
-[node name="W_RiverFence" parent="Blockers/WedgeWest" unique_id=777067526 instance=ExtResource("54_oue7t")]
+[node name="W_RiverFence" parent="Blockers/WedgeWest" unique_id=743933450 instance=ExtResource("54_oue7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 114)
 
 [node name="Buildings" type="Node3D" parent="Blockers/WedgeWest" unique_id=45400017]
@@ -4155,370 +4155,370 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.28021678, 103.5)
 [node name="W_Lantern_4" parent="Blockers/WedgeWest/Buildings" unique_id=1736095622 instance=ExtResource("20_0lx7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.18895914, 101)
 
-[node name="W_Crate1m_00" parent="Blockers/WedgeWest/Buildings" unique_id=588179147 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_00" parent="Blockers/WedgeWest/Buildings" unique_id=542519040 instance=ExtResource("19_ulj80")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -23.2, 0, 115.5)
 
-[node name="W_Crate1m_01" parent="Blockers/WedgeWest/Buildings" unique_id=1755146068 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_01" parent="Blockers/WedgeWest/Buildings" unique_id=149036723 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.4, 0, 155.9)
 
-[node name="W_Crate1m_02" parent="Blockers/WedgeWest/Buildings" unique_id=1533136121 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_02" parent="Blockers/WedgeWest/Buildings" unique_id=740174593 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 104.5)
 
-[node name="W_Crate1m_03" parent="Blockers/WedgeWest/Buildings" unique_id=1978951782 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_03" parent="Blockers/WedgeWest/Buildings" unique_id=641953162 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0, 97.75)
 
-[node name="W_Crate1m_04" parent="Blockers/WedgeWest/Buildings" unique_id=452488882 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_04" parent="Blockers/WedgeWest/Buildings" unique_id=612951976 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 105)
 
-[node name="W_Crate1m_05" parent="Blockers/WedgeWest/Buildings" unique_id=1031711801 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_05" parent="Blockers/WedgeWest/Buildings" unique_id=1702778578 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 0, 110.75)
 
-[node name="W_Crate1m_06" parent="Blockers/WedgeWest/Buildings" unique_id=2045849712 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_06" parent="Blockers/WedgeWest/Buildings" unique_id=1224875002 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0, 113.6)
 
-[node name="W_Crate1m_07" parent="Blockers/WedgeWest/Buildings" unique_id=892293485 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_07" parent="Blockers/WedgeWest/Buildings" unique_id=1345707112 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, 119.75)
 
-[node name="W_Crate1m_08" parent="Blockers/WedgeWest/Buildings" unique_id=1084974521 instance=ExtResource("19_ulj80")]
+[node name="W_Crate1m_08" parent="Blockers/WedgeWest/Buildings" unique_id=1274329668 instance=ExtResource("19_ulj80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 106)
 
-[node name="W_FirewoodSteps_00" parent="Blockers/WedgeWest/Buildings" unique_id=1370906718 instance=ExtResource("22_hqabi")]
+[node name="W_FirewoodSteps_00" parent="Blockers/WedgeWest/Buildings" unique_id=994454920 instance=ExtResource("22_hqabi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.4, 0, 127.2)
 
-[node name="W_FirewoodSteps_01" parent="Blockers/WedgeWest/Buildings" unique_id=1226863495 instance=ExtResource("22_hqabi")]
+[node name="W_FirewoodSteps_01" parent="Blockers/WedgeWest/Buildings" unique_id=1725426894 instance=ExtResource("22_hqabi")]
 transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 24.7, 0, 158.4)
 
-[node name="W_FirewoodSteps_02" parent="Blockers/WedgeWest/Buildings" unique_id=1423767132 instance=ExtResource("22_hqabi")]
+[node name="W_FirewoodSteps_02" parent="Blockers/WedgeWest/Buildings" unique_id=1347430650 instance=ExtResource("22_hqabi")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -14.2, 0, 155.1)
 
-[node name="W_FiringMound_00" parent="Blockers/WedgeWest/Buildings" unique_id=1549823517 instance=ExtResource("42_qr7es")]
+[node name="W_FiringMound_00" parent="Blockers/WedgeWest/Buildings" unique_id=1716057812 instance=ExtResource("42_qr7es")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 104.5)
 
-[node name="W_GourdShelf_00" parent="Blockers/WedgeWest/Buildings" unique_id=1715218853 instance=ExtResource("30_oue7t")]
+[node name="W_GourdShelf_00" parent="Blockers/WedgeWest/Buildings" unique_id=764908155 instance=ExtResource("30_oue7t")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -28.5, 0, 142.1)
 
-[node name="W_GourdShelf_01" parent="Blockers/WedgeWest/Buildings" unique_id=1386422661 instance=ExtResource("30_oue7t")]
+[node name="W_GourdShelf_01" parent="Blockers/WedgeWest/Buildings" unique_id=1630185715 instance=ExtResource("30_oue7t")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.8, 0, 139.9)
 
-[node name="W_GourdShelf_02" parent="Blockers/WedgeWest/Buildings" unique_id=193460348 instance=ExtResource("30_oue7t")]
+[node name="W_GourdShelf_02" parent="Blockers/WedgeWest/Buildings" unique_id=478781256 instance=ExtResource("30_oue7t")]
 transform = Transform3D(0.087155804, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.087155804, 7.5, 0, 130.3)
 
-[node name="W_HouseMidHood_00" parent="Blockers/WedgeWest/Buildings" unique_id=1902626887 instance=ExtResource("31_ulj80")]
+[node name="W_HouseMidHood_00" parent="Blockers/WedgeWest/Buildings" unique_id=1615065093 instance=ExtResource("31_ulj80")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.5, 0, 129.5)
 
-[node name="W_HouseSmall_00" parent="Blockers/WedgeWest/Buildings" unique_id=2111071081 instance=ExtResource("17_y0uhq")]
+[node name="W_HouseSmall_00" parent="Blockers/WedgeWest/Buildings" unique_id=1687779886 instance=ExtResource("17_y0uhq")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 10.5, 0, 130)
 
-[node name="W_HouseSmallGrass_00" parent="Blockers/WedgeWest/Buildings" unique_id=528168204 instance=ExtResource("house_grass")]
+[node name="W_HouseSmallGrass_00" parent="Blockers/WedgeWest/Buildings" unique_id=555706176 instance=ExtResource("house_grass")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -28.3, 0, 139.6)
 
-[node name="W_HouseSmallGrass_01" parent="Blockers/WedgeWest/Buildings" unique_id=388841775 instance=ExtResource("house_grass")]
+[node name="W_HouseSmallGrass_01" parent="Blockers/WedgeWest/Buildings" unique_id=1291371771 instance=ExtResource("house_grass")]
 transform = Transform3D(0.052335974, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052335974, -20.3, 0, 96)
 
-[node name="W_HouseSmallLow_00" parent="Blockers/WedgeWest/Buildings" unique_id=356210984 instance=ExtResource("29_2illv")]
+[node name="W_HouseSmallLow_00" parent="Blockers/WedgeWest/Buildings" unique_id=498377260 instance=ExtResource("29_2illv")]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, -17, 0, 153.5)
 
-[node name="W_HouseSmallOld_00" parent="Blockers/WedgeWest/Buildings" unique_id=2012073970 instance=ExtResource("house_old")]
+[node name="W_HouseSmallOld_00" parent="Blockers/WedgeWest/Buildings" unique_id=532274354 instance=ExtResource("house_old")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -35.5, 0, 155.7)
 
-[node name="W_HouseSmallOld_01" parent="Blockers/WedgeWest/Buildings" unique_id=261267161 instance=ExtResource("house_old")]
+[node name="W_HouseSmallOld_01" parent="Blockers/WedgeWest/Buildings" unique_id=895516357 instance=ExtResource("house_old")]
 transform = Transform3D(-0.99026805, 0, -0.13917318, 0, 1, 0, 0.13917318, 0, -0.99026805, 15.5, 0, 109.6)
 
-[node name="W_HouseSmallSide_00" parent="Blockers/WedgeWest/Buildings" unique_id=1905966603 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_00" parent="Blockers/WedgeWest/Buildings" unique_id=163914637 instance=ExtResource("house_side")]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 29.4, 0, 130.5)
 
-[node name="W_HouseSmallSide_01" parent="Blockers/WedgeWest/Buildings" unique_id=39026862 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_01" parent="Blockers/WedgeWest/Buildings" unique_id=821618041 instance=ExtResource("house_side")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 33.5, 0, 141.9)
 
-[node name="W_HouseSmallSide_02" parent="Blockers/WedgeWest/Buildings" unique_id=328177427 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_02" parent="Blockers/WedgeWest/Buildings" unique_id=1727932205 instance=ExtResource("house_side")]
 transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, 24.4, 0, 142)
 
-[node name="W_HouseSmallSide_03" parent="Blockers/WedgeWest/Buildings" unique_id=985777649 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_03" parent="Blockers/WedgeWest/Buildings" unique_id=1528443474 instance=ExtResource("house_side")]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, 10.7, 0, 156.5)
 
-[node name="W_HouseSmallSide_04" parent="Blockers/WedgeWest/Buildings" unique_id=1501982999 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_04" parent="Blockers/WedgeWest/Buildings" unique_id=1996156387 instance=ExtResource("house_side")]
 transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 21.3, 0, 156.4)
 
-[node name="W_HouseSmallSide_05" parent="Blockers/WedgeWest/Buildings" unique_id=8225329 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_05" parent="Blockers/WedgeWest/Buildings" unique_id=1892579019 instance=ExtResource("house_side")]
 transform = Transform3D(-0.6018151, 0, 0.7986355, 0, 1, 0, -0.7986355, 0, -0.6018151, 27.3, 0, 153.8)
 
-[node name="W_HouseSmallSide_06" parent="Blockers/WedgeWest/Buildings" unique_id=1581155436 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_06" parent="Blockers/WedgeWest/Buildings" unique_id=505064394 instance=ExtResource("house_side")]
 transform = Transform3D(0.29237166, 0, -0.9563048, 0, 1, 0, 0.9563048, 0, 0.29237166, -22.9, 0, 129.1)
 
-[node name="W_HouseSmallSide_07" parent="Blockers/WedgeWest/Buildings" unique_id=1742397631 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_07" parent="Blockers/WedgeWest/Buildings" unique_id=867490597 instance=ExtResource("house_side")]
 transform = Transform3D(-0.19080903, 0, 0.98162717, 0, 1, 0, -0.98162717, 0, -0.19080903, -22.3, 0, 138.8)
 
-[node name="W_HouseSmallSide_08" parent="Blockers/WedgeWest/Buildings" unique_id=2106652067 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_08" parent="Blockers/WedgeWest/Buildings" unique_id=467968971 instance=ExtResource("house_side")]
 transform = Transform3D(-0.98162717, 0, 0.19080901, 0, 1, 0, -0.19080901, 0, -0.98162717, -11.8, 0, 127.8)
 
-[node name="W_HouseSmallSide_09" parent="Blockers/WedgeWest/Buildings" unique_id=595659181 instance=ExtResource("house_side")]
+[node name="W_HouseSmallSide_09" parent="Blockers/WedgeWest/Buildings" unique_id=1403943834 instance=ExtResource("house_side")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, -10.5, 0, 153.9)
 
-[node name="W_HouseSmallSideTall_00" parent="Blockers/WedgeWest/Buildings" unique_id=983214054 instance=ExtResource("32_p1r7o")]
+[node name="W_HouseSmallSideTall_00" parent="Blockers/WedgeWest/Buildings" unique_id=799063237 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.3, 0, 139.9)
 
-[node name="W_HouseSmallSideTall_01" parent="Blockers/WedgeWest/Buildings" unique_id=558288699 instance=ExtResource("32_p1r7o")]
+[node name="W_HouseSmallSideTall_01" parent="Blockers/WedgeWest/Buildings" unique_id=655345 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, 16.1, 0, 156.5)
 
-[node name="W_HouseSmallSideTall_02" parent="Blockers/WedgeWest/Buildings" unique_id=1195430220 instance=ExtResource("32_p1r7o")]
+[node name="W_HouseSmallSideTall_02" parent="Blockers/WedgeWest/Buildings" unique_id=1747337984 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, 33.6, 0, 153.3)
 
-[node name="W_HouseSmallSideTall_03" parent="Blockers/WedgeWest/Buildings" unique_id=2032820281 instance=ExtResource("32_p1r7o")]
+[node name="W_HouseSmallSideTall_03" parent="Blockers/WedgeWest/Buildings" unique_id=1628742790 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(-0.034899462, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, -0.034899462, -14.2, 0, 135.9)
 
-[node name="W_HouseSmallSideTall_04" parent="Blockers/WedgeWest/Buildings" unique_id=561478384 instance=ExtResource("32_p1r7o")]
+[node name="W_HouseSmallSideTall_04" parent="Blockers/WedgeWest/Buildings" unique_id=765076126 instance=ExtResource("32_p1r7o")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, -23.3, 0, 156.6)
 
-[node name="W_HouseFallen_00" parent="Blockers/WedgeWest/Buildings" unique_id=2066177999 instance=ExtResource("60_oue7t")]
+[node name="W_HouseFallen_00" parent="Blockers/WedgeWest/Buildings" unique_id=1048012523 instance=ExtResource("60_oue7t")]
 transform = Transform3D(-0.9986295, 0, -0.05233605, 0, 1, 0, 0.05233605, 0, -0.9986295, -29.1, 0, 155.8)
 
-[node name="W_HouseSmallTall_00" parent="Blockers/WedgeWest/Buildings" unique_id=785699853 instance=ExtResource("33_goudx")]
+[node name="W_HouseSmallTall_00" parent="Blockers/WedgeWest/Buildings" unique_id=1330802707 instance=ExtResource("33_goudx")]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, 28.9, 0, 123.5)
 
-[node name="W_HouseSmallTall_01" parent="Blockers/WedgeWest/Buildings" unique_id=1896457657 instance=ExtResource("33_goudx")]
+[node name="W_HouseSmallTall_01" parent="Blockers/WedgeWest/Buildings" unique_id=636341272 instance=ExtResource("33_goudx")]
 transform = Transform3D(-0.9986295, 0, -0.05233605, 0, 1, 0, 0.05233605, 0, -0.9986295, -23, 0, 108.4)
 
-[node name="W_LeanTo3x4_00" parent="Blockers/WedgeWest/Buildings" unique_id=392379191 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_00" parent="Blockers/WedgeWest/Buildings" unique_id=1578347916 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 33.4, 0, 132.6)
 
-[node name="W_LeanTo3x4_01" parent="Blockers/WedgeWest/Buildings" unique_id=2142096614 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_01" parent="Blockers/WedgeWest/Buildings" unique_id=1843039267 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 18.5, 0, 147.4)
 
-[node name="W_LeanTo3x4_02" parent="Blockers/WedgeWest/Buildings" unique_id=1750708284 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_02" parent="Blockers/WedgeWest/Buildings" unique_id=1834262804 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.034899462, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, -0.034899462, 21.1, 0, 124.8)
 
-[node name="W_LeanTo3x4_03" parent="Blockers/WedgeWest/Buildings" unique_id=1991288847 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_03" parent="Blockers/WedgeWest/Buildings" unique_id=1981780610 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, 11.6, 0, 124.2)
 
-[node name="W_LeanTo3x4_04" parent="Blockers/WedgeWest/Buildings" unique_id=868481103 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_04" parent="Blockers/WedgeWest/Buildings" unique_id=1002205157 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9998477, -30.9, 0, 132.2)
 
-[node name="W_LeanTo3x4_05" parent="Blockers/WedgeWest/Buildings" unique_id=455234687 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_05" parent="Blockers/WedgeWest/Buildings" unique_id=673184591 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -35.5, 0, 148.5)
 
-[node name="W_LeanTo3x4_06" parent="Blockers/WedgeWest/Buildings" unique_id=1446853520 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_06" parent="Blockers/WedgeWest/Buildings" unique_id=534111376 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.9986295, 0, -0.05233605, 0, 1, 0, 0.05233605, 0, -0.9986295, -32.3, 0, 148)
 
-[node name="W_LeanTo3x4_07" parent="Blockers/WedgeWest/Buildings" unique_id=997914231 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_07" parent="Blockers/WedgeWest/Buildings" unique_id=913265663 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.9961947, 0, 0.08715564, 0, 1, 0, -0.08715564, 0, -0.9961947, -24.5, 0, 148.3)
 
-[node name="W_LeanTo3x4_08" parent="Blockers/WedgeWest/Buildings" unique_id=1243559246 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_08" parent="Blockers/WedgeWest/Buildings" unique_id=442988428 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -9.8, 0, 144.9)
 
-[node name="W_LeanTo3x4_09" parent="Blockers/WedgeWest/Buildings" unique_id=2010963382 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_09" parent="Blockers/WedgeWest/Buildings" unique_id=507973726 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 137.5)
 
-[node name="W_LeanTo3x4_10" parent="Blockers/WedgeWest/Buildings" unique_id=1830812371 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_10" parent="Blockers/WedgeWest/Buildings" unique_id=1572279877 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -19, 0, 100.8)
 
-[node name="W_LeanTo3x4_11" parent="Blockers/WedgeWest/Buildings" unique_id=1746142276 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_11" parent="Blockers/WedgeWest/Buildings" unique_id=823561591 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -22.6, 0, 101.1)
 
-[node name="W_LeanTo3x4_12" parent="Blockers/WedgeWest/Buildings" unique_id=773689179 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_12" parent="Blockers/WedgeWest/Buildings" unique_id=791210929 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.4, 0, 108.3)
 
-[node name="W_LeanTo3x4_13" parent="Blockers/WedgeWest/Buildings" unique_id=1264410753 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_13" parent="Blockers/WedgeWest/Buildings" unique_id=1981215904 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.98162717, 0, -0.19080901, 0, 1, 0, 0.19080901, 0, -0.98162717, 20.1, 0, 107.9)
 
-[node name="W_LeanTo3x4_14" parent="Blockers/WedgeWest/Buildings" unique_id=1037164210 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_14" parent="Blockers/WedgeWest/Buildings" unique_id=2086242945 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(-0.05233594, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.05233594, 30.8, 0, 158)
 
-[node name="W_LeanTo3x4_15" parent="Blockers/WedgeWest/Buildings" unique_id=270144063 instance=ExtResource("34_mkdxl")]
+[node name="W_LeanTo3x4_15" parent="Blockers/WedgeWest/Buildings" unique_id=765363708 instance=ExtResource("34_mkdxl")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 23.7, 0, 109.9)
 
-[node name="W_LeanTo4x3_00" parent="Blockers/WedgeWest/Buildings" unique_id=146726279 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_00" parent="Blockers/WedgeWest/Buildings" unique_id=747876456 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 11.5, 0, 115.75)
 
-[node name="W_LeanTo4x3_01" parent="Blockers/WedgeWest/Buildings" unique_id=840259895 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_01" parent="Blockers/WedgeWest/Buildings" unique_id=1669683788 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, 21, 0, 115.8)
 
-[node name="W_LeanTo4x3_02" parent="Blockers/WedgeWest/Buildings" unique_id=1122882712 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_02" parent="Blockers/WedgeWest/Buildings" unique_id=1486717165 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.83867055, 0, -0.54463905, 0, 1, 0, 0.54463905, 0, -0.83867055, -16.1, 0, 145.3)
 
-[node name="W_LeanTo4x3_03" parent="Blockers/WedgeWest/Buildings" unique_id=1523483517 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_03" parent="Blockers/WedgeWest/Buildings" unique_id=1217775595 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, -10, 0, 133.1)
 
-[node name="W_LeanTo4x3_04" parent="Blockers/WedgeWest/Buildings" unique_id=1184810319 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_04" parent="Blockers/WedgeWest/Buildings" unique_id=668019325 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 7.3, 0, 115.8)
 
-[node name="W_LeanTo4x3_05" parent="Blockers/WedgeWest/Buildings" unique_id=1920479105 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_05" parent="Blockers/WedgeWest/Buildings" unique_id=1723207059 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -24.1, 0, 117.4)
 
-[node name="W_LeanTo4x3_06" parent="Blockers/WedgeWest/Buildings" unique_id=568154275 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_06" parent="Blockers/WedgeWest/Buildings" unique_id=1854863837 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.99026805, 0, -0.13917318, 0, 1, 0, 0.13917318, 0, -0.99026805, 6.1, 0, 110.7)
 
-[node name="W_LeanTo4x3_07" parent="Blockers/WedgeWest/Buildings" unique_id=83050128 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_07" parent="Blockers/WedgeWest/Buildings" unique_id=1340434036 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.9563048, 0, -0.2923716, 0, 1, 0, 0.2923716, 0, -0.9563048, 10.3, 0, 110)
 
-[node name="W_LeanTo4x3_08" parent="Blockers/WedgeWest/Buildings" unique_id=866780172 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_08" parent="Blockers/WedgeWest/Buildings" unique_id=2038844289 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, 25.6, 0, 106.4)
 
-[node name="W_LeanTo4x3_09" parent="Blockers/WedgeWest/Buildings" unique_id=284378783 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_09" parent="Blockers/WedgeWest/Buildings" unique_id=1858469474 instance=ExtResource("35_5rbre")]
 transform = Transform3D(-0.034899462, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, -0.034899462, -8.3, 0, 115.1)
 
-[node name="W_LeanTo4x3_10" parent="Blockers/WedgeWest/Buildings" unique_id=100974440 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_10" parent="Blockers/WedgeWest/Buildings" unique_id=2128779235 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.087155804, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.087155804, -25.2, 0, 113.2)
 
-[node name="W_LeanTo4x3_11" parent="Blockers/WedgeWest/Buildings" unique_id=1314531155 instance=ExtResource("35_5rbre")]
+[node name="W_LeanTo4x3_11" parent="Blockers/WedgeWest/Buildings" unique_id=2111313636 instance=ExtResource("35_5rbre")]
 transform = Transform3D(0.43837115, 0, -0.89879405, 0, 1, 0, 0.89879405, 0, 0.43837115, 41.6, 0, 156.1)
 
-[node name="W_PotTree_00" parent="Blockers/WedgeWest/Buildings" unique_id=2012841610 instance=ExtResource("43_2illv")]
+[node name="W_PotTree_00" parent="Blockers/WedgeWest/Buildings" unique_id=684987294 instance=ExtResource("43_2illv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.9, 0, 98)
 
-[node name="W_RiverHouse_00" parent="Blockers/WedgeWest/Buildings" unique_id=2141671628 instance=ExtResource("43_tibxn")]
+[node name="W_RiverHouse_00" parent="Blockers/WedgeWest/Buildings" unique_id=2141545057 instance=ExtResource("43_tibxn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 0, 127.8)
 
-[node name="W_RiverHouseNet_00" parent="Blockers/WedgeWest/Buildings" unique_id=156059483 instance=ExtResource("58_q11fn")]
+[node name="W_RiverHouseNet_00" parent="Blockers/WedgeWest/Buildings" unique_id=2075009046 instance=ExtResource("58_q11fn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 0, 134)
 
-[node name="W_RiverHouseNet_01" parent="Blockers/WedgeWest/Buildings" unique_id=1149864664 instance=ExtResource("58_q11fn")]
+[node name="W_RiverHouseNet_01" parent="Blockers/WedgeWest/Buildings" unique_id=336974024 instance=ExtResource("58_q11fn")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, 155.2)
 
-[node name="W_RiverHouseReed_00" parent="Blockers/WedgeWest/Buildings" unique_id=1735970425 instance=ExtResource("59_64hor")]
+[node name="W_RiverHouseReed_00" parent="Blockers/WedgeWest/Buildings" unique_id=553826179 instance=ExtResource("59_64hor")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6, 0, 145.8)
 
-[node name="W_ShedLow3x2_00" parent="Blockers/WedgeWest/Buildings" unique_id=923716273 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_00" parent="Blockers/WedgeWest/Buildings" unique_id=812564110 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 15.3, 0, 115.3)
 
-[node name="W_ShedLow3x2_01" parent="Blockers/WedgeWest/Buildings" unique_id=867175005 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_01" parent="Blockers/WedgeWest/Buildings" unique_id=533777439 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 24.6, 0, 115.3)
 
-[node name="W_ShedLow3x2_02" parent="Blockers/WedgeWest/Buildings" unique_id=242451380 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_02" parent="Blockers/WedgeWest/Buildings" unique_id=2123833907 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, -21.4, 0, 148.9)
 
-[node name="W_ShedLow3x2_03" parent="Blockers/WedgeWest/Buildings" unique_id=585515695 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_03" parent="Blockers/WedgeWest/Buildings" unique_id=1562190004 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.2, 0, 93.6)
 
-[node name="W_ShedLow3x2_04" parent="Blockers/WedgeWest/Buildings" unique_id=1190234902 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_04" parent="Blockers/WedgeWest/Buildings" unique_id=839759461 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.3, 0, 146.5)
 
-[node name="W_ShedLow3x2_05" parent="Blockers/WedgeWest/Buildings" unique_id=1082366264 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_05" parent="Blockers/WedgeWest/Buildings" unique_id=727826134 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 35.9, 0, 157.4)
 
-[node name="W_ShedLow3x2_06" parent="Blockers/WedgeWest/Buildings" unique_id=1838985066 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_06" parent="Blockers/WedgeWest/Buildings" unique_id=1397008390 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 34, 0, 145.5)
 
-[node name="W_ShedLow3x2_07" parent="Blockers/WedgeWest/Buildings" unique_id=1467825633 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_07" parent="Blockers/WedgeWest/Buildings" unique_id=431391661 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, -14.4, 0, 157.2)
 
-[node name="W_ShedLow3x2_08" parent="Blockers/WedgeWest/Buildings" unique_id=1331334391 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_08" parent="Blockers/WedgeWest/Buildings" unique_id=419912963 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, 20.4, 0, 111.1)
 
-[node name="W_ShedLow3x2_09" parent="Blockers/WedgeWest/Buildings" unique_id=1050274025 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_09" parent="Blockers/WedgeWest/Buildings" unique_id=121709077 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.97437006, 0, -0.22495104, 0, 1, 0, 0.22495104, 0, 0.97437006, -27.6, 0, 116.2)
 
-[node name="W_ShedLow3x2_10" parent="Blockers/WedgeWest/Buildings" unique_id=196454347 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_10" parent="Blockers/WedgeWest/Buildings" unique_id=368376521 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9563048, 0, -0.2923716, 0, 1, 0, 0.2923716, 0, -0.9563048, -25.5, 0, 125.6)
 
-[node name="W_ShedLow3x2_11" parent="Blockers/WedgeWest/Buildings" unique_id=1406391610 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_11" parent="Blockers/WedgeWest/Buildings" unique_id=721069629 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, -25.9, 0, 131.8)
 
-[node name="W_ShedLow3x2_12" parent="Blockers/WedgeWest/Buildings" unique_id=414373966 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_12" parent="Blockers/WedgeWest/Buildings" unique_id=1113193610 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.3255681, 0, 0.9455186, 0, 1, 0, -0.9455186, 0, -0.3255681, -19.7, 0, 127)
 
-[node name="W_ShedLow3x2_13" parent="Blockers/WedgeWest/Buildings" unique_id=800295307 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_13" parent="Blockers/WedgeWest/Buildings" unique_id=1158290778 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, -30.6, 0, 128.6)
 
-[node name="W_ShedLow3x2_14" parent="Blockers/WedgeWest/Buildings" unique_id=1741134282 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_14" parent="Blockers/WedgeWest/Buildings" unique_id=1871552066 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.6819984, 0, -0.7313537, 0, 1, 0, 0.7313537, 0, 0.6819984, 27.1, 0, 134.1)
 
-[node name="W_ShedLow3x2_15" parent="Blockers/WedgeWest/Buildings" unique_id=810532254 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_15" parent="Blockers/WedgeWest/Buildings" unique_id=1495199917 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.034899462, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, -0.034899462, -29.6, 0, 149)
 
-[node name="W_ShedLow3x2_16" parent="Blockers/WedgeWest/Buildings" unique_id=257743148 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_16" parent="Blockers/WedgeWest/Buildings" unique_id=355858238 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 8.36, 0, 133.86)
 
-[node name="W_ShedLow3x2_17" parent="Blockers/WedgeWest/Buildings" unique_id=575375715 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_17" parent="Blockers/WedgeWest/Buildings" unique_id=365182445 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.9702957, 0, 0.24192186, 0, 1, 0, -0.24192186, 0, -0.9702957, -9.58, 0, 122.38)
 
-[node name="W_ShedLow3x2_18" parent="Blockers/WedgeWest/Buildings" unique_id=975922232 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_18" parent="Blockers/WedgeWest/Buildings" unique_id=2142436646 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, 36.7, 0, 145.75)
 
-[node name="W_ShedLow3x2_19" parent="Blockers/WedgeWest/Buildings" unique_id=440865966 instance=ExtResource("38_tdeiq")]
+[node name="W_ShedLow3x2_19" parent="Blockers/WedgeWest/Buildings" unique_id=184594099 instance=ExtResource("38_tdeiq")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 13.66, 0, 148.38)
 
-[node name="W_Storehouse_00" parent="Blockers/WedgeWest/Buildings" unique_id=1313926042 instance=ExtResource("18_xqjts")]
+[node name="W_Storehouse_00" parent="Blockers/WedgeWest/Buildings" unique_id=843594222 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.8290376, 0, -0.55919284, 0, 1, 0, 0.55919284, 0, -0.8290376, 11.1, 0, 146.3)
 
-[node name="W_Storehouse_01" parent="Blockers/WedgeWest/Buildings" unique_id=1114170860 instance=ExtResource("18_xqjts")]
+[node name="W_Storehouse_01" parent="Blockers/WedgeWest/Buildings" unique_id=1780735465 instance=ExtResource("18_xqjts")]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -20.6, 0, 113.4)
 
-[node name="W_Storehouse_02" parent="Blockers/WedgeWest/Buildings" unique_id=2019649977 instance=ExtResource("18_xqjts")]
+[node name="W_Storehouse_02" parent="Blockers/WedgeWest/Buildings" unique_id=616317741 instance=ExtResource("18_xqjts")]
 transform = Transform3D(-0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, -0.88294756, 40.5, 0, 152)
 
-[node name="W_RoofGap_00" parent="Blockers/WedgeWest/Buildings" unique_id=1997568011 instance=ExtResource("54_m4ohp")]
+[node name="W_RoofGap_00" parent="Blockers/WedgeWest/Buildings" unique_id=2006416145 instance=ExtResource("54_m4ohp")]
 transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, -13.33, 0, 131.49)
 
-[node name="W_PorchPatched_00" parent="Blockers/WedgeWest/Buildings" unique_id=1830942535 instance=ExtResource("55_7migu")]
+[node name="W_PorchPatched_00" parent="Blockers/WedgeWest/Buildings" unique_id=1651504798 instance=ExtResource("55_7migu")]
 transform = Transform3D(-0.98162717, 0, 0.19080901, 0, 1, 0, -0.19080901, 0, -0.98162717, -11.96, 0, 124.17)
 
-[node name="W_PorchPatched_01" parent="Blockers/WedgeWest/Buildings" unique_id=212731233 instance=ExtResource("55_7migu")]
+[node name="W_PorchPatched_01" parent="Blockers/WedgeWest/Buildings" unique_id=379290175 instance=ExtResource("55_7migu")]
 transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -21.19, 0, 142.69)
 
-[node name="W_CrackShed_00" parent="Blockers/WedgeWest/Buildings" unique_id=1271027635 instance=ExtResource("56_n6mhn")]
+[node name="W_CrackShed_00" parent="Blockers/WedgeWest/Buildings" unique_id=2039718709 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(0.1391731, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, 0.1391731, 8.93, 0, 124.2)
 
-[node name="W_CrackShed_01" parent="Blockers/WedgeWest/Buildings" unique_id=1991981698 instance=ExtResource("56_n6mhn")]
+[node name="W_CrackShed_01" parent="Blockers/WedgeWest/Buildings" unique_id=19434584 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(0.6819984, 0, -0.7313537, 0, 1, 0, 0.7313537, 0, 0.6819984, 31.94, 0, 135)
 
-[node name="W_CrackShed_02" parent="Blockers/WedgeWest/Buildings" unique_id=1070477736 instance=ExtResource("56_n6mhn")]
+[node name="W_CrackShed_02" parent="Blockers/WedgeWest/Buildings" unique_id=1105923880 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(-0.7986355, 0, -0.6018151, 0, 1, 0, 0.6018151, 0, -0.7986355, 7.76, 0, 145.34)
 
-[node name="W_CrackShed_03" parent="Blockers/WedgeWest/Buildings" unique_id=1894400102 instance=ExtResource("56_n6mhn")]
+[node name="W_CrackShed_03" parent="Blockers/WedgeWest/Buildings" unique_id=335423866 instance=ExtResource("56_n6mhn")]
 transform = Transform3D(-0.13917308, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, -0.13917308, -8.03, 0, 131.39)
 
-[node name="W_LoftOpen_00" parent="Blockers/WedgeWest/Buildings" unique_id=181839100 instance=ExtResource("57_tr3h1")]
+[node name="W_LoftOpen_00" parent="Blockers/WedgeWest/Buildings" unique_id=1731377266 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, 0, 136.4)
 
-[node name="W_LoftOpen_01" parent="Blockers/WedgeWest/Buildings" unique_id=829541900 instance=ExtResource("57_tr3h1")]
+[node name="W_LoftOpen_01" parent="Blockers/WedgeWest/Buildings" unique_id=1419277165 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(0.66913056, 0, -0.74314487, 0, 1, 0, 0.74314487, 0, 0.66913056, 27.6, 0, 133.73)
 
-[node name="W_LoftOpen_02" parent="Blockers/WedgeWest/Buildings" unique_id=994324367 instance=ExtResource("57_tr3h1")]
+[node name="W_LoftOpen_02" parent="Blockers/WedgeWest/Buildings" unique_id=320875647 instance=ExtResource("57_tr3h1")]
 transform = Transform3D(0.052335974, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.052335974, -26.56, 0, 107.38)
 
-[node name="W_LoftShut_00" parent="Blockers/WedgeWest/Buildings" unique_id=592780543 instance=ExtResource("58_o74uq")]
+[node name="W_LoftShut_00" parent="Blockers/WedgeWest/Buildings" unique_id=588922720 instance=ExtResource("58_o74uq")]
 transform = Transform3D(0.087155804, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.087155804, 7.12, 0, 131.5)
 
-[node name="W_LoftShut_01" parent="Blockers/WedgeWest/Buildings" unique_id=1160679787 instance=ExtResource("58_o74uq")]
+[node name="W_LoftShut_01" parent="Blockers/WedgeWest/Buildings" unique_id=1301286094 instance=ExtResource("58_o74uq")]
 transform = Transform3D(-0.06975648, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, -0.06975648, -31.79, 0, 139.36)
 
-[node name="W_LoftShut_02" parent="Blockers/WedgeWest/Buildings" unique_id=1225091271 instance=ExtResource("58_o74uq")]
+[node name="W_LoftShut_02" parent="Blockers/WedgeWest/Buildings" unique_id=771685952 instance=ExtResource("58_o74uq")]
 transform = Transform3D(-0.98162717, 0, -0.19080901, 0, 1, 0, 0.19080901, 0, -0.98162717, -24.15, 0, 135.59)
 
-[node name="W_StackSmall_00" parent="Blockers/WedgeWest/Buildings" unique_id=1871173689 instance=ExtResource("59_n6mhn")]
+[node name="W_StackSmall_00" parent="Blockers/WedgeWest/Buildings" unique_id=1246691042 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 8.36, 0, 133.86)
 
-[node name="W_StackSmall_01" parent="Blockers/WedgeWest/Buildings" unique_id=1436003714 instance=ExtResource("59_n6mhn")]
+[node name="W_StackSmall_01" parent="Blockers/WedgeWest/Buildings" unique_id=1042541585 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.61566144, 0, 0.7880108, 0, 1, 0, -0.7880108, 0, -0.61566144, 33.4, 0, 132.6)
 
-[node name="W_StackSmall_02" parent="Blockers/WedgeWest/Buildings" unique_id=1589252853 instance=ExtResource("59_n6mhn")]
+[node name="W_StackSmall_02" parent="Blockers/WedgeWest/Buildings" unique_id=1894010402 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.034899462, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, -0.034899462, 36.7, 0, 145.75)
 
-[node name="W_StackSmall_03" parent="Blockers/WedgeWest/Buildings" unique_id=819966230 instance=ExtResource("59_n6mhn")]
+[node name="W_StackSmall_03" parent="Blockers/WedgeWest/Buildings" unique_id=1819295469 instance=ExtResource("59_n6mhn")]
 transform = Transform3D(-0.35836795, 0, 0.93358046, 0, 1, 0, -0.93358046, 0, -0.35836795, -19.7, 0, 127)
 
-[node name="W_StackSmallB_00" parent="Blockers/WedgeWest/Buildings" unique_id=1162072638 instance=ExtResource("60_o74uq")]
+[node name="W_StackSmallB_00" parent="Blockers/WedgeWest/Buildings" unique_id=1102195494 instance=ExtResource("60_o74uq")]
 transform = Transform3D(-0.017452352, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.017452352, 11.6, 0, 124.2)
 
-[node name="W_StackSmallB_01" parent="Blockers/WedgeWest/Buildings" unique_id=1725606490 instance=ExtResource("60_o74uq")]
+[node name="W_StackSmallB_01" parent="Blockers/WedgeWest/Buildings" unique_id=301915259 instance=ExtResource("60_o74uq")]
 transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 21.1, 0, 124.8)
 
-[node name="W_StackSmallB_02" parent="Blockers/WedgeWest/Buildings" unique_id=303778303 instance=ExtResource("60_o74uq")]
+[node name="W_StackSmallB_02" parent="Blockers/WedgeWest/Buildings" unique_id=2053795352 instance=ExtResource("60_o74uq")]
 transform = Transform3D(0.052335974, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052335974, 21.3, 0, 146.5)
 
-[node name="W_StackSmallB_03" parent="Blockers/WedgeWest/Buildings" unique_id=663895686 instance=ExtResource("60_o74uq")]
+[node name="W_StackSmallB_03" parent="Blockers/WedgeWest/Buildings" unique_id=597771016 instance=ExtResource("60_o74uq")]
 transform = Transform3D(-0.9986295, 0, 0.052335985, 0, 1, 0, -0.052335985, 0, -0.9986295, -18.4, 0, 108.3)
 
-[node name="W_StackBig_00" parent="Blockers/WedgeWest/Buildings" unique_id=190883378 instance=ExtResource("60_tr3h1")]
+[node name="W_StackBig_00" parent="Blockers/WedgeWest/Buildings" unique_id=179537594 instance=ExtResource("60_tr3h1")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -10, 0, 133.1)
 
-[node name="W_WellPots_00" parent="Blockers/WedgeWest/Buildings" unique_id=1837992862 instance=ExtResource("65_q11fn")]
+[node name="W_WellPots_00" parent="Blockers/WedgeWest/Buildings" unique_id=950786498 instance=ExtResource("65_q11fn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 97.5)
 
-[node name="W_WellBoat_00" parent="Blockers/WedgeWest/Buildings" unique_id=1358393435 instance=ExtResource("60_xa5ig")]
+[node name="W_WellBoat_00" parent="Blockers/WedgeWest/Buildings" unique_id=571995478 instance=ExtResource("60_xa5ig")]
 transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 6.6, 0, 141)
 
-[node name="W_WellDyers_00" parent="Blockers/WedgeWest/Buildings" unique_id=19254249 instance=ExtResource("61_tncvy")]
+[node name="W_WellDyers_00" parent="Blockers/WedgeWest/Buildings" unique_id=209055627 instance=ExtResource("61_tncvy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 119)
 
 [node name="Seam" type="Node3D" parent="Blockers" unique_id=1194874431]
@@ -4932,14 +4932,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.739769, -0.3769203, 121.0
 [node name="Point_4" type="Marker3D" parent="Patrols/RingStreet" unique_id=1444694153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.33088, -0.34915152, 117.98164)
 
-[node name="Return_0" type="Marker3D" parent="Patrols/RingStreet" unique_id=984929277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.739769, -0.3769203, 121.08748)
+[node name="Return_0" type="Marker3D" parent="Patrols/RingStreet" unique_id=1749434777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.739769, 0, 121.08748)
 
-[node name="Return_1" type="Marker3D" parent="Patrols/RingStreet" unique_id=945816890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.535324, -0.365648, 119.53456)
+[node name="Return_1" type="Marker3D" parent="Patrols/RingStreet" unique_id=891247676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.535324, 0, 119.53456)
 
-[node name="Return_2" type="Marker3D" parent="Patrols/RingStreet" unique_id=623239300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.976364, -0.23852655, 114.28883)
+[node name="Return_2" type="Marker3D" parent="Patrols/RingStreet" unique_id=1606810249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.976364, 0, 114.28883)
 
 [node name="Lane" type="Node3D" parent="Patrols" unique_id=367458076]
 

@@ -521,7 +521,26 @@ def swept():
     tube([(.875, .0, .32), (.87, .20, .295), (.86, .40, .26)], (.15, .095, .035), ((.60, .48, .26), (.50, .39, .21), (.36, .28, .17)), 8, CLOTH, .08, .55, 0, "broom", .16)
 
 
-PIECES = {"mess_" + f.__name__: kept(f) for f in (thatch, firewood, ash, kitchen, loom, fish, boards, garden, clay, swept)}
+def forge():
+    """The smith's fire: a clay bowl on stones with a skin bellows, a stone to beat on, and three people's worth of old iron."""
+    for k in range(9):
+        f = TAU * k / 9
+        stone(-.45 + .44 * math.cos(f), .13, .62 + .40 * math.sin(f), .17)
+    lathe("hearth", at(-.45, .16, .62), [(.44, 0, None), (.47, .16, None), (.43, .30, None), (.31, .30, None), (.24, .18, SOOT), (.10, .16, (.95, .42, .12))], (.40, .29, .21), 11).mat = CLOTH
+    tube([(-.02, .36, .62), (.34, .30, .60)], (.07, .05), ((.36, .26, .19),), 7, CLOTH, .03)
+    tube([(.30, .30, .60), (.52, .32, .58), (.80, .34, .56), (.98, .32, .55)], (.05, .20, .19, .05), ((.38, .27, .17), (.30, .21, .13)), 9, CLOTH, .06, .6)
+    lump("anvil", at(.52, .22, 1.28), (.26, .20, .24), (.36, .35, .34))
+    slab("iron", .36, .72, .44, .49, 1.22, 1.33, IRON, CLOTH)
+    handle((.62, .52, 1.30), (1.02, .60, 1.42), .020)
+    slab("head", .55, .68, .50, .59, 1.24, 1.36, IRON, CLOTH)
+    tub(at(1.30, 0, .42), .44, .42, WATER)
+    for x, lean in ((-1.10, .10), (-1.24, .02), (-1.36, -.06)):  # blades waiting for handles
+        slab("blade", x - .05, x + .05, .02, .62, .12 + abs(lean), .15 + abs(lean), IRON, CLOTH)
+    jar(at(-1.28, 0, .66), .34, .40, DARKCLAY)
+    chips(14, -.95, .9, .95, 1.5, .06, (SOOT, IRON, (.30, .22, .18)))
+
+
+PIECES = {"mess_" + f.__name__: kept(f) for f in (thatch, firewood, ash, kitchen, loom, fish, boards, garden, clay, swept, forge)}
 
 
 if __name__ == "__main__":
