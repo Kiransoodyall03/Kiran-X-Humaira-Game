@@ -161,11 +161,10 @@ People per section: 15 walking, 10 in place, shown only for the section she is i
 *The last place where rich and poor touch.* Straw gold, red cloth, voices.
 - **Work:** everything is swapped in the standard measures. Officials in the market tower check the measures and take a share.
 - **Buildings (existing greybox):** 40 small houses, 6 long houses, 16 storehouses, 4 flat-roof workshops, 9 stalls, shrine. **Add:** 1 market tower, 1 butcher's shed, 1 potter, 1 weaver, 1 salt seller, and give the 9 stalls goods: 2 pots, 2 cloth, 2 food, 1 salt, 1 baskets, 1 mended tools.
-- **Walking:** 6 shoppers, 3 porters, 2 servants from the Officials' ring, 2 children, 1 official with a measure, 1 thief.
-- **In place:** 6 vendors, 2 beggars, 1 old storyteller, 1 **trader**.
+- **People (2027-01-02, replaces the first roster):** 15 walking and 10 in place, by name, in [TOWNSPEOPLE_ROUND1](TOWNSPEOPLE_ROUND1.md) section 6. Five of the walking ones belong to [the Eaves](GANG.md), the gang that takes tolls in the back lanes.
 - **Stealth:** already built: street, rooftops and river. People add a fourth problem, since some will call out if she runs, fights or draws the sword.
 - **Trader:** materials and the **cloth outfit**. *Motive:* pays a share on every sale, and hers leaves no trace.
-- **Story details:** two baskets that should hold the same and don't.
+- **Story details:** two baskets that should hold the same and don't. **The dues basket holds one tenth too much** (Kiran, 2027-01-02): ten baskets make eleven, and the eleventh is the one a family had left. A few doorsteps glint with essence ash; the sale is never shown.
 
 ### 5.5 The Weighing Court (Officials)
 *Too quiet, too clean, and full of food.* Pale raked ground, sealed doors, almost no smell.
@@ -196,7 +195,7 @@ One reaction with a different setting per ring.
 | Officials | Call a guardian | Scream and run; guardians search |
 | Stronghold | Call a guardian | Full alert |
 
-People can't be hurt by her attacks. What happens if she swings at one still needs a rule. _(proposal: the swing passes through, they flee, and the cat comments.)_
+**People can't be wounded or killed** (Kiran, 2027-01-02). If only unarmed people are in reach, she lowers the sword and they back away. The gang's thugs can be knocked down: she hits with the flat of the blade, both sides do posture damage only, and there is no deathblow. See [GANG](GANG.md), section 7.
 
 ## 7. What she trades
 Essence is the only currency she has. Traders buy nothing from her.
@@ -282,7 +281,6 @@ Shopping at every stall, daily timetables, prices that react to her, house inter
 | Does she lose essence when she dies? P suggests no: dying already frees the cat in the story | Kiran |
 | Why essence repels monsters and the sword draws them | Kiran, with the cat's lore |
 | The theft as the opening, and where the hideout is (`CITY.md` open decisions 2 and 4) | Kiran and Humaira |
-| What happens if she attacks a townsperson | Kiran |
 
 ## 14. Sources
 - **Taxes, granaries and markets in each province, supervised by officials:** the Wei Zhi account of Japan, 3rd century, in [Tsunoda and Goodrich's translation](https://sites.pitt.edu/~annj/courses/notes/source_of_jphist.html). This is close to our Weighing Court and market tower. Historians warn that the account is [biased](https://en.wikipedia.org/wiki/Wajinden).

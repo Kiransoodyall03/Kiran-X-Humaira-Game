@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_claw_scar.glb" id="model"]
+
+[node name="ClawScar" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]

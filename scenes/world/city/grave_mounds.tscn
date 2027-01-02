@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_grave_mounds.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(3.1, 0.25, 2)
+
+[node name="GraveMounds" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.125, 0)
+shape = SubResource("s0")

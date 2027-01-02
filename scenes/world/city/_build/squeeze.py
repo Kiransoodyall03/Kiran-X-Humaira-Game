@@ -398,4 +398,5 @@ def roof_rack():
 PIECES = {"roof_gap": roof_gap, "loft_shut": lambda: loft(True), "loft_open": lambda: loft(False), "porch_patched": porch_patched,
           "crack_shed": crack_shed, "roof_rack": roof_rack, "dress_eave_rags": checked("eave_rags", eave_rags),
           "stack_small": lambda: stack(1.3, .85), "stack_big": lambda: stack(1.75, 1.3), "stack_small_b": lambda: stack(1.3, .85, True)}
-run(PIECES, 6100)
+if __name__ == "__main__":
+    run(PIECES, 6100)
