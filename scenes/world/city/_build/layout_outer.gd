@@ -47,6 +47,7 @@ func _initialize() -> void:
 	OS.add_logger(errors)
 	_rng.seed = 2701
 	_gp = (load(LEVEL) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_MAIN) as Node3D
+	_models()
 	_clear_out()
 	_read()
 	for at: Array in GAP:
@@ -76,6 +77,29 @@ func _initialize() -> void:
 	print("LAYOUT %s: %s" % ["wrote" if ok else "FAILED, nothing written: " + errors.first_error, _count])
 	_gp.free()
 	quit(0 if ok else 1)
+
+
+## The level's own plain boxes, and the model each gets instead: [body, model, its middle from the body's, turn, size].
+const MODELS := [
+	["Blockers/KillingEast/WaterGate_Market", "water_gate", Vector3(0, -0.25, 0), 0.0, Vector3.ONE], ["Blockers/KillingEast/WaterGate_City", "water_gate", Vector3(0, -0.25, 0), 180.0, Vector3.ONE],
+	["NavSource/BreachWest/DitchLanding_Breach", "roof_plank_2m", Vector3(0, 0.1, 0), 0.0, Vector3(0.75, 1, 1)], ["NavSource/KillingEast/DitchLanding_Hides", "roof_plank_2m", Vector3(0, 0.1, 0), 0.0, Vector3(0.75, 1, 1)],
+	["NavSource/KillingEast/RiverLanding_WestBank", "roof_plank_2m", Vector3(0, 0.1, 0), 0.0, Vector3(1, 1, 0.75)],
+]
+
+
+func _models() -> void:
+	for row: Array in MODELS:
+		var body: Node = _gp.get_node(row[0])
+		var box: Node = body.get_node_or_null("Mesh")
+		if box == null:
+			continue # has its model
+		body.remove_child(box)
+		box.free()
+		var model := (load("res://scenes/world/city/models/SM_%s.glb" % row[1]) as PackedScene).instantiate() as Node3D
+		model.name = "Model"
+		model.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(row[3])).scaled(row[4]), row[2])
+		body.add_child(model)
+		model.owner = _gp
 
 
 func _clear_out() -> void:
