@@ -32,6 +32,7 @@ func _initialize() -> void:
 
 
 func _layout() -> void:
+	_households(_group("Households")) # before the weeds, which would take the places
 	_beds(_group("Water"))
 	_feet(_group("Homes"))
 	_fire_smoke(_group("Smoke"))
@@ -135,17 +136,50 @@ func _beds(parent: Node3D) -> void:
 				t += _rng.randf_range(1.3, 2.0)
 
 
+## What a family has saved stands beside its tent, as in the Common ring: looks only, off the lanes and clear of other things.
+func _households(parent: Node3D) -> void:
+	var kinds: Array[String] = ["mess_firewood", "mess_kitchen", "mess_jars", "mess_ash", "mess_baskets", "mess_firewood", "mess_poles", "mess_fish", "mess_clay"]
+	var n := 0
+	for body: Node in _gp.get_node("Blockers").find_children("*", "StaticBody3D", true, false):
+		var file: String = body.scene_file_path.get_file()
+		if not ["tent_ridge", "tent_lean", "tent_round", "ruin_", "pit_house", "shack", "butcher_shed", "smokehouse"].any(func(k: String) -> bool: return file.begins_with(k)):
+			continue
+		var home := body as Node3D
+		var outline: PackedVector2Array = _outlines[String(body.name)]
+		for side: float in ([1.0, -1.0] if n % 2 == 0 else [-1.0, 1.0]):
+			var out: Vector3 = home.global_basis.x.normalized() * side
+			var far := 0.0
+			for q: Vector2 in outline:
+				far = maxf(far, (Vector3(q.x, 0, q.y) - home.global_position).dot(out))
+			var at: Vector3 = _down(home.global_position + out * (far + 0.55) + home.global_basis.z.normalized() * _rng.randf_range(-0.4, 0.6))
+			var spot := Vector2(at.x, at.z)
+			if not _on_ground(spot) or _near_way(spot, 1.5) or _outlines.values().any(func(o: PackedVector2Array) -> bool: return not Geometry2D.intersect_polygons(o, Geometry2D.offset_polyline(PackedVector2Array([spot - Vector2(0.7, 0), spot + Vector2(0.7, 0)]), 0.35)[0]).is_empty()):
+				continue
+			_put_town(parent, kinds[n % kinds.size()], at, rad_to_deg(atan2(out.x, out.z)), _rng.randf_range(0.85, 1.05))
+			_keep_clear.append(Vector3(at.x, at.z, 0.8))
+			n += 1
+			break
+
+
+func _near_way(q: Vector2, reach: float) -> bool:
+	for way: PackedVector2Array in _loops:
+		for i: int in way.size():
+			if Geometry2D.get_closest_point_to_segment(q, way[i], way[(i + 1) % way.size()]).distance_to(q) < reach:
+				return true
+	return _keep_clear.any(func(c: Vector3) -> bool: return Vector2(c.x, c.y).distance_to(q) < c.z)
+
+
 ## What the attacks left lying: thick near the gap, thin far from it. Flat enough to step over.
 func _litter(parent: Node3D) -> void:
 	var gap: Vector3 = _at("BreachEast", 2.0, 236.0)
 	var kinds: Array[String] = ["litter_ash", "litter_beams", "litter_rubble", "litter_ash", "litter_rags", "litter_beams"]
 	var n := 0
-	for i: int in 1500:
+	for i: int in 2600:
 		var wedge: String = OUTER_WEDGES.keys()[i % 4]
 		var r: float = _rng.randf_range(163.5, 236.0)
 		var at: Vector3 = _at(wedge, _rng.randf_range(-0.26, 0.26) * r, r)
 		var q := Vector2(at.x, at.z)
-		if _rng.randf() > clampf(1.15 - at.distance_to(gap) / 130.0, 0.13, 0.9) or not _on_ground(q) or _outlines.values().any(func(o: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(q, o)):
+		if _rng.randf() > clampf(1.15 - at.distance_to(gap) / 150.0, 0.24, 0.9) or not _on_ground(q) or _outlines.values().any(func(o: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(q, o)):
 			continue
 		if parent.get_children().any(func(other: Node) -> bool: return (other as Node3D).position.distance_to(at) < 3.2):
 			continue
