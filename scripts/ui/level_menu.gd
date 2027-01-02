@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Esc in any level: stops the game and offers the areas to go to (autoload `LevelMenu`, asked for by Kiran 2027-01-02). Esc again goes
-## back. Before this, Esc only let go of the mouse (third_person_camera.gd); the menu does that too, and catches it again.
+## back. F3 shows the stealth test boxes (hiding places, lantern light), which are hidden in play. Before this, Esc only let go of the mouse (third_person_camera.gd); the menu does that too, and catches it again.
 
 ## Label, level, and the marker in its Markers node where she starts ("" = where the level puts her).
 const AREAS: Array[Array] = [
@@ -11,6 +11,7 @@ const AREAS: Array[Array] = [
 	["Sandbox: training ground", "res://scenes/levels/sandbox/Sandbox.tscn", ""],
 ]
 
+var _boxes_shown: bool = false
 var _screen: ColorRect
 var _title: Label
 var _buttons: Array[Button] = []
@@ -39,13 +40,26 @@ func _ready() -> void:
 		_add(list, area[0], go_to.bind(area[1], area[2]))
 	_add(list, "Quit", get_tree().quit)
 	var hint := Label.new()
-	hint.text = "In the city, L changes the light and weather."
+	hint.text = "In the city, L changes the light and weather. F3 shows the stealth boxes."
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	list.add_child(hint)
 	_screen.hide()
+	get_tree().node_added.connect(_on_node_added)
+	for box: Node in get_tree().root.find_children("DebugVolume", "VisualInstance3D", true, false):
+		_on_node_added(box)
+
+
+func _on_node_added(node: Node) -> void:
+	if node.name == &"DebugVolume" and node is VisualInstance3D:
+		(node as VisualInstance3D).visible = _boxes_shown
 
 
 func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY_F3:
+		_boxes_shown = not _boxes_shown
+		for box: Node in get_tree().root.find_children("DebugVolume", "VisualInstance3D", true, false):
+			_on_node_added(box)
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if _screen.visible:

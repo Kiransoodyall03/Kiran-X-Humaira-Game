@@ -315,10 +315,10 @@ def _food():
 
 
 def _salt():
-    for x, h in ((-.7, .20), (0, .28), (.65, .14)):
-        lathe("pan", at(x, .06, .15), [(.16, 0, None), (.30, .10, None), (.28, .10, None), (.20, .10 + h * .6, SALT), (.03, .10 + h, SALT)], DARKCLAY, 10)
-    for k in range(4):
-        lathe("cone", at(-.7 + .45 * k, .06, .58), [(.09, 0, None), (.06, .12, None), (.01, .20, None)], tint(SALT, .05), 7)
+    for x, h in ((-.7, .13), (0, .17), (.65, .09)):  # coarse heaps slumped in flat pans, never higher than wide
+        lathe("pan", at(x, .06, .15), [(.24, 0, None), (.32, .09, None), (.295, .09, None), (.27, .07, SALT), (.17, .07 + h * .62, SALT), (.07, .07 + h * .95, SALT), (.01, .07 + h, SALT)], DARKCLAY, 12)
+    for k in range(5):  # the small pots it is measured out in
+        lathe("cup", at(-.8 + .40 * k, .06, .58), [(.05, 0, None), (.085, .09, None), (.07, .09, None), (.03, .10, SALT)], tint(DARKCLAY, .05), 8)
 
 
 def _scrap():

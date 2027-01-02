@@ -403,6 +403,32 @@ def bank_ramp():
         lump("stone", at(rng.choice((1, -1)) * rng.uniform(3.2, 4.3), .05, rng.uniform(.0, .5)), (.20, .17, .13), STONE)
 
 
+def bridge_6m():
+    """Patched boards on two beams, 6 m along x and 4 m wide; the deck's top is y = 0, as its collision is. The rail on one side is half gone."""
+    for z in (-1.45, 1.45):
+        rail((-3.05, -.20, z), (3.05, -.20, z), .12, 6, .015)
+    n = 19
+    for k in range(n):
+        x = -3 + 6 * (k + .5) / n
+        plank((x + jit(.02), 0, -2 - rng.uniform(0, .14)), (x + jit(.02), 0, 2 + rng.uniform(0, .14)), (6 / n * .95, 0, 0), .06, "board6" if rng.random() < .2 else None)
+    for x0, z0 in ((-1.5, .7), (1.3, -.9)):  # boards laid over the holes
+        plank((x0 - .5, .03, z0), (x0 + .5, .03, z0 + .1), (0, 0, .28), .02, "board6")
+    for z, spans in ((-1.92, ((-2.9, 0), (0, 2.9))), (1.92, ((-2.9, -.6),))):
+        for x in (-2.9, 0, 2.9):
+            stick((x, -.35, z), (x + jit(.05), .98, z + jit(.04)), .055)
+        for a, b in spans:
+            rail((a - .1, .88 + jit(.04), z), (b + .1, .88 + jit(.04), z), .04)
+    rail((.9, .07, 1.80), (2.8, .06, 1.62), .04)  # where the other half fell
+
+
+def roof_plank_2m():
+    for k in range(6):
+        x = -1 + 2 * (k + .5) / 6
+        plank((x, 0, -1 - rng.uniform(0, .10)), (x + jit(.02), 0, 1 + rng.uniform(0, .10)), (.32, 0, 0), .06, "board6" if k == 2 else None)
+    for z in (-.7, .7):
+        rail((-1.02, -.11, z), (1.02, -.11, z), .05)
+
+
 # ---------- what lies about: looks only, hung by place_outer.gd
 def litter_ash():
     heap(0, 0, 1.15, .95, .035, (.11, .10, .095), 3, 13, .2)
@@ -430,7 +456,7 @@ def litter_rags():
     lathe("pot", at(.55, 0, .2), [(.10, 0, None), (.17, .12, None), (.12, .17, None)], CLAY, 8)
 
 
-PIECES = {f.__name__: f for f in (shack_lean, shack_boards, pit_house, pit_house_patched, windbreak, butcher_shed, smokehouse, pig_pen, hide_frame, hook_post, guard_post_ruined, rope_tree, bank_ramp, litter_ash, litter_beams, litter_rubble, litter_rags)}
+PIECES = {f.__name__: f for f in (shack_lean, shack_boards, pit_house, pit_house_patched, windbreak, butcher_shed, smokehouse, pig_pen, hide_frame, hook_post, guard_post_ruined, rope_tree, bank_ramp, bridge_6m, roof_plank_2m, litter_ash, litter_beams, litter_rubble, litter_rags)}
 PIECES.update({"scrap_heap": rubbish, "bone_heap": lambda: rubbish(True), "fire_pit": camp_fire})
 
 if __name__ == "__main__":

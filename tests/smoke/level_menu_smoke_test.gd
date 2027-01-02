@@ -32,9 +32,33 @@ func _run() -> void:
 			await physics_frame
 		if she != null:
 			_expect(she.global_position.y > -10.0, "%s: she stands on something" % area[0])
+	change_scene_to_file("res://scenes/levels/city_common/CityCommon.tscn")
+	await scene_changed
+	_expect(_boxes().size() > 0 and not _boxes().any(_shown), "the stealth boxes are hidden in play")
+	await _press_f3()
+	_expect(_boxes().all(_shown), "F3 shows them")
+	await _press_f3()
+	_expect(not _boxes().any(_shown), "F3 again hides them")
 	_expect(_errors.errors == 0, "no errors (%s)" % _errors.first_error)
 	print("LEVEL MENU %s" % ("passed" if _bad == 0 else "FAILED: %d" % _bad))
 	quit(0 if _bad == 0 else 1)
+
+
+func _boxes() -> Array[Node]:
+	return current_scene.find_children("DebugVolume", "VisualInstance3D", true, false)
+
+
+func _shown(box: Node) -> bool:
+	return (box as VisualInstance3D).visible
+
+
+func _press_f3() -> void:
+	var press := InputEventKey.new()
+	press.physical_keycode = KEY_F3
+	press.pressed = true
+	Input.parse_input_event(press)
+	await process_frame
+	await process_frame
 
 
 func _escape() -> void:
