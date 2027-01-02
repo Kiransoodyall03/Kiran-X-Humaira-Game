@@ -1,5 +1,5 @@
 extends SceneTree
-## Windowed look and cost probe for the Common ring: frame time, draw calls and pictures from fixed spots, so two versions
+## Windowed look and cost probe for the Common ring, or with `outer` the Outer ring: frame time, draw calls and pictures from fixed spots, so two versions
 ## can be compared. Not a headless test: it needs a real Forward+ window. Run from the project folder:
 ##   godot --path . --position 1940,40 --script res://tests/perf/town_probe.gd -- shots=<absolute folder> mood=<0-3> only=<view,view>
 ## (add `fast` to take the pictures and skip the measuring)
@@ -20,6 +20,14 @@ const VIEWS: Dictionary[String, Array] = {
 	"well_rows": ["E", -13.0, 2.2, 149.5, 325.0], "well_river": ["W", 6.0, 2.2, 135.0, 170.0],
 	"well_west": ["W", -13.0, 2.2, 121.5, 285.0], "well_yard": ["W", 18.5, 2.2, 100.0, 80.0],
 }
+const OUTER_LEVEL: String = "res://scenes/levels/city_outer/CityOuter.tscn"
+const OUTER_WEDGES: Dictionary[String, float] = {"BE": 45.0, "BW": 15.0, "KE": -15.0, "KW": -45.0}
+const OUTER_VIEWS: Dictionary[String, Array] = {
+	"arrival": ["BE", 53.0, 0.2, 213.0, 265.0], "gap": ["BE", -4.0, 0.2, 212.0, 155.0], "gap_back": ["BE", 3.0, 0.2, 236.0, 325.0], "lane_east": ["BE", 20.0, 0.2, 183.0, 300.0],
+	"street": ["BE", -6.0, 0.2, 173.0, 300.0], "street_west": ["BW", -8.0, 0.2, 173.5, 300.0], "forecourt": ["BW", 12.0, 0.2, 182.0, 335.0], "camp": ["BW", -14.0, 0.2, 196.0, 60.0],
+	"over": ["BW", 5.0, 9.0, 224.0, 340.0], "over_gap": ["BE", -20.0, 10.0, 200.0, 125.0], "yard": ["KE", 12.0, 0.2, 180.0, 60.0], "pens": ["KE", -30.0, 0.2, 196.0, 110.0],
+	"homes": ["KW", 20.0, 0.2, 210.0, 300.0], "slag": ["KW", -8.0, 0.2, 185.0, 330.0],
+}
 const SAMPLE_FRAMES: int = 40
 
 var _args: Dictionary[String, String] = {}
@@ -33,8 +41,10 @@ func _initialize() -> void:
 
 func _run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var outer: bool = _args.has("outer")
+	var views: Dictionary[String, Array] = OUTER_VIEWS if outer else VIEWS
 	root.size = Vector2i(960, 540)
-	var level: Node = (load(LEVEL) as PackedScene).instantiate()
+	var level: Node = (load(OUTER_LEVEL if outer else LEVEL) as PackedScene).instantiate()
 	root.add_child(level)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var light: Node = level.get_node("TEMP_PlaceholderLighting")
@@ -62,14 +72,14 @@ func _run() -> void:
 	for i: int in 40:
 		await process_frame
 	var worst: Array[float] = [0.0, 0.0]
-	for view: String in VIEWS:
+	for view: String in views:
 		if _args.has("only") and not view in _args["only"].split(","):
 			continue
 		if _args.has("mood") and light.has_method("show_mood"):
 			light.call("show_mood", _args["mood"].to_int()) # every view starts at the same point of the shower
-		var v: Array = VIEWS[view]
-		var eye: Vector3 = Vector3(v[1], v[2], v[3]).rotated(Vector3.UP, deg_to_rad(15.0 if v[0] == "E" else -15.0))
-		var bearing: float = deg_to_rad(v[4] as float)
+		var v: Array = views[view]
+		var eye: Vector3 = Vector3(v[1], v[2], v[3]).rotated(Vector3.UP, deg_to_rad(OUTER_WEDGES[v[0]] if outer else 15.0 if v[0] == "E" else -15.0))
+		var bearing: float = deg_to_rad(v[4] as float) - (deg_to_rad(OUTER_WEDGES[v[0]]) if outer else 0.0) # outer: 0 = towards the city's middle
 		cam.look_at_from_position(eye, eye + Vector3(sin(bearing), 0.02, -cos(bearing)))
 		if _args.has("shots"):
 			root.scaling_3d_scale = 1.0

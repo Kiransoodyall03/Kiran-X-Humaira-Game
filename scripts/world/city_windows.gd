@@ -2,7 +2,7 @@ class_name CityWindows
 extends Node3D
 ## The hearth light that falls out of windows after dark. city_timber.gdshader makes the panes glow; this puts a small lamp in front
 ## of each lit one, found by the pane's place on the timber sheet, so no house needs an edit. The city beyond the level gets dots of
-## light, and its stronghold torches. CityLight sets how bright.
+## light, and its stronghold torches; open fires light the camps. CityLight sets how bright.
 
 const PANE_V: float = 0.989 ## the window panes' place on the sheet, as PANE_V in city_timber.gdshader
 const AT_HOME: float = 0.8 ## as there: the share of buildings with a light on
@@ -35,6 +35,9 @@ func _ready() -> void:
 			known[piece.mesh] = _panes(piece)
 		for pane: Transform3D in known[piece.mesh]:
 			_hang(piece.global_transform * pane.origin, piece.global_basis * pane.basis.z)
+	for node: Node in owner.owner.find_children("*Fire*", "StaticBody3D", true, false) if owner != null and owner.owner != null else []:
+		if String(node.name).contains("CampFire") or String(node.name).contains("FirePit"):
+			_hang((node as Node3D).global_position + Vector3.UP * 0.9, Vector3.ZERO, 7.0)
 	_light_the_city()
 
 
@@ -65,7 +68,7 @@ static func _hash(x: int, y: int) -> float:
 	return float(h ^ (h >> 16)) / 4294967295.0
 
 
-func _hang(at: Vector3, outward: Vector3) -> void:
+func _hang(at: Vector3, outward: Vector3, reach: float = 4.5) -> void:
 	var spot: Vector3 = at + outward.normalized() * 0.6
 	for wall: CollisionShape3D in _walls: # houses stand close: not inside the neighbour's
 		var size: Vector3 = (wall.shape as BoxShape3D).size
@@ -74,7 +77,7 @@ func _hang(at: Vector3, outward: Vector3) -> void:
 	var lamp := OmniLight3D.new()
 	lamp.light_color = FIRE
 	lamp.light_specular = 0.2
-	lamp.omni_range = 4.5
+	lamp.omni_range = reach
 	lamp.omni_attenuation = 1.2
 	lamp.distance_fade_enabled = true
 	lamp.distance_fade_begin = 32.0
