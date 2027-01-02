@@ -65,7 +65,7 @@ static func rebuild_footprints(gameplay: String) -> PackedScene:
 	for body: StaticBody3D in find_blocker_bodies(blockers):
 		var fp: Dictionary = footprint(gp, body)
 		if fp.is_empty():
-			printerr("blocker %s has no box or convex collision" % gp.get_path_to(body))
+			printerr("blocker %s has no box collision and is no tent" % gp.get_path_to(body))
 			continue
 		var obstacle: NavigationObstacle3D = NavigationObstacle3D.new()
 		obstacle.name = body.name
@@ -145,7 +145,7 @@ static func to_root(root: Node, node: Node) -> Transform3D:
 	return xf
 
 
-## A blocker's footprint relative to `root`, from its box and convex collision shapes:
+## A blocker's footprint relative to `root`, from its box shapes and a tent's WallsShape:
 ## {outline: PackedVector2Array (XZ convex hull), center: Vector2, bottom: float, top: float}.
 ## Empty if it has neither.
 static func footprint(root: Node, body: StaticBody3D) -> Dictionary:
@@ -161,7 +161,7 @@ static func footprint(root: Node, body: StaticBody3D) -> Dictionary:
 			var h: Vector3 = (shape_node.shape as BoxShape3D).size * 0.5
 			for i: int in 8:
 				corners.append(Vector3(h.x if (i & 1) != 0 else -h.x, h.y if (i & 2) != 0 else -h.y, h.z if (i & 4) != 0 else -h.z))
-		elif shape_node.shape is ConvexPolygonShape3D: # tents
+		elif shape_node.shape is ConvexPolygonShape3D and shape_node.name == &"WallsShape": # a tent; other convex shapes are roofs, which stand over the ground
 			corners = (shape_node.shape as ConvexPolygonShape3D).points
 		var xf: Transform3D = to_root(root, shape_node)
 		for v: Vector3 in corners:

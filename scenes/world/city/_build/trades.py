@@ -358,6 +358,51 @@ def rope_tree():
         lump("stone", at(x, .08, 1.15), (.15, .12, .10), STONE)
 
 
+def bank_ramp():
+    """Trodden earth up to a gate, 8 m wide, 2 m up in 7: logs hold it, stakes and wattle hold its sides. Its foot is at z = 0."""
+    p = Part("earth", CLOTH)
+    p.col = []
+    nx, nz = 16, 14
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            x, t = -4 + 8 * i / nx, j / nz
+            inside = 0 < i < nx and 0 < j < nz
+            p.v(*at(x, 2 * t + (jit(.025) if inside else 0), -7 * t))
+            worn = math.exp(-(x / 1.7) ** 2)
+            p.col.append((*tint(mix(EARTH, (.42, .35, .26), worn), .07), 0.0))
+    top = (nx + 1) * (nz + 1)
+    for j in range(nz + 1):  # the same again below, so that it is closed
+        for i in range(nx + 1):
+            p.v(*at(-4 + 8 * i / nx, -.25, -7 * j / nz))
+            p.col.append((*MUD, 0.0))
+    w = nx + 1
+    f = lambda *ids: p.faces.append((ids, ((0, 0),) * 4))  # noqa: E731
+    for j in range(nz):
+        for i in range(nx):
+            a = j * w + i
+            f(a, a + 1, a + w + 1, a + w)
+            f(top + a, top + a + w, top + a + w + 1, top + a + 1)
+    for i in range(nx):
+        f(i, top + i, top + i + 1, i + 1)
+        a = nz * w + i
+        f(a, a + 1, top + a + 1, top + a)
+    for j in range(nz):
+        for a, turn in ((j * w, 0), (j * w + nx, 1)):
+            q = (a, a + w, top + a + w, top + a)
+            f(*(reversed(q) if turn else q))
+    for k in range(9):
+        t = (k + .6) / 9.2
+        rail((-3.9 + jit(.1), 2 * t - .035, -7 * t), (3.9 + jit(.1), 2 * t - .03, -7 * t), .075, 5, .015, 7)
+    for s_ in (1, -1):
+        for k in range(8):
+            t = (k + .5) / 8
+            stick((s_ * 4.05, -.1, -7 * t), (s_ * 4.05 + jit(.03), 2 * t + .22 + jit(.08), -7 * t), .05)
+            for y in range(int(2 * t / .22)):
+                rail((s_ * 4.08, .12 + .22 * y, -7 * t + .5), (s_ * 4.08, .14 + .22 * y, max(-7.0, -7 * t - .5)), .03, 2, .02)
+    for k in range(10):
+        lump("stone", at(rng.choice((1, -1)) * rng.uniform(3.2, 4.3), .05, rng.uniform(.0, .5)), (.20, .17, .13), STONE)
+
+
 # ---------- what lies about: looks only, hung by place_outer.gd
 def litter_ash():
     heap(0, 0, 1.15, .95, .035, (.11, .10, .095), 3, 13, .2)
@@ -369,7 +414,7 @@ def litter_ash():
 
 def litter_beams():
     burnt((-1.3, .09, -.3), (1.2, .12, .25), .10, 6)
-    burnt((-.5, .07, .7), (.7, .24, -.6), .07, 5)
+    burnt((-.9, .07, -.75), (.75, .10, -.55), .07, 5)
     plank((-.9, .05, .5), (.2, .06, .9), (.1, 0, -.24), .04)
     rubble(6, -1.1, 1.1, -.8, .9, (.06, .14))
 
@@ -385,7 +430,7 @@ def litter_rags():
     lathe("pot", at(.55, 0, .2), [(.10, 0, None), (.17, .12, None), (.12, .17, None)], CLAY, 8)
 
 
-PIECES = {f.__name__: f for f in (shack_lean, shack_boards, pit_house, pit_house_patched, windbreak, butcher_shed, smokehouse, pig_pen, hide_frame, hook_post, guard_post_ruined, rope_tree, litter_ash, litter_beams, litter_rubble, litter_rags)}
+PIECES = {f.__name__: f for f in (shack_lean, shack_boards, pit_house, pit_house_patched, windbreak, butcher_shed, smokehouse, pig_pen, hide_frame, hook_post, guard_post_ruined, rope_tree, bank_ramp, litter_ash, litter_beams, litter_rubble, litter_rags)}
 PIECES.update({"scrap_heap": rubbish, "bone_heap": lambda: rubbish(True), "fire_pit": camp_fire})
 
 if __name__ == "__main__":

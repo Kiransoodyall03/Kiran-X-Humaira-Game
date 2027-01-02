@@ -50,6 +50,8 @@ Four to six tents face one fire, openings inward, backs to the gap. Each camp ke
 ## 5. People
 Ten named. Links go to people already designed in [TOWNSPEOPLE_ROUND1](TOWNSPEOPLE_ROUND1.md).
 
+![The ten named people](outer_ring/people_named.png)
+
 | Name | Who | Job | Wants | Contradiction | Recognised by |
 |---|---|---|---|---|---|
 | **Kogare**, F 61 | Leads the night watch. Stood the first watch beside Tanomi, who now leads the Eaves | Lights the trench | One night with nothing to report | Forbids heroes, and goes out first | A smouldering rope carried in a clay pot |
@@ -63,14 +65,28 @@ Ten named. Links go to people already designed in [TOWNSPEOPLE_ROUND1](TOWNSPEOP
 | **Todome**, M 38 | Stake cutter | Points, hardens in fire | More wood | Made the stakes that killed his neighbour's pig | A bundle of points up like a crown |
 | **Sabaki**, F 41 | Butcher of the Killing Ground, a trader | Cuts, and hides the best bit | Meat for her own children | Cheats the order, never a neighbour | Apron to the knee, sleeves of sacking |
 
+![The eight background types](outer_ring/people_types.png)
+
 **Background types:** refugee with a load, child at the fire, bandaged adult, water carrier, mat trader, watcher asleep on their feet, scraper, pig driver.
 
 **Customs:** leave one place empty in the ring round the fire. Never count heads aloud. A new tent is given a live coal by the next one. Keep the door bar.
 
 **Rules shared with the Common ring:** no red, no blue-grey, no hems to the ground. Wounds are shown by bandages and by how others slow down, never as a scare. Children are never in danger on screen.
 
-## 6. Pieces to build
-Built by `scenes/world/city/_build/camps.py`; where they stand is the table in `layout_outer.gd`.
+## 6. What is built
+**Built on 2 January 2027** in both sections of `CityOuter`, as Blender-script stand-ins.
+
+![The lost street](outer_ring/street.png)
+![Where she arrives](outer_ring/arrival.png)
+![The Killing Ground's butchers](outer_ring/killing_ground.png)
+
+- `camps.py` makes the pieces below. `trades.py` makes the older pieces that were plain boxes (shacks, pit houses, butcher sheds, smokehouses, pig pens, hide frames, guard post, heaps, the shrine's rope tree) and the ground litter.
+- `layout_outer.gd` finds room for everything: about 55 fires with 185 tents, 26 ruins, 12 stalls, 7 animal pens, and the defences. It keeps clear of every lane, loop, marker, hiding place and the monster's way in. The same seed gives the same town.
+- Rebuild all of it, test included: `GODOT=<console exe> bash scenes/world/city/_build/build_outer.sh`
+- Taken out: every sound house and both storehouses, four in five shacks, two in three pit houses, half the heaps and windbreaks.
+- Fires light the camps at night, and every other fire smokes.
+- **Speed:** 4.8 ms at 1080p for the slowest of 14 views on an RTX 3050 laptop, before anybody lives there.
+- **Still plain:** the people, the large monster, and the walkers' stand-ins.
 
 | Group | Pieces |
 |---|---|

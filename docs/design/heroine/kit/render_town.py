@@ -83,6 +83,10 @@ sheet("homeless", F[22:25], height=2.0)
 sheet("types", F[25:35])
 sheet("animals", ["KomoriOut", "Man", "Horse", "Ox", "Pig", "Dog", "Birds", "Cage"], height=2.0, views=("front",))
 sheet("check", ["Ninai", "Nagori", "Okibi", "Nawate", "Machi", "Bar"], height=2.6, check=True)
+import outskirts  # the Outer ring: adds its people to town.FIGURES
+sheet("outer", list(outskirts.NAMED), height=2.6)
+sheet("outer_types", list(outskirts.TYPES), height=2.5)
+sheet("outer_check", ["Kogare", "Ukon", "Uguisu", "Todome", "Watcher", "Bandaged"], height=2.6, check=True)
 if not ONLY or "homes" in ONLY:
     import town_homes
     town_homes.render(shot, FOG)
