@@ -24,7 +24,7 @@ All radii and heights are _(proposal)_, to be tested in greybox. Each ring is a 
 
 The whole circle is 480 m across: about 18 ha, roughly ten times Zone 01's footprint. At her 4.5 m/s walk, the edge to the centre is under a minute in a straight line, so bends and gates must make it feel longer. Bigger would only add empty ground.
 
-**Sections and economy:** the rings are divided into 17 sections: six are to be built, and three are greyboxed so far. What each one makes, who lives there and what she can trade are in [DISTRICTS_ECONOMY_PLAN](design/city/DISTRICTS_ECONOMY_PLAN.md) (plan, 2026-12-16).
+**Sections and economy:** the rings are divided into 17 sections: six are to be built, and three are greyboxed so far. What each one makes, who lives there and what she can trade are in [DISTRICTS_ECONOMY_PLAN](design/city/DISTRICTS_ECONOMY_PLAN.md) (plan, 2026-12-16). The Common ring's [people](design/city/TOWNSPEOPLE_ROUND1.md), their [special homes](design/city/SPECIAL_HOMES.md) and its [gang](design/city/GANG.md) are designed but not built (2027-01-02).
 
 ## Keeping it ours
 A ring city with the powerful at the centre and the poor outside is close to both Attack on Titan **and Bleach's own city**. The layout is fine to use; these choices make it different:

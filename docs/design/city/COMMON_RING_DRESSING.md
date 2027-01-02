@@ -18,7 +18,7 @@ townspeople last (15 walking, 10 in place); three lights to switch between (gold
 | 5 The other boxes | built, waiting for Kiran's look. Four trade workshops and the shared one, firing mound, closed gate, one-way gate, save shrine, old-giant well, stronghold and far rings. Worst view 12.0 ms and 1,663 draw calls (street bridge); 11.9 ms before the step |
 | 6 Overgrown and falling apart | built, waiting for Kiran's look. Gourd-tent and pot-tree wells, ten new plant pieces, five damage pieces, two houses under kudzu and a half-fallen one, 40 heaps. All smoke and unit tests pass. Worst view 12.6 to 13.5 ms on a hot laptop (87 °C), 10.2 ms on a cool one the evening before; 2,106 draw calls. Hiding this step's plants and heaps changes the time by less than the readings vary, so the overrun lies elsewhere: find it before the people go in |
 | 7 Movement | built, waiting for Kiran's look. 15 lines of washing, harvest, yellow cloth, mats and straw rope from roof to roof, two of them long ones over the ring street; 19 smoke columns, the thick one from the firing mound; 16 hens and 4 cocks that peck, scratch and stroll; two sleeping dogs that breathe. All smoke and unit tests pass. Worst view 12.5 ms (laptop at 72 to 79 °C), no slower than after step 6 |
-| 8 People | |
+| 8 People | designed, nothing built: [TOWNSPEOPLE_ROUND1](TOWNSPEOPLE_ROUND1.md), [SPECIAL_HOMES](SPECIAL_HOMES.md), [GANG](GANG.md) (2027-01-02). Waiting for Kiran's look. The homes come before the people, butcher first |
 | 9 Finish | |
 
 - **Between steps 4 and 5, asked for by Kiran (27 December 2026): floating plants, wood and homes.**
