@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_tent_lean.glb" id="model"]
+
+[sub_resource type="ConvexPolygonShape3D" id="s0"]
+points = PackedVector3Array(1.65, 0, 1.15, 0, 2, 1.15, -1.65, 0, 1.15, 1.65, 0, -1.15, 0, 2, -1.15, -1.65, 0, -1.15)
+
+[node name="TentLean" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("s0")

@@ -76,7 +76,7 @@ Built by `scenes/world/city/_build/camps.py`; where they stand is the table in `
 |---|---|
 | Tents | `tent_ridge`, `tent_lean`, `tent_round`, `tent_torn` |
 | Camp | `camp_fire`, `cattle_hold`, `camp_sledge`, `bandage_line` |
-| Stalls | `stall_pots`, `stall_food`, `stall_salt`, `stall_scrap`, `stall_cloth` |
+| Stalls | `camp_stall_pots`, `_food`, `_salt`, `_scrap`, `_cloth` |
 | Ruins | `ruin_corner`, `ruin_front`, `ruin_gable` |
 | Defences | `stake_row`, `fire_trench`, `alarm_rope`, `hiding_pit`, `lookout` |
 | Aftermath | `grave_mounds`, `claw_scar` |

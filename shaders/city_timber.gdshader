@@ -13,6 +13,7 @@ uniform float eave_height = 2.55;
 uniform float eave_shade : hint_range(0.0, 1.0) = 0.35; // dark under the eaves
 uniform float age_max : hint_range(0.0, 1.0) = 1.0; // the greyest a copy can get: lower for better-kept houses
 uniform float grime : hint_range(0.0, 1.0) = 0.85; // rain streaks, soot and rot on upright wood: lower for better-kept houses
+uniform float ruin = 0.0; // 1 = the lost street's broken walls (MAT_town_ruin): always stone, cobbles or clay, whatever the map says
 uniform float board_bands = 6.0; // the first N board bands (0.07 of the sheet each) trade places per house
 
 // Wood looks, in the order wood_looks.py paints the layers. FOOT = linear colour the wall's foot turns to, and how high.
@@ -51,6 +52,9 @@ void vertex() {
 		UV.y = 1.0 - mod(v + 0.07 * floor(fract(house.x * 16.0) * board_bands), board_bands * 0.07);
 	}
 	WALL_VERTEX
+	if (ruin > 0.5) {
+		wall_kind = WALLS[ivec4(1, 3, 4, 5)[int(house.x * 3.99)]];
+	}
 	told &= 15;
 	int n_look = told > 0 ? told - 1 : ANY[int(house.z * 7.99)];
 	look = float(n_look);
@@ -65,7 +69,7 @@ void fragment() {
 	vec3 a = texture(albedo_tex, vec3(UV, look)).rgb;
 	vec3 orm = texture(orm_tex, UV).rgb;
 	float patches = noise(model_pos.xz * 1.7 + house.xy * 50.0);
-	float layer = 1.0 - UV.y > board_bands * 0.07 || abs(up) > 0.5 ? -1.0 : wall_layer(model_pos, house);
+	float layer = 1.0 - UV.y > board_bands * 0.07 || abs(up) > 0.5 && ruin < 0.5 ? -1.0 : wall_layer(model_pos, house);
 	bool boards = layer < 0.0;
 	if (!boards) {
 		vec3 bump;

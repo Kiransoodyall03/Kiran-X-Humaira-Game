@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_camp_fire.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.95, 0.25, 0.95)
+
+[node name="CampFire" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.125, 0)
+shape = SubResource("s0")

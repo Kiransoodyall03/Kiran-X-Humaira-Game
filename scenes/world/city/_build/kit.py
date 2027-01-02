@@ -17,8 +17,8 @@ import bmesh  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-GOODS, CLOTH, SMOKE = 2, 3, 4
-SLOTS = ["town_thatch", "town_timber", "town_goods", "town_cloth", "town_smoke"]
+GOODS, CLOTH, SMOKE, RUIN = 2, 3, 4, 5
+SLOTS = ["town_thatch", "town_timber", "town_goods", "town_cloth", "town_smoke", "town_ruin"]
 TAU = math.tau
 
 # sRGB; the picture keeps red for cloth
@@ -265,7 +265,7 @@ def finish(name, out):
             if any(len(e.link_faces) != 2 for e in one.edges):
                 bad.append(p.name + " is open")
         bmesh.ops.triangulate(one, faces=one.faces)
-        limit = math.radians(80 if p.name in small.ROUND or p.mat >= GOODS and p.name != "slab" else 40)
+        limit = math.radians(80 if p.name in small.ROUND or p.mat in (GOODS, CLOTH, SMOKE) and p.name != "slab" else 40)
         for e in one.edges:
             e.smooth = getattr(p, "open", False) or (e.is_manifold and e.calc_face_angle(0) < limit)
         me = bpy.data.meshes.new("part")

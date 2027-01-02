@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/city/models/SM_ruin_gable.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(5.3, 3.2, 0.36)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.36, 2.2, 3.6)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.36, 2.2, 2.3)
+
+[node name="RuinGable" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.6, -2)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.5, 1.1, -0.3)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.5, 1.1, -0.9)
+shape = SubResource("s2")
