@@ -18,11 +18,18 @@ def skin(a, b, c, d, cols=RAGS, sag=.10, swing=.10, nx=8, ny=6, ragged=.05, patc
     p.col, p.open = [], True
     a, b, c, d = (at(*q) for q in (a, b, c, d))
     nx, ny = max(nx, patch), max(ny, patch)
-    sewn = [[tint(rng.choice(cols), .14) for _ in range(patch)] for _ in range(patch)]
+    main = rng.choice(cols)  # mostly one hide, mended with others
+    sewn = [[tint(main if rng.random() < .62 else tuple((x + y) / 2 for x, y in zip(main, rng.choice(cols))), .07) for _ in range(patch)] for _ in range(patch)]
+    shift_ = [[rng.uniform(-.25, .25) * (0 < k < patch) for k in range(patch + 1)] for _ in range(patch)]
     grid = []
     for j in range(ny + 1):
         for i in range(nx + 1):
-            u, v = i / nx, j / ny
+            v = j / ny
+            row = min(int(v * patch), patch - 1)
+            edges = [k + o for k, o in zip(range(patch + 1), shift_[row])]
+            w = i / nx * patch
+            k = min(int(w), patch - 1)
+            u = (edges[k] + (edges[k + 1] - edges[k]) * (w - k)) / patch  # seams wander from row to row
             q = a.lerp(b, u).lerp(d.lerp(c, u), v)
             q.z -= sag * math.sin(math.pi * v) * (.5 + .5 * math.sin(math.pi * u)) + (rng.uniform(0, ragged) if j == ny else 0)
             q += Vector((jit(.018), jit(.018), jit(.018)))
@@ -37,7 +44,7 @@ def skin(a, b, c, d, cols=RAGS, sag=.10, swing=.10, nx=8, ny=6, ragged=.05, patc
                 seam = patch > 1 and (x * patch % nx == 0 and 0 < x < nx or y * patch % ny == 0 and 0 < y < ny)
                 q, w = grid[y * (nx + 1) + x]
                 ids.append(p.v(*q))
-                p.col.append((*(k * (.74 if seam else .9 if y == ny else 1) for k in col), w))
+                p.col.append((*(k * (.82 if seam else .9 if y == ny else 1) for k in col), w))
             p.faces.append((tuple(ids), ((0, 0),) * 4))
     return p
 

@@ -35,6 +35,7 @@ func _layout() -> void:
 	_beds(_group("Water"))
 	_feet(_group("Homes"))
 	_fire_smoke(_group("Smoke"))
+	_litter(_group("Litter"))
 	_fences(_group("Fences"), FENCE, 0.09)
 	var margin: Node3D = _group("Margin")
 	_scatter(margin, "Strip", 0.13, {"susuki": 0.20, "cogon_grass": 0.18, "bracken": 0.14, "patrinia": 0.09, "bush_clover": 0.07, "fountain_grass": 0.12, "short_grass": 0.12, "kudzu_mound": 0.02})
@@ -134,6 +135,24 @@ func _beds(parent: Node3D) -> void:
 				t += _rng.randf_range(1.3, 2.0)
 
 
+## What the attacks left lying: thick near the gap, thin far from it. Flat enough to step over.
+func _litter(parent: Node3D) -> void:
+	var gap: Vector3 = _at("BreachEast", 2.0, 236.0)
+	var kinds: Array[String] = ["litter_ash", "litter_beams", "litter_rubble", "litter_ash", "litter_rags", "litter_beams"]
+	var n := 0
+	for i: int in 1500:
+		var wedge: String = OUTER_WEDGES.keys()[i % 4]
+		var r: float = _rng.randf_range(163.5, 236.0)
+		var at: Vector3 = _at(wedge, _rng.randf_range(-0.26, 0.26) * r, r)
+		var q := Vector2(at.x, at.z)
+		if _rng.randf() > clampf(1.15 - at.distance_to(gap) / 130.0, 0.13, 0.9) or not _on_ground(q) or _outlines.values().any(func(o: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(q, o)):
+			continue
+		if parent.get_children().any(func(other: Node) -> bool: return (other as Node3D).position.distance_to(at) < 3.2):
+			continue
+		_put_town(parent, kinds[n % kinds.size()], at, _rng.randf_range(0, 360), _rng.randf_range(0.8, 1.25))
+		n += 1
+
+
 ## Every other open fire smokes.
 func _fire_smoke(parent: Node3D) -> void:
 	var n := 0
@@ -153,7 +172,7 @@ func _feet(parent: Node3D) -> void:
 			continue
 		var house := body as Node3D
 		var door_mesh := body.get_node_or_null("GreyboxMesh/Door") as Node3D
-		var door: Vector3 = door_mesh.global_position if door_mesh != null else house.global_transform * Vector3(0, 0, 2.0 if file.begins_with("tent") else 3.0)
+		var door: Vector3 = door_mesh.global_position if door_mesh != null else house.global_transform * Vector3(0, 0, 2.0 if file.begins_with("tent") or file.begins_with("shack") else 3.0)
 		var outline: PackedVector2Array = _outlines[String(body.name)]
 		var middle := Vector2.ZERO
 		for q: Vector2 in outline:
